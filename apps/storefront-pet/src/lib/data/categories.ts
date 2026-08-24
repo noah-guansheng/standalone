@@ -1,0 +1,68 @@
+import { sdk } from "@lib/config"
+import { HttpTypes } from "@medusajs/types"
+import { getCacheOptions } from "./cookies"
+
+const CATEGORY_LIST_FIELDS =
+  "*category_children, *products, *parent_category, *parent_category.parent_category, metadata"
+const CATEGORY_DETAIL_FIELDS = "*category_children, *products, metadata"
+
+/**
+ * Store `/store/product-categories` is not sales-channel scoped. The pet
+ * storefront only keeps categories tagged `metadata.channel === "pet"`.
+ */
+function isPetStorefrontCategory(category: HttpTypes.StoreProductCategory) {
+  return category.metadata?.channel === "pet"
+}
+
+export const listCategories = async (query?: Record<string, unknown>) => {
+  const next = {
+    ...(await getCacheOptions("categories")),
+  }
+
+  const limit = query?.limit || 100
+
+  return sdk.client
+    .fetch<{ product_categories: HttpTypes.StoreProductCategory[] }>(
+      "/store/product-categories",
+      {
+        query: {
+          limit,
+          ...query,
+          fields: CATEGORY_LIST_FIELDS,
+        },
+        next,
+        cache: "force-cache",
+      }
+    )
+    .then(({ product_categories }) =>
+      product_categories.filter(isPetStorefrontCategory)
+    )
+}
+
+export const getCategoryByHandle = async (categoryHandle: string[]) => {
+  const handle = `${categoryHandle.join("/")}`
+
+  const next = {
+    ...(await getCacheOptions("categories")),
+  }
+
+  return sdk.client
+    .fetch<HttpTypes.StoreProductCategoryListResponse>(
+      `/store/product-categories`,
+      {
+        query: {
+          handle,
+          fields: CATEGORY_DETAIL_FIELDS,
+        },
+        next,
+        cache: "force-cache",
+      }
+    )
+    .then(({ product_categories }) => {
+      const category = product_categories[0]
+      if (!category || !isPetStorefrontCategory(category)) {
+        return undefined
+      }
+      return category
+    })
+}

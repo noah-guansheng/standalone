@@ -1,0 +1,49 @@
+# Dependencies and build outputs
+**/node_modules
+**/.next
+**/.medusa
+**/.turbo
+**/out
+**/dist
+**/coverage
+**/.cache
+**/*.tsbuildinfo
+
+# VCS / local tooling (standalone may not have .git; keep the exclusion)
+.git
+**/.git
+.vercel
+**/.vercel
+.cursor
+.codex
+.agents
+
+# Secrets (include Medusa .env.{NODE_ENV}; keep *.template via not matching)
+**/.env
+**/.env.local
+**/.env.development
+**/.env.development.local
+**/.env.test
+**/.env.test.local
+**/.env.production
+**/.env.production.local
+
+# Local file uploads / DB dumps must not enter the image context
+apps/backend/uploads
+**/medusa-db.sql
+
+# Email outbox from local Resend fallback
+**/.medusa/email-outbox
+**/email-outbox
+
+# Storefront source is not needed to build the backend image.
+# Keep package.json so npm workspaces in the root lockfile still resolve.
+apps/storefront/**
+!apps/storefront/package.json
+
+# Task / docs noise
+.trellis
+**/.DS_Store
+**/Thumbs.db
+*.log
+npm-debug.log*

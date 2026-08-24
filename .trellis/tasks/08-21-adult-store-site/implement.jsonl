@@ -1,0 +1,14 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "前台（Next.js storefront）开发前必读的前端规范入口与开发前检查清单"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "前台组件（商品卡、Age Gate、结账组件等）编写规范"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "storefront 目录结构约定，与 monorepo apps/storefront 布局对齐"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "购物车/结账等客户端状态管理规范"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Medusa SDK 类型使用与类型安全约定"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Medusa 后端开发前必读的后端规范入口"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "支付 provider 与 webhook 路由的错误处理规范"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "backend modules/workflows/subscribers 目录约定"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Medusa 数据模型扩展（metadata 约定）与迁移规范"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "支付与订单关键路径日志规范"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "重构官方 Starter 时判断复用 vs 重写的思考指南"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "storefront↔backend 跨层数据流（支付会话、region/locale）检查指南"}
+{"file": ".trellis/tasks/08-21-adult-store-site/research/payment-and-platform-compliance.md", "reason": "成人用品支付通道与平台合规调研，支付适配器实现必须遵守的约束"}
+{"file": ".trellis/tasks/08-21-adult-store-site/research/medusa-nextjs-stack.md", "reason": "Medusa v2 + Next.js 技术栈现状调研：monorepo 结构、AbstractPaymentProvider、部署要求"}

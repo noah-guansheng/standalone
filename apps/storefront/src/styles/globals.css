@@ -1,0 +1,257 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  /* Remap the Medusa ui-preset CSS variables onto the Velora palette so every
+     legacy `ui-*` utility (checkout, account, order flows) renders with brand
+     tokens instead of the stock Medusa greys. Light theme only (theme lock). */
+  :root {
+    --ui-fg-base: #1c1917;
+    --ui-fg-subtle: #57534e;
+    --ui-fg-muted: #78716c;
+    --ui-fg-disabled: #a8a29e;
+    --ui-fg-on-color: #fdfbfb;
+    --ui-fg-on-inverted: #fdfbfb;
+    --ui-fg-interactive: #8e5b6b;
+    --ui-fg-interactive-hover: #74485a;
+    --ui-fg-error: #b42318;
+
+    --ui-bg-base: #fefefd;
+    --ui-bg-subtle: #f5f5f4;
+    --ui-bg-base-hover: #f5f5f4;
+    --ui-bg-subtle-hover: #e7e5e4;
+    --ui-bg-subtle-pressed: #e7e5e4;
+    --ui-bg-base-pressed: #e7e5e4;
+    --ui-bg-disabled: #e7e5e4;
+    --ui-bg-overlay: #fefefd;
+    --ui-bg-interactive: #8e5b6b;
+    --ui-bg-component: #fefefd;
+    --ui-bg-component-hover: #f5f5f4;
+    --ui-bg-component-pressed: #e7e5e4;
+    --ui-bg-field: #fefefd;
+    --ui-bg-field-hover: #f5f5f4;
+    --ui-bg-field-component: #fafaf9;
+    --ui-bg-field-component-hover: #f5f5f4;
+    --ui-bg-highlight: #8e5b6b;
+    --ui-bg-highlight-hover: #74485a;
+
+    --ui-border-base: #e7e5e4;
+    --ui-border-strong: #d6d3d1;
+    --ui-border-interactive: #8e5b6b;
+    --ui-border-error: #b42318;
+    --ui-border-danger: #b42318;
+
+    --ui-button-neutral: #8e5b6b;
+    --ui-button-neutral-hover: #74485a;
+    --ui-button-neutral-pressed: #613c4c;
+    --ui-button-inverted: #1c1917;
+    --ui-button-inverted-hover: #292524;
+    --ui-button-inverted-pressed: #44403c;
+    --ui-button-transparent: transparent;
+    --ui-button-transparent-hover: #f5f5f4;
+    --ui-button-transparent-pressed: #e7e5e4;
+
+    --ui-elevation-card-rest: 0 1px 2px 0 rgba(28, 25, 23, 0.06);
+    --ui-elevation-card-hover: 0 12px 32px -12px rgba(28, 25, 23, 0.18);
+    --ui-elevation-flyout: 0 24px 64px -24px rgba(28, 25, 23, 0.35);
+    --ui-elevation-modal: 0 24px 64px -24px rgba(28, 25, 23, 0.35);
+    --ui-elevation-tooltip: 0 12px 32px -12px rgba(28, 25, 23, 0.18);
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  /* WCAG AA visible focus for keyboard users (non-text contrast >= 3:1). */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-surface;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply font-sans text-ink placeholder:text-ink-faint/80;
+  }
+
+  /* Age gate visibility is controlled before first paint by an inline script
+     in the root layout; these class toggles keep the page flash-free. */
+  html.age-verified #age-gate {
+    display: none;
+  }
+
+  html.age-gate-open {
+    overflow: hidden;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  html:not(.age-verified) #age-gate {
+    display: flex;
+  }
+}
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xsmall-regular;
+  }
+
+  input:focus ~ label {
+    @apply left-0;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    border: 1px solid #1c1917;
+    -webkit-text-fill-color: #1c1917;
+    -webkit-box-shadow: 0 0 0px 1000px #fefefd inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply mx-auto w-full max-w-content px-6;
+  }
+
+  .contrast-btn {
+    @apply rounded-pill border border-ink px-4 py-2 transition-colors duration-200 ease-in hover:bg-ink hover:text-surface-elevated;
+  }
+
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+
+  /* Base styles for static policy/about pages rendered inside <ProseLayout>. */
+  .velora-prose h2 {
+    @apply mt-10 mb-3 font-display text-lg font-medium tracking-tight text-ink first:mt-0;
+  }
+
+  .velora-prose h3 {
+    @apply mt-8 mb-2 font-display text-base font-medium text-ink;
+  }
+
+  .velora-prose p,
+  .velora-prose li {
+    @apply text-[15px] leading-7 text-ink-soft;
+  }
+
+  .velora-prose p {
+    @apply mb-4;
+  }
+
+  .velora-prose ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+
+  .velora-prose ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
+  }
+
+  .velora-prose a {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-deep;
+  }
+
+  .velora-prose strong {
+    @apply font-semibold text-ink;
+  }
+
+  .velora-prose > * + h2,
+  .velora-prose > * + h3 {
+    @apply mt-10;
+  }
+}

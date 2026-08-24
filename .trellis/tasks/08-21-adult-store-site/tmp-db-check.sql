@@ -1,0 +1,14 @@
+SELECT 'orders' AS t, COUNT(*) FROM "order";
+SELECT 'carts' AS t, COUNT(*) FROM cart;
+SELECT 'order_line_items' AS t, COUNT(*) FROM order_line_item;
+SELECT 'cart_line_items' AS t, COUNT(*) FROM cart_line_item;
+SELECT 'products' AS t, COUNT(*) FROM product WHERE deleted_at IS NULL;
+SELECT 'categories' AS t, COUNT(*) FROM product_category WHERE deleted_at IS NULL;
+SELECT 'options' AS t, COUNT(*) FROM product_option WHERE deleted_at IS NULL;
+SELECT 'collections' AS t, COUNT(*) FROM product_collection WHERE deleted_at IS NULL;
+SELECT 'regions' AS t, id, name, currency_code FROM region;
+SELECT 'payment_provider_region' AS t, ppr.region_id, ppr.provider_id FROM payment_provider_region ppr;
+SELECT 'sales_channels' AS t, id, name FROM sales_channel;
+SELECT 'stock_locations' AS t, id, name FROM stock_location;
+SELECT 'product_handles' AS t, handle FROM product WHERE deleted_at IS NULL;
+SELECT 'category_handles' AS t, handle FROM product_category WHERE deleted_at IS NULL;

@@ -1,0 +1,18 @@
+# Railway configuration for the Medusa backend service.
+# Create this service from the monorepo root. Postgres and Redis are separate
+# Railway plugins attached to the same project, not defined in this file.
+#
+# If you add a second Railway service by mistake, do not point it at this
+# Dockerfile: Admin lives at https://<this-service>/app, not on Vercel.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "apps/backend/Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+# Entrypoint already runs `npm run predeploy` (medusa db:migrate) then start.
+# Leave startCommand unset so the image CMD (`npm run start`) is used.

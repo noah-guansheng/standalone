@@ -1,0 +1,55 @@
+# Local production smoke for the Medusa backend image.
+# Reuses the already-running medusa-postgres / medusa-redis from docker-compose.yml.
+# Does not replace docker-compose.yml and does not start Postgres or Redis.
+# Distinct project name so this file never treats postgres/redis as orphans
+# (do not merge with docker-compose.yml; do not pass --remove-orphans on that file).
+#
+#   docker build -f apps/backend/Dockerfile -t dtc-backend:prod .
+#   $env:JWT_SECRET = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
+#   $env:COOKIE_SECRET = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
+#   docker compose -f docker-compose.prod.yml up --no-build
+#
+# JWT_SECRET and COOKIE_SECRET are required at runtime and must not be committed.
+
+name: dtc-backend-prod
+
+services:
+  backend:
+    image: dtc-backend:prod
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: medusa-backend-prod
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "9000:9000"
+    environment:
+      NODE_ENV: production
+      PORT: "9000"
+      HOST: "0.0.0.0"
+      MEDUSA_WORKER_MODE: shared
+      DISABLE_MEDUSA_ADMIN: "false"
+      DATABASE_URL: postgres://medusa:medusa_password@host.docker.internal:5432/medusa?ssl_mode=disable
+      DATABASE_SSL: "false"
+      REDIS_URL: redis://host.docker.internal:6380
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET to a random value; do not commit it}
+      COOKIE_SECRET: ${COOKIE_SECRET:?Set COOKIE_SECRET to a random value; do not commit it}
+      STORE_CORS: http://localhost:8000
+      ADMIN_CORS: http://localhost:9000
+      AUTH_CORS: http://localhost:8000,http://localhost:9000
+      STOREFRONT_URL: http://localhost:8000
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-Velora <orders@mail.velora.example>}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s

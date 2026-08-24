@@ -1,0 +1,11 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "前台质量检查入口：Pre-Development Checklist 对应的 Quality Check 部分"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "前端代码质量检查标准（lint、性能、可访问性）"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "审查组件实现是否符合规范"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "检查类型安全违规"}
+{"file": ".trellis/spec/backend/index.md", "reason": "后端质量检查入口"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "后端代码质量检查标准"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "检查支付/webhook 错误处理是否符合规范"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "检查数据模型扩展与迁移是否合规"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "跨层一致性检查（支付会话、region/locale、订单状态流）"}
+{"file": ".trellis/tasks/08-21-adult-store-site/research/payment-and-platform-compliance.md", "reason": "验证支付适配器与内容尺度是否符合合规约束"}
+{"file": ".trellis/tasks/08-21-adult-store-site/research/medusa-nextjs-stack.md", "reason": "验证技术实现与 Medusa v2 现行架构一致（provider 接口、部署依赖）"}

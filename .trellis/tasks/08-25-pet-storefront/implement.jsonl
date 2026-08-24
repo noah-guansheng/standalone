@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend pre-dev checklist; catalog seed + scripts + CORS"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Seed scripts live in src/scripts; do not put pet catalog in migration-scripts"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "MedusaError not throw Error; npm; no secrets in git; PowerShell env"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Query.graph + core-flows; catalog seed is medusa exec not migrate"}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "Idempotent product seed, fulfillment_mode, batch size 8, hide demo clothing"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Logger prefix; log pk title not customer PII; do not commit pk_"}
+{"file": ".trellis/spec/backend/deploy.md", "reason": "STORE_CORS/AUTH_CORS localhost:8001 in local template only"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Storefront conventions; Velora remains on apps/storefront"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Copy layout of modules/lib/app; age-gate path to remove on pet app"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "No em-dash; dictionaries; pp_mock checkout; no Stripe required"}
+{"file": ".trellis/spec/frontend/design-system.md", "reason": "Light-only, one accent, pill/card radii; pet site uses green not rose"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "All copy in messages/; brand via brand.ts; countryCode routing"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "RSC vs client; design-system tokens"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Publishable key scopes Store API; cookies must not reuse velora-age-verified"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "pk + sales channel isolation; CORS; catalog cache .next"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Copy storefront; do not extract packages/ui"}

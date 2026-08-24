@@ -1,0 +1,9 @@
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Seed errors, secrets, npm, lint"}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "Pet seed must not mix adult catalog-data; idempotent; fulfillment_mode"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "pet-catalog-seed.ts in src/scripts"}
+{"file": ".trellis/spec/backend/deploy.md", "reason": "Local CORS includes :8001; production template stays fail-closed"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint, no em-dash, mock checkout, no age gate on pet"}
+{"file": ".trellis/spec/frontend/design-system.md", "reason": "Pet tokens must not use Velora rose #8E5B6B"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "Family-safe copy; brand interpolations"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Do not edit apps/storefront"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Catalog isolation via publishable key; two ports"}
