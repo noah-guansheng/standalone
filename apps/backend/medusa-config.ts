@@ -2,6 +2,8 @@ import path from 'node:path'
 
 import { loadEnv, defineConfig, Modules, ContainerRegistrationKeys } from '@medusajs/framework/utils'
 
+import { buildNowpaymentsProviderRegistrations } from './src/modules/payment/providers/nowpayments/channels'
+
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
 /**
@@ -22,8 +24,8 @@ function adminReactAliases(): Record<string, string> {
 }
 
 function databaseDriverOptions(): Record<string, unknown> {
-  // Local docker-compose.prod.yml talks to Postgres without TLS.
-  // Railway Postgres needs TLS; rejectUnauthorized false is the Medusa default.
+  // Local docker-compose.prod.yml and EC2 Compose talk to Postgres without TLS.
+  // Managed Postgres with TLS: rejectUnauthorized false is the Medusa default.
   if (
     process.env.DATABASE_SSL === "false" ||
     process.env.DATABASE_SSL === "disable"
@@ -101,6 +103,7 @@ module.exports = defineConfig({
       options: {
         providers: [
           { resolve: './src/modules/payment/providers/mock' },
+          ...buildNowpaymentsProviderRegistrations(process.env),
         ],
       },
     },
@@ -126,7 +129,7 @@ module.exports = defineConfig({
               api_key: process.env.RESEND_API_KEY,
               from:
                 process.env.RESEND_FROM ||
-                'Velora <orders@mail.velora.example>',
+                'Xandria <orders@mail.shopxandria.com>',
             },
           },
         ],
@@ -158,5 +161,54 @@ module.exports = defineConfig({
         },
       },
     },
+    // First custom data module: shoppable journal stories.
+    {
+      resolve: './src/modules/story',
+    },
+    // Operator settings (Admin /app/store-settings). Overlay on env at runtime.
+    {
+      resolve: './src/modules/store-settings',
+    },
+    ...fileModuleConfig(),
   ],
 })
+
+function isS3FileConfigured(): boolean {
+  return Boolean(
+    process.env.S3_FILE_URL &&
+      process.env.S3_ACCESS_KEY_ID &&
+      process.env.S3_SECRET_ACCESS_KEY &&
+      process.env.S3_REGION &&
+      process.env.S3_BUCKET
+  )
+}
+
+function fileModuleConfig(): Record<string, unknown>[] {
+  if (!isS3FileConfigured()) {
+    return []
+  }
+  return [
+    {
+      resolve: '@medusajs/medusa/file',
+      options: {
+        providers: [
+          {
+            resolve: '@medusajs/medusa/file-s3',
+            id: 's3',
+            options: {
+              file_url: process.env.S3_FILE_URL,
+              access_key_id: process.env.S3_ACCESS_KEY_ID,
+              secret_access_key: process.env.S3_SECRET_ACCESS_KEY,
+              region: process.env.S3_REGION,
+              bucket: process.env.S3_BUCKET,
+              endpoint: process.env.S3_ENDPOINT,
+              // New AWS buckets block ACLs (Bucket owner enforced). Omit ACL
+              // so PutObject works; serve files through CloudFront, not public-read.
+              acl: false,
+            },
+          },
+        ],
+      },
+    },
+  ]
+}

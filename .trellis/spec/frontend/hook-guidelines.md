@@ -11,14 +11,14 @@ Hooks live in `src/lib/hooks/`. i18n hooks live next to the provider (`src/lib/i
 | Hook | File | Role |
 |------|------|------|
 | `useT` / `useI18n` / `useLocale` | `lib/i18n/provider.tsx` | Client translations. Throws if outside `I18nProvider`. |
-| `useWishlist` | `lib/hooks/use-wishlist.ts` | Product ids in `localStorage` key `velora:wishlist`. |
+| `useWishlist` | `lib/hooks/use-wishlist.ts` | Product ids in `localStorage` key `xandria:wishlist`. |
 | `useToggleState` | `lib/hooks/use-toggle-state.tsx` | Boolean open/close; array + object destructure. |
 | `useInView` | `lib/hooks/use-in-view.tsx` | Intersection for reveals. |
 
 `useWishlist`:
 
 - Storage: JSON string array of product ids.
-- Sync: custom event `velora-wishlist-change` plus `storage` for other tabs.
+- Sync: custom event `xandria-wishlist-change` plus `storage` for other tabs.
 - Best-effort: write failures (private mode) are ignored.
 - No Medusa wishlist entity. Do not add a backend table for MVP.
 

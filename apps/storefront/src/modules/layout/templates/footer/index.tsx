@@ -1,4 +1,4 @@
-import { BILLING_DESCRIPTOR, BRAND_NAME, BRAND_TAGLINE } from "@lib/brand"
+import { BRAND_NAME, BRAND_TAGLINE } from "@lib/brand"
 import { listCategories } from "@lib/data/categories"
 import { getT } from "@lib/i18n/server"
 import { ArchiveBox, BadgeCheck, ShieldCheck } from "@medusajs/icons"
@@ -20,12 +20,14 @@ export default async function Footer() {
     { label: t("layout.footer.faq"), href: "/faq" },
     { label: t("layout.footer.shipping"), href: "/shipping" },
     { label: t("layout.footer.returns"), href: "/returns" },
-    { label: t("layout.footer.contact"), href: "/faq" },
+    { label: t("layout.footer.contact"), href: "/contact" },
   ]
 
   const aboutLinks = [
     { label: t("layout.footer.aboutUs"), href: "/about" },
+    { label: t("layout.footer.journal"), href: "/journal" },
     { label: t("layout.footer.privacyPolicy"), href: "/privacy-policy" },
+    { label: t("layout.footer.termsOfUse"), href: "/terms-of-use" },
   ]
 
   const shopItems = [...shopLinks, ...topCategories]
@@ -109,9 +111,7 @@ export default async function Footer() {
             </span>
             <span className="flex items-center gap-2 text-sm text-ink-soft">
               <ShieldCheck className="h-4 w-4 text-accent" />
-              {t("layout.footer.privateBilling", {
-                billingDescriptor: BILLING_DESCRIPTOR,
-              })}
+{t("layout.footer.privateBilling")}
             </span>
           </div>
           <span className="flex items-center gap-2 text-sm text-ink-soft">

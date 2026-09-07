@@ -20,7 +20,8 @@ Ask these questions before coding. Detailed contracts live in layer specs; this 
 - [ ] Checkout, webhooks, or `provider_id` / CORS / backend URL
 - [ ] Order email amounts, Resend, or subscribers
 - [ ] Catalog seed + storefront product cache
-- [ ] Docker, Railway Redis, or env key names
+- [ ] Journal stories (`/journal`, adult upload vs pet embed, `S3_FILE_*`)
+- [ ] Docker, EC2 Redis, Vercel env key names, or Admin Store settings
 
 → [Cross-Layer Thinking Guide](./cross-layer-thinking-guide.md) and the matching spec under `backend/` or `frontend/`.
 

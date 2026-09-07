@@ -1,0 +1,16 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend pre-dev checklist and stack facts before adding the first custom data module."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Where custom modules, links, admin routes, and lib helpers live."}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Query.graph, migrate vs seed, no ad-hoc SQL for the story module."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "MedusaError on Admin/Store journal routes and publish gates."}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Jest TEST_TYPE, lint, env templates, Admin React 18 alias."}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "Sales-channel isolation (Default vs Pet Storefront) for story targeting."}
+{"file": ".trellis/spec/backend/deploy.md", "reason": "Railway ephemeral disk vs S3 file provider for adult video."}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Two storefronts, countryCode routing, Admin is not on Next."}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Duplicate journal pages in both apps; modules + lib/data layout."}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "Journal nav/footer/page copy through dictionaries; no em-dash."}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Journal GETs must be no-store like catalog; pk_ selects channel."}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint both storefronts; no storefront /admin; wellness vs family-safe."}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "RSC journal pages; client only for video player if needed."}
+{"file": ".trellis/spec/frontend/design-system.md", "reason": "Stone/ink journal list and PDP rail."}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Store API + publishable key + two-storefront boundary."}
+{"file": ".trellis/tasks/09-07-shoppable-stories/research/story-media-and-seo.md", "reason": "Indexable dk, embed allowlist, JSON-LD Article/VideoObject, S3 note."}

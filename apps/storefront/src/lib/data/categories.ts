@@ -1,5 +1,6 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
+import { CATALOG_FETCH_CACHE } from "./catalog-cache"
 import { getCacheOptions } from "./cookies"
 
 const CATEGORY_LIST_FIELDS =
@@ -33,7 +34,7 @@ export const listCategories = async (query?: Record<string, unknown>) => {
           fields: CATEGORY_LIST_FIELDS,
         },
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ product_categories }) =>
@@ -57,7 +58,7 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
           fields: CATEGORY_DETAIL_FIELDS,
         },
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ product_categories }) => {

@@ -1,6 +1,12 @@
 import { Metadata } from "next"
 
-import { BILLING_DESCRIPTOR, BRAND_NAME } from "@lib/brand"
+import {
+  BILLING_DESCRIPTOR,
+  BRAND_NAME,
+  LEGAL_ENTITY_ADDRESS,
+  LEGAL_ENTITY_NAME,
+  SUPPORT_EMAIL,
+} from "@lib/brand"
 import { getServerMessages, getT } from "@lib/i18n/server"
 import ProseLayout from "@modules/common/components/prose-layout"
 
@@ -36,6 +42,15 @@ export default async function PrivacyPolicyPage() {
       lead={t("pages.privacyPolicy.lead", { brand: BRAND_NAME })}
       updatedLabel={privacy.lastUpdated}
     >
+      <h2>{privacy.controllerTitle}</h2>
+      <p>
+        {t("pages.privacyPolicy.controllerBody", {
+          legalEntityName: LEGAL_ENTITY_NAME,
+          legalEntityAddress: LEGAL_ENTITY_ADDRESS,
+          supportEmail: SUPPORT_EMAIL,
+        })}
+      </p>
+
       <h2>{privacy.whatWeCollectTitle}</h2>
       <p>{privacy.whatWeCollectBody}</p>
       <ul>

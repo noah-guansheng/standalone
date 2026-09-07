@@ -9,6 +9,19 @@ import type { CatalogCategory, CatalogProduct } from "./catalog-data"
 
 export const ROWAN_PICKS_HANDLE = "rowan-picks"
 
+/** 1688 leftovers that must stay unpublished and 301 to /store. */
+export const RETIRED_PET_IMPORT_HANDLES = [
+  "interactive-treat-dispenser",
+  "automatic-pet-feeder-cat-bowl-dog-bowl-pet-feeder-dog-food-bowl",
+  "automatic-pet-feeder-pet-water-fountain-cat-bowl-pet-feeder-water-food-c",
+  "automatic-pet-feeder-pet-water-fountain-pet-feeder-cat-food-bowl-pet",
+  "cat-litter-box-fully-enclosed-anti-splash-oversized-pet",
+  "cat-litter-box-semi-enclosed-anti-splash-extra-large-oversized",
+  "dog-toy-squeaky-toy-chew-resistant-teeth-cleaning-pet",
+  "pet-toy-dog-toy-chew-resistant-teeth-cleaning-pet",
+  "pet-toy-squeaky-toy-chew-resistant-pet-dog",
+] as const
+
 export const PET_SALES_CHANNEL_NAME = "Pet Storefront"
 
 export const PET_API_KEY_TITLE = "Pet Storefront"
@@ -139,7 +152,6 @@ export const PET_CATALOG_PRODUCTS: CatalogProduct[] = [
     fulfillment: "own_stock",
     sizes: ["2 kg", "5 kg"],
     eur: 22,
-    isBestseller: true,
   }),
   standardProduct({
     handle: "brook-stew",
@@ -203,7 +215,6 @@ export const PET_CATALOG_PRODUCTS: CatalogProduct[] = [
     fulfillment: "own_stock",
     sizes: ["1.5 kg", "3 kg"],
     eur: 18,
-    isBestseller: true,
   }),
   standardProduct({
     handle: "mist-pate",
@@ -249,6 +260,7 @@ export const PET_CATALOG_PRODUCTS: CatalogProduct[] = [
     supplier: SUPPLIER.harbor,
     sizes: ["5 kg", "10 kg"],
     eur: 14,
+    isBestseller: true,
   }),
   standardProduct({
     handle: "grove-brush",
@@ -285,5 +297,37 @@ export const PET_CATALOG_PRODUCTS: CatalogProduct[] = [
     fulfillment: "dropship",
     supplier: SUPPLIER.nordic,
     eur: 7,
+    isBestseller: true,
+  }),
+  standardProduct({
+    handle: "grooming-play-set",
+    title: "Grooming Play Set",
+    description:
+      "A Grove grooming brush and Cedar rope tug together. Daily coat care and a walk toy in one set.",
+    categoryHandle: "pet-grooming",
+    type: "Pet Care",
+    material: "Beech wood, steel pins, and cotton rope",
+    origin: "DE",
+    weight: 320,
+    length: 320,
+    width: 80,
+    height: 60,
+    tags: [TAG.daily],
+    fulfillment: "own_stock",
+    eur: 24.9,
+  }),
+  standardProduct({
+    handle: "cat-care-set",
+    title: "Cat Care Set",
+    description:
+      "Clay clumping litter and Garden cat treats together. Everyday indoor care in one set.",
+    categoryHandle: "cat-care",
+    type: "Pet Care",
+    material: "Natural clay and chicken crunch treats",
+    origin: "ES",
+    weight: 5060,
+    tags: [TAG.indoor, TAG.daily],
+    fulfillment: "own_stock",
+    eur: 18.9,
   }),
 ]

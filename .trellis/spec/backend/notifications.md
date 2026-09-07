@@ -9,7 +9,7 @@ Changes under `src/modules/notification/`, `src/subscribers/order-placed.ts`, `s
 ## Providers in `medusa-config.ts`
 
 1. `@medusajs/medusa/notification-local`, `id: 'local'`, `channels: ['feed']`. Keep this feed channel. Do not remove it when wiring email.
-2. `./src/modules/notification/providers/resend`, `id: 'resend'`, `channels: ['email']`, `api_key: process.env.RESEND_API_KEY`, `from: process.env.RESEND_FROM || 'Velora <orders@mail.velora.example>'` (Velora is a placeholder brand name).
+2. `./src/modules/notification/providers/resend`, `id: 'resend'`, `channels: ['email']`, `api_key: process.env.RESEND_API_KEY`, `from: process.env.RESEND_FROM || 'Xandria <orders@mail.shopxandria.com>'`.
 
 Provider class: `static identifier = "resend"` (`providers/resend/service.ts`).
 
@@ -26,7 +26,7 @@ Provider class: `static identifier = "resend"` (`providers/resend/service.ts`).
 
 ## Templates
 
-`EMAIL_TEMPLATES` in `templates/index.ts`: `order-confirmation`, `order-shipped`, `email-verification`. Unknown template -> `MedusaError` `INVALID_DATA`. Order templates: missing `data.order_id` -> `INVALID_DATA`. `email-verification` requires `code` (string) and `expires_minutes` (finite number); it must not require `order_id`.
+`EMAIL_TEMPLATES` in `templates/index.ts`: `order-confirmation`, `order-shipped`, `email-verification`, `support-request`. Unknown template -> `MedusaError` `INVALID_DATA`. Order templates: missing `data.order_id` -> `INVALID_DATA`. `email-verification` requires `code` (string) and `expires_minutes` (finite number); it must not require `order_id`. `support-request` requires `name`, `email`, and `message`; `order_id` is optional.
 
 Payload types: `templates/types.ts`. Mapper: `order-email.ts`.
 

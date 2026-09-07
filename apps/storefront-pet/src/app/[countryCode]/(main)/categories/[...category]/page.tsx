@@ -22,6 +22,8 @@ type Props = {
   >
 }
 
+export const dynamic = "force-dynamic"
+
 export async function generateStaticParams() {
   const product_categories = await listCategories()
 
@@ -49,6 +51,19 @@ export async function generateStaticParams() {
   return staticParams
 }
 
+function categoryMetaByHandle(
+  handle: string | undefined,
+  t: Awaited<ReturnType<typeof getT>>
+): string | undefined {
+  if (!handle) {
+    return undefined
+  }
+  const key = `store.categoryPage.metaByHandle.${handle.toLowerCase()}`
+  const value = t(key, { brand: BRAND_NAME })
+  // translate() returns the key itself when missing
+  return value === key ? undefined : value
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   try {
@@ -56,8 +71,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
     const t = await getT()
     const categoryDescription = productCategory.description?.trim()
+    const handleFallback = categoryMetaByHandle(productCategory.handle, t)
     const description =
       categoryDescription ||
+      handleFallback ||
       t("store.categoryPage.metaDescriptionFallback", {
         name: productCategory.name,
         brand: BRAND_NAME,

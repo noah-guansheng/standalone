@@ -6,24 +6,24 @@ import SectionHeading from "@modules/common/components/design-system/section-hea
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-/** Descriptive picsum seeds per category handle; unknown handles fall back. */
-const categorySeeds: Record<string, string> = {
-  dogs: "rowan-category-dogs",
-  "dog-food": "rowan-category-dogs",
-  "dog-toys": "rowan-category-dogs",
-  cats: "rowan-category-cats",
-  "cat-food": "rowan-category-cats",
-  "cat-care": "rowan-category-cats",
-  "cat-toys": "rowan-category-cats",
-  "care-pets": "rowan-category-care-pets",
-  "pet-grooming": "rowan-category-care-pets",
+/** Local brand category art under /public/images/categories. */
+const categoryImages: Record<string, string> = {
+  dogs: "/images/categories/dogs.svg",
+  "dog-food": "/images/categories/dogs.svg",
+  "dog-toys": "/images/categories/dogs.svg",
+  cats: "/images/categories/cats.svg",
+  "cat-food": "/images/categories/cats.svg",
+  "cat-care": "/images/categories/cats.svg",
+  "cat-toys": "/images/categories/cats.svg",
+  "care-pets": "/images/categories/care.svg",
+  "pet-grooming": "/images/categories/care.svg",
 }
 
 const imageForCategory = (category: HttpTypes.StoreProductCategory) => {
-  const seed =
-    categorySeeds[(category.handle ?? "").toLowerCase()] ??
-    `rowan-category-${category.handle ?? "collection"}`
-  return `https://picsum.photos/seed/${seed}/800/1000`
+  return (
+    categoryImages[(category.handle ?? "").toLowerCase()] ??
+    "/images/categories/default.svg"
+  )
 }
 
 /** Image-text category cards (layout family: media card grid). */
@@ -65,6 +65,7 @@ export default async function FeaturedCategories({
                       fill
                       sizes="(min-width: 1024px) 25vw, 50vw"
                       className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                      unoptimized
                     />
                   </div>
                   <span className="mt-3 block font-display text-base font-medium text-ink group-hover:text-accent">

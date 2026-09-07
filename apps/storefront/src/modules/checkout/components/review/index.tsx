@@ -1,6 +1,6 @@
 "use client"
 
-import { BILLING_DESCRIPTOR, BRAND_NAME } from "@lib/brand"
+import { BRAND_NAME } from "@lib/brand"
 import { useT } from "@lib/i18n/provider"
 import { clx } from "@modules/common/components/ui"
 
@@ -48,11 +48,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
                 className="mt-3 text-xs text-ink-faint"
                 data-testid="billing-descriptor-note"
               >
-                {t("checkout.review.billingDescriptorPrefix")}
-                <span className="font-medium text-ink-soft">
-                  {BILLING_DESCRIPTOR}
-                </span>
-                {t("checkout.review.billingDescriptorSuffix", {
+                {t("checkout.review.billingDescriptorPrefix", {
                   brand: BRAND_NAME,
                 })}
               </p>

@@ -1,5 +1,11 @@
 "use client"
 
+import {
+  CONSENT_CHANGED_EVENT,
+  COOKIE_CONSENT_ESSENTIAL,
+  COOKIE_CONSENT_MARKETING,
+  type CookieConsentChoice,
+} from "@lib/analytics/consent"
 import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_MAX_AGE } from "@lib/brand"
 import { useT } from "@lib/i18n/provider"
 import Button from "@modules/common/components/design-system/button"
@@ -7,18 +13,17 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { useState } from "react"
 
 /**
- * GDPR cookie notice. The store only sets essential cookies (cart session),
- * so the banner asks for acknowledgment rather than offering tracking opt-ins.
- * than offering tracking opt-ins. It is only mounted by the server wrapper
- * when no choice cookie exists, so the initial client render matches the
- * server markup (no hydration mismatch).
+ * GDPR cookie notice with Consent Mode v2 choices. Marketing scripts load
+ * only after `marketing`. The legacy cookie value `accepted` is treated as
+ * essential-only by analytics/consent.ts.
  */
 export default function CookieConsentBanner() {
   const t = useT()
   const [visible, setVisible] = useState(true)
 
-  const accept = () => {
-    document.cookie = `${COOKIE_CONSENT_KEY}=accepted; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}; SameSite=Lax`
+  const choose = (choice: CookieConsentChoice) => {
+    document.cookie = `${COOKIE_CONSENT_KEY}=${choice}; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}; SameSite=Lax`
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT))
     setVisible(false)
   }
 
@@ -43,14 +48,23 @@ export default function CookieConsentBanner() {
             {t("layout.cookieConsent.privacyPolicy")}
           </LocalizedClientLink>
         </p>
-        <Button
-          onClick={accept}
-          size="small"
-          className="shrink-0"
-          data-testid="cookie-consent-accept"
-        >
-          {t("layout.cookieConsent.accept")}
-        </Button>
+        <div className="flex shrink-0 flex-col gap-2 small:flex-row">
+          <Button
+            onClick={() => choose(COOKIE_CONSENT_ESSENTIAL)}
+            size="small"
+            variant="secondary"
+            data-testid="cookie-consent-essential"
+          >
+            {t("layout.cookieConsent.acceptEssential")}
+          </Button>
+          <Button
+            onClick={() => choose(COOKIE_CONSENT_MARKETING)}
+            size="small"
+            data-testid="cookie-consent-accept"
+          >
+            {t("layout.cookieConsent.acceptMarketing")}
+          </Button>
+        </div>
       </div>
     </div>
   )

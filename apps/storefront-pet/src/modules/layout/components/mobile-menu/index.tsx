@@ -16,6 +16,7 @@ const MobileMenu = ({
 
   const menuLinks = [
     { label: t("layout.mobileMenu.shopAll"), href: "/store" },
+    { label: t("layout.mobileMenu.journal"), href: "/journal" },
     { label: t("layout.mobileMenu.wishlist"), href: "/wishlist" },
     { label: t("layout.mobileMenu.about"), href: "/about" },
     { label: t("layout.mobileMenu.faq"), href: "/faq" },

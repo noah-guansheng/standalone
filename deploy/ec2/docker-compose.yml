@@ -1,0 +1,104 @@
+# Production Medusa on the shared Hong Kong EC2.
+# ALB terminates HTTPS and targets host :9000. Do not publish 80 or 443
+# (443 stays with x-ui). Do not publish 5432 or 6379.
+#
+#   cd deploy/ec2
+#   cp env.example .env
+#   docker compose --env-file .env up -d --build
+#
+# Build context is the repository root. Distinct compose project name so
+# captionpair / alphabrief stacks are not treated as orphans.
+
+name: dtc-medusa
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/ec2/.env}
+      POSTGRES_DB: medusa
+    volumes:
+      - dtc_medusa_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa -d medusa"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - dtc-medusa
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - dtc_medusa_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - dtc-medusa
+
+  backend:
+    image: dtc-backend:prod
+    build:
+      context: ../..
+      dockerfile: apps/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "9000:9000"
+    environment:
+      NODE_ENV: production
+      PORT: "9000"
+      HOST: 0.0.0.0
+      MEDUSA_WORKER_MODE: shared
+      DISABLE_MEDUSA_ADMIN: "false"
+      DATABASE_URL: postgres://medusa:${POSTGRES_PASSWORD}@postgres:5432/medusa?ssl_mode=disable
+      DATABASE_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/ec2/.env}
+      COOKIE_SECRET: ${COOKIE_SECRET:?Set COOKIE_SECRET in deploy/ec2/.env}
+      AUTH_MFA_ENCRYPTION_KEY: ${AUTH_MFA_ENCRYPTION_KEY:-}
+      STORE_CORS: ${STORE_CORS:?Set STORE_CORS to the Vercel origins}
+      ADMIN_CORS: ${ADMIN_CORS:?Set ADMIN_CORS to the public API origin}
+      AUTH_CORS: ${AUTH_CORS:?Set AUTH_CORS to storefronts plus the API origin}
+      BACKEND_PUBLIC_URL: ${BACKEND_PUBLIC_URL:-}
+      STOREFRONT_URL: ${STOREFRONT_URL:-https://shopxandria.com}
+      PET_STOREFRONT_URL: ${PET_STOREFRONT_URL:-https://thehappytail.shop}
+      S3_FILE_URL: ${S3_FILE_URL:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_REGION: ${S3_REGION:-ap-east-1}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 120s
+    networks:
+      - dtc-medusa
+
+volumes:
+  dtc_medusa_pgdata:
+  dtc_medusa_redis:
+
+networks:
+  dtc-medusa:
+    name: dtc-medusa

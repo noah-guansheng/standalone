@@ -12,7 +12,7 @@ Do not recreate a `src/components/` tree at the app root; the starter uses `modu
 
 ```
 apps/storefront/
-├── next.config.js              # images.remotePatterns, env check
+├── next.config.js              # images.remotePatterns (picsum, S3, CloudFront, `*.alicdn.com`)
 ├── tailwind.config.js          # surface/ink/accent tokens
 ├── check-env-variables.js      # requires NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
 ├── .env.template
@@ -28,7 +28,8 @@ apps/storefront/
 │   ├── lib/
 │   │   ├── brand.ts
 │   │   ├── config.ts           # Medusa JS SDK
-│   │   ├── constants.tsx       # paymentInfoMap, isMockGateway
+│   │   ├── geo-country.ts      # IP / platform geo headers for middleware
+│   │   ├── constants.tsx       # paymentInfoMap, isMockGateway, isNowpayments
 │   │   ├── i18n/               # locales, getT, useT, messages/*
 │   │   ├── data/               # "use server" Store API helpers
 │   │   ├── hooks/              # useWishlist, useToggleState, useInView
@@ -48,7 +49,8 @@ Important routes (all under `[countryCode]`):
 | `/wishlist` | localStorage wishlist |
 | `/account` | Login + dashboard (orders, addresses, profile). Logged-out UI is a centered card (no empty nav column). Register/login of unverified customers collect a 6-digit email OTP (`email-code-step`). |
 | `/order/[id]/confirmed` | Order confirmation |
-| `/privacy-policy`, `/shipping`, `/returns`, `/faq`, `/about` | Policy / brand pages |
+| `/privacy-policy`, `/shipping`, `/returns`, `/faq`, `/about`, `/contact`, `/terms-of-use` | Policy / brand / help pages. `/customer-service` redirects to `/contact`. |
+| `/journal`, `/journal/[handle]` | Shoppable journal stories. PDP also shows a related-journal rail. |
 
 There is no storefront `/app` or `/admin`.
 
@@ -72,3 +74,4 @@ New page: add `src/app/[countryCode]/(main)/.../page.tsx` plus module components
 - Age gate: `modules/layout/components/age-gate/`
 - Wishlist: `lib/hooks/use-wishlist.ts` + `app/[countryCode]/(main)/wishlist/page.tsx`
 - Mock pay: `modules/checkout/components/payment-container/mock-container.tsx`
+- Crypto pay: `modules/checkout/components/payment-container/nowpayments-container.tsx`

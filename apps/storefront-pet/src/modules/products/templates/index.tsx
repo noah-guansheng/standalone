@@ -4,12 +4,14 @@ import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductTabs from "@modules/products/components/product-tabs"
-import PrivacyHighlights from "@modules/products/components/privacy-highlights"
+import TrustHighlights from "@modules/products/components/trust-highlights"
+import RelatedJournal from "@modules/journal/templates/related-journal"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import { buildBreadcrumbs, buildProductJsonLd } from "@lib/seo/json-ld"
 import { getProductPrice } from "@lib/util/get-product-price"
+import { productOfferAvailability } from "@lib/util/product-availability"
 import JsonLd from "@modules/common/components/json-ld"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
@@ -38,9 +40,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   }
 
   const { cheapestPrice } = getProductPrice({ product })
-  const inStock = (product.variants ?? []).some(
-    (variant) => variant.inventory_quantity !== 0
-  )
+  const availability = productOfferAvailability(product)
 
   const productJsonLd = buildProductJsonLd({
     product,
@@ -53,7 +53,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           currencyCode: cheapestPrice.currency_code,
         }
       : null,
-    inStock,
+    availability,
   })
 
   const breadcrumbJsonLd = buildBreadcrumbs([
@@ -72,7 +72,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
       >
         {/* Left: gallery (full width on mobile, sticky half column on desktop) */}
         <div className="w-full small:sticky small:top-28 small:w-1/2">
-          <ImageGallery images={images} />
+          <ImageGallery
+            images={images}
+            productTitle={product.title ?? ""}
+            productDetail={product.subtitle ?? product.material ?? ""}
+          />
         </div>
 
         {/* Right / bottom on mobile: info, price, variants, quantity, cart */}
@@ -80,10 +84,13 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ProductInfo product={product} />
           <ProductActions product={product} region={region} />
           <ProductOnboardingCta />
-          <PrivacyHighlights />
+          <TrustHighlights />
           <ProductTabs product={product} />
         </div>
       </div>
+      <Suspense fallback={null}>
+        <RelatedJournal productId={product.id} />
+      </Suspense>
       <div
         className="content-container my-16 small:my-24"
         data-testid="related-products-container"

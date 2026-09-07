@@ -1,0 +1,15 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Storefront checklist: directory, quality, i18n, both apps"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Where new pages and modules go"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Copy, lint, no em-dash, wellness tone"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "Dictionary keys and no hardcoded copy"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "RSC vs client, design-system tokens"}
+{"file": ".trellis/spec/frontend/design-system.md", "reason": "Widget/contact visual tokens"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend checklist for new HTTP routes"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "api/lib layout for support and listing"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "MedusaError on routes"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "Prefixes, no customer email"}
+{"file": ".trellis/spec/backend/notifications.md", "reason": "New support-request email template"}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "fulfillment_mode, draft import, sales channels"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Unit tests and env templates"}
+{"file": ".trellis/tasks/08-26-storefront-pages-ai-1688/design.md", "reason": "Route contracts and env keys"}
+{"file": ".trellis/tasks/08-26-storefront-pages-ai-1688/prd.md", "reason": "Locked requirements and AC"}

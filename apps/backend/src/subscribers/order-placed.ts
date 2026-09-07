@@ -7,6 +7,7 @@ import {
   OrderWorkflowEvents,
 } from "@medusajs/framework/utils"
 
+import { sendMetaCapiPurchase } from "../lib/ads/meta-capi"
 import {
   mapOrderConfirmationData,
   ORDER_EMAIL_FIELDS,
@@ -70,6 +71,16 @@ export default async function orderPlacedHandler({
 
     logger.info(
       `[email] order-confirmation queued for order ${payload.order_id}`
+    )
+
+    await sendMetaCapiPurchase(
+      {
+        id: payload.order_id,
+        email: payload.email,
+        total: payload.total,
+        currency_code: payload.currency_code,
+      },
+      logger
     )
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)

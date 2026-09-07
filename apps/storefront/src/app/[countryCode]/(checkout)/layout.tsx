@@ -1,7 +1,9 @@
 import { BRAND_NAME } from "@lib/brand"
 import { getT } from "@lib/i18n/server"
+import { isAgeVerified } from "@lib/util/age-gate"
 import AgeGate from "@modules/layout/components/age-gate"
 import CookieConsent from "@modules/layout/components/cookie-consent"
+import SupportChat from "@modules/layout/components/support-chat"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ChevronDown } from "@medusajs/icons"
 
@@ -11,10 +13,14 @@ export default async function CheckoutLayout({
   children: React.ReactNode
 }) {
   const t = await getT()
+  const verified = await isAgeVerified()
+
+  if (!verified) {
+    return <AgeGate />
+  }
 
   return (
     <div className="w-full bg-surface relative small:min-h-screen">
-      <AgeGate />
       <div className="h-16 bg-surface border-b border-hairline">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
@@ -42,6 +48,7 @@ export default async function CheckoutLayout({
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
       <CookieConsent />
+      <SupportChat />
     </div>
   )
 }

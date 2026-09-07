@@ -5,7 +5,7 @@
 #   docker build -f apps/backend/Dockerfile -t dtc-backend:prod .
 #
 # Railway: set builder to DOCKERFILE with dockerfilePath apps/backend/Dockerfile
-# and leave the service root at the repository root (see railway.toml).
+# (legacy). Production path is EC2 compose in deploy/ec2/.
 
 FROM node:20-bookworm-slim AS builder
 
@@ -20,6 +20,7 @@ RUN corepack enable
 COPY package.json package-lock.json ./
 COPY apps/backend/package.json ./apps/backend/
 COPY apps/storefront/package.json ./apps/storefront/
+COPY apps/storefront-pet/package.json ./apps/storefront-pet/
 
 RUN npm ci
 

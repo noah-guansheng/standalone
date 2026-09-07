@@ -3,7 +3,8 @@ export const pages = {
   proseLayout: {
     questionsPrompt: "Questions about anything on this page?",
     visitFaq: "Visit our FAQ",
-    contactSupport: "or contact {brand} support.",
+    orWord: "or",
+    contactSupport: "contact {brand} support.",
   },
   about: {
     metaTitle: "About | {brand}",
@@ -48,7 +49,7 @@ export const pages = {
       {
         question: "What will appear on my bank or card statement?",
         answer:
-          "Charges appear as {billingDescriptor}, a neutral descriptor that does not mention the products you bought or the nature of the store.",
+          "Card charges use a discreet, neutral descriptor that does not mention the products you bought or the nature of the store. The exact statement text can vary by payment method and bank.",
       },
       {
         question: "Are your products body-safe?",
@@ -68,7 +69,7 @@ export const pages = {
       {
         question: "Which countries do you ship to?",
         answer:
-          "We currently ship to the United States, Canada, the United Kingdom, and most of the European Union. Availability is confirmed at checkout, and more regions are added over time.",
+          "We currently ship to the United States, Canada, and most of the European Union. UK shipping is paused. Availability is confirmed at checkout, and more regions are added over time.",
       },
       {
         question: "How do you protect my personal data?",
@@ -88,17 +89,17 @@ export const pages = {
       "{brand} shipping destinations, delivery times, and our discreet packaging guarantee.",
     title: "Shipping",
     lead: "{brand} ships orders quickly and discreetly. Here is where we deliver, how long it takes, and what to expect when your parcel arrives.",
-    lastUpdated: "Last updated: August 23, 2026",
+    lastUpdated: "Last updated: September 7, 2026",
     whereWeShipTitle: "Where we ship",
     whereWeShipBody:
-      "We currently ship to the United States, Canada, the United Kingdom, and most countries in the European Union. If your country is not supported at checkout, contact our support team and we will let you know when it becomes available.",
+      "We currently ship to the United States, Canada, and most countries in the European Union. UK shipping is paused while we confirm VAT handling. If your country is not supported at checkout, contact our support team and we will let you know when it becomes available.",
     deliveryTimesTitle: "Delivery times",
     deliveryTimesBody:
       "Orders are processed within 1-2 business days. Estimated delivery times once dispatched:",
     deliveryTimes: [
-      "United States: 3-5 business days",
-      "Canada: 4-7 business days",
-      "United Kingdom and European Union: 5-9 business days",
+      "European Union: 7-15 business days",
+      "United States: 7-15 business days",
+      "Canada: 7-15 business days",
     ],
     trackingNote:
       "All orders include tracking. We will email you the tracking number as soon as your parcel leaves our warehouse.",
@@ -108,6 +109,18 @@ export const pages = {
     costsTitle: "Shipping costs",
     costsBody:
       "Shipping rates are calculated at checkout based on your destination. Orders over a regional threshold qualify for free standard shipping; the threshold is shown at checkout.",
+    carrierTitle: "Who delivers your order",
+    carrierBody:
+      "Orders ship via {carrier}, with tracking from dispatch to doorstep.",
+    freeShippingTitle: "Free shipping",
+    freeShippingBody:
+      "Standard shipping is free on orders over {freeShippingThreshold}. Below that, rates are shown at checkout.",
+    taxesTitle: "Taxes and duties",
+    taxesBody:
+      "EU orders: VAT and any low-value import duty are included in the item price, so you pay nothing extra on delivery. Non-EU orders: any local duties are the recipient's responsibility.",
+    lostParcelsTitle: "Lost or stalled parcels",
+    lostParcelsBody:
+      'If tracking shows no update for 14 days, or shows "delivered" but nothing arrived, contact us within 30 days of dispatch with your order number. We will resolve it with a replacement or full refund.',
     issuesTitle: "Delivery issues",
     issuesBody:
       "If your parcel is delayed, marked delivered but has not arrived, or arrives damaged, contact our support team with your order number and we will make it right with a replacement or refund.",
@@ -118,13 +131,21 @@ export const pages = {
       "{brand} return window, hygiene rules, and how refunds are processed.",
     title: "Returns & refunds",
     lead: "We want you to be completely happy with your purchase. Because our products are intimate, some hygiene rules apply.",
-    lastUpdated: "Last updated: August 23, 2026",
+    lastUpdated: "Last updated: September 7, 2026",
     windowTitle: "Return window",
     windowBody:
       "You may request a return within 30 days of delivery. Items must be unused, in their original packaging, and with all seals intact.",
+    withdrawalTitle: "Your legal right to withdraw (EU & UK)",
+    withdrawalBody:
+      "If you shop from the European Union or the United Kingdom, you have a statutory right to cancel your order within 14 days of receiving it, for any reason, under the EU Consumer Rights Directive and the UK Consumer Contracts Regulations. To cancel, contact us with your order number before the 14 days expire. We will refund all payments, including standard delivery, within 14 days of receiving the returned items or proof of return.",
+    withdrawalException:
+      "Exception: for health-protection and hygiene reasons, this right does not apply to intimate products whose hygiene seal has been broken after delivery. The 30-day window above is offered in addition to, and never replaces, your statutory rights.",
     hygieneTitle: "Hygiene restrictions",
     hygieneBody:
       "For your safety, we cannot accept returns of intimate products that have been opened, used, or whose hygiene seals are broken. Unopened items in sealed packaging can be returned. Accessories, storage items, and unopened care products are eligible for return under the standard rules above.",
+    bundleReturnsTitle: "Sets and bundles",
+    bundleReturnsBody:
+      "If you bought a set, return the full set unused and in its original packaging. We cannot accept a return of only part of a set.",
     howToTitle: "How to start a return",
     howToSteps: [
       "Contact support with your order number and the item to return.",
@@ -133,10 +154,12 @@ export const pages = {
     ],
     faultyTitle: "Faulty or damaged items",
     faultyBody:
-      "If an item arrives damaged or develops a fault within its warranty period, contact us with photos and your order number. We will arrange a replacement or a full refund, including shipping costs, at no charge to you.",
+      "If an item arrives damaged or develops a fault within its warranty period, contact us with photos and your order number. We will arrange a replacement or a full refund, including shipping costs, at no charge to you. Faulty items are covered by a {warrantyMonths}-month warranty from delivery against manufacturing defects.",
+    statutoryGuarantee:
+      "This commercial warranty is in addition to, and never replaces, your statutory two-year guarantee for goods that are not in conformity with the contract.",
     refundsTitle: "Refunds",
     refundsBody:
-      "Once your return is received and inspected, we will process your refund to the original payment method within 5-7 business days. The refund appears on your statement under the same neutral billing descriptor as your original purchase.",
+      "Once your return is received and inspected, we will process your refund to the original payment method within 5-7 business days. Refunds appear under a discreet, neutral billing descriptor similar to your original purchase (exact text can vary by payment method and bank).",
   },
   privacyPolicy: {
     metaTitle: "Privacy Policy | {brand}",
@@ -170,9 +193,9 @@ export const pages = {
       "Every {brand} order ships in plain, unmarked packaging with no logos, product names, or hints about the contents. The sender name on the label is neutral, and our return address does not identify the nature of our business.",
     billingTitle: "Private billing commitment",
     billingBodyPrefix:
-      "Charges from {brand} appear on your bank or card statement as ",
+      "Charges from {brand} are processed with a discreet, neutral billing descriptor that does not reveal what you purchased or the nature of the store. ",
     billingBodySuffix:
-      ", a neutral descriptor that does not reveal what you purchased or where.",
+      "The exact statement text can vary by payment method and bank.",
     cookiesTitle: "Cookies",
     cookiesBody:
       "We use a small number of cookies: an age-verification cookie (stored for 12 months), a cart session cookie, and strictly necessary cookies that keep the store functioning. We also ask for your consent before setting any analytics or marketing cookies, in line with GDPR.",
@@ -182,8 +205,86 @@ export const pages = {
     rightsTitle: "Your rights",
     rightsBody:
       "Depending on where you live, you may have the right to access, correct, export, or delete your personal information. To make a request, contact our support team and we will respond within 30 days. Deleting your account removes your profile and marketing preferences; some order records are retained where the law requires.",
+    controllerTitle: "Data controller",
+    controllerBody:
+      "The data controller is {legalEntityName}, {legalEntityAddress}. For privacy requests, email {supportEmail}.",
     changesTitle: "Changes to this policy",
     changesBody:
       "If we make material changes to this policy, we will update the date at the top of this page and notify customers by email where required.",
+  },
+  contact: {
+    metaTitle: "Contact | {brand}",
+    metaDescription:
+      "Contact {brand} about orders, shipping, returns, and product questions. Chat or send a message.",
+    heading: "How can we help?",
+    subheading:
+      "Use the form for order-specific questions. For packing, billing, shipping, and returns, you can also open the chat in the corner of this page.",
+    hoursTitle: "Hours",
+    hoursBody:
+      "We reply to every message within 1 business day.",
+    emailTitle: "Email",
+    privacyNote:
+      "Please do not include payment card numbers. We already have your order details when you share an order number.",
+    formName: "Name",
+    formEmail: "Email",
+    formOrderId: "Order number (optional)",
+    formMessage: "Message",
+    formSubmit: "Send message",
+    formSending: "Sending",
+    formSuccess: "Thank you. We received your message and will reply by email.",
+    formError: "We could not send that message. Please try again in a moment.",
+    faqPrompt: "Looking for a quick answer?",
+    faqLink: "Read the FAQ",
+  },
+  termsOfUse: {
+    metaTitle: "Terms of Use | {brand}",
+    metaDescription: "Terms that apply when you shop or create an account at {brand}.",
+    title: "Terms of use",
+    lead: "These terms apply when you browse, buy, or create an account on {brand}.",
+    lastUpdated: "Last updated: August 26, 2026",
+    eligibilityTitle: "Who may use this store",
+    eligibilityBody:
+      "You must be 18 or older to shop here. By creating an account or placing an order, you confirm that you meet that requirement.",
+    ordersTitle: "Orders and pricing",
+    ordersBody:
+      "An order is an offer to buy. We may decline or cancel an order if an item is unavailable, if we cannot verify payment, or if we believe the order is fraudulent. Prices and availability can change until we confirm the order.",
+    shippingTitle: "Shipping and risk",
+    shippingBody:
+      "Delivery estimates are not guarantees. Risk of loss passes when the carrier collects the parcel. If a parcel is delayed, marked delivered but missing, or damaged, contact us with your order number so we can help.",
+    returnsTitle: "Returns",
+    returnsBody:
+      "Our returns page describes when you can send an item back. Opened intimate products may be limited for hygiene reasons. Faulty items are replaced or refunded as described there.",
+    accountsTitle: "Accounts",
+    accountsBody:
+      "You are responsible for the email and password you use. Tell us if you think someone else has used your account. We may close accounts that abuse the store or these terms.",
+    contentTitle: "Site content",
+    contentBody:
+      "Product copy, photographs, and brand marks belong to {brand} or our suppliers. You may not copy the catalog for commercial use without permission.",
+    liabilityTitle: "Limitation of liability",
+    liabilityBody:
+      "To the extent the law allows, {brand} is not liable for indirect losses. Nothing in these terms limits liability for death or personal injury caused by negligence, or any duty we cannot exclude by law.",
+    lawTitle: "Governing law",
+    lawBody:
+      "These terms are governed by the laws that apply to our selling entity, without affecting any consumer rights you have in your country of residence.",
+    entityTitle: "Selling entity",
+    entityBody:
+      "These terms are offered by {legalEntityName}, {legalEntityAddress}.",
+    contactTitle: "Questions",
+    contactBody:
+      "If you have questions about these terms, use the contact page and we will reply by email.",
+  },
+  journal: {
+    metaTitle: "Journal | {brand}",
+    metaDescription:
+      "Guides and stories from {brand} on intimate wellness, privacy, and everyday care.",
+    heading: "Journal",
+    subheading:
+      "Quiet guides and product stories, written for people who want honest detail without noise.",
+    emptyTitle: "No stories yet",
+    emptyDescription:
+      "We have not published a journal story yet. New guides will appear here.",
+    emptyCta: "Shop products",
+    shopHeading: "Shop this story",
+    homeCrumb: "Home",
   },
 }

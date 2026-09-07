@@ -4,6 +4,7 @@
  * (same as Store API `total` on this catalog).
  */
 
+import { runtimeEnvAlias } from "../../lib/store-settings/runtime"
 import {
   ESTIMATED_DELIVERY,
   TRACKING_PLACEHOLDER,
@@ -117,7 +118,7 @@ function toStringValue(value: unknown, fallback = ""): string {
 
 function storefrontOrderUrl(orderId: string): string {
   const base = (
-    process.env.STOREFRONT_URL || DEFAULT_STOREFRONT_URL
+    runtimeEnvAlias("STOREFRONT_URL") || DEFAULT_STOREFRONT_URL
   ).replace(/\/$/, "")
   return `${base}/${DEFAULT_COUNTRY_CODE}/order/${orderId}/confirmed`
 }

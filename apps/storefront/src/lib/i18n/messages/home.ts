@@ -1,4 +1,4 @@
-/** Homepage section copy: hero, trust strip, categories, brand story, bestsellers. */
+/** Homepage section copy: hero, trust strip, categories, brand story, bestsellers, journal. */
 export const home = {
   metaTitle: "{brand} | Intimate wellness, thoughtfully made",
   metaDescription:
@@ -16,7 +16,7 @@ export const home = {
       "Every order ships in plain, unmarked boxes with no hint of what is inside.",
     privateBillingTitle: "Private billing",
     privateBillingBody:
-      "Your statement shows a neutral descriptor. {brand} never appears on your card.",
+      "Card charges use a discreet, neutral descriptor. Exact statement text can vary by payment method; {brand} is not named as a product store.",
     trackedDeliveryTitle: "Tracked delivery",
     trackedDeliveryBody:
       "Fast, tracked shipping with a neutral return address on every parcel.",
@@ -40,5 +40,10 @@ export const home = {
     title: "Bestsellers",
     description: "The pieces our community reaches for most.",
     viewAll: "View all products",
+  },
+  journal: {
+    title: "From the journal",
+    description: "Guides and stories from the collection.",
+    viewAll: "All stories",
   },
 }

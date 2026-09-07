@@ -48,6 +48,23 @@ Existing unit tests:
 - `src/modules/notification/__tests__/resend-provider.unit.spec.ts`
 - `src/modules/auth/verification/otp/__tests__/otp-code.unit.spec.ts`
 - `src/modules/auth/verification/otp/__tests__/otp-provider.unit.spec.ts`
+- `src/lib/product-import/__tests__/sanitize-csv.unit.spec.ts`
+- `src/lib/product-listing/__tests__/map-dropship-listing.unit.spec.ts`
+- `src/lib/product-listing/__tests__/find-existing-listing.unit.spec.ts`
+- `src/lib/product-listing/__tests__/ingest-token.unit.spec.ts`
+- `src/lib/product-listing/__tests__/is-1688-listing.unit.spec.ts`
+- `src/lib/support-chat/__tests__/complete-chat.unit.spec.ts`
+- `src/lib/support-messages/__tests__/parse-support-message.unit.spec.ts`
+- `src/lib/pet-order-claim/__tests__/select-claimable-orders.unit.spec.ts`
+- `src/modules/payment/providers/nowpayments/__tests__/adapter.unit.spec.ts`
+- `src/modules/payment/providers/nowpayments/__tests__/verify-ipn.unit.spec.ts`
+- `src/modules/store-settings/__tests__/crypto.unit.spec.ts`
+- `src/modules/store-settings/__tests__/catalog.unit.spec.ts`
+- `src/lib/store-settings/__tests__/runtime.unit.spec.ts`
+- `src/lib/journal/__tests__/publish-story.unit.spec.ts` (adult upload-only, pet embed, body/products)
+- `src/lib/journal/__tests__/embed.unit.spec.ts`
+- `src/lib/journal/__tests__/channel.unit.spec.ts`
+- `src/lib/journal/__tests__/slug.unit.spec.ts`
 
 **PowerShell**: do not run `TEST_TYPE=unit npm run test:unit`. `VAR=value cmd` is Unix. From `apps/backend`:
 

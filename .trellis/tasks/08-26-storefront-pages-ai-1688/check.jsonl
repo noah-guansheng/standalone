@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Copy, lint, wellness, both storefronts"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "No hardcoded strings, no em-dash"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Route and module placement"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "MedusaError vs 500"}
+{"file": ".trellis/spec/backend/logging-guidelines.md", "reason": "No PII in logs"}
+{"file": ".trellis/spec/backend/notifications.md", "reason": "Email template contract"}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "Draft dropship metadata"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Unit tests PowerShell"}
+{"file": ".trellis/tasks/08-26-storefront-pages-ai-1688/prd.md", "reason": "Acceptance criteria"}
+{"file": ".trellis/tasks/08-26-storefront-pages-ai-1688/design.md", "reason": "API contracts to verify"}

@@ -6,6 +6,7 @@ import { OptionValueIds } from "@lib/util/product-option-filters"
 import { sortProducts } from "@lib/util/sort-products"
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { CATALOG_FETCH_CACHE, STORE_PRODUCT_FIELDS } from "./catalog-cache"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
 import { getRegion, retrieveRegion } from "./regions"
 
@@ -70,13 +71,12 @@ export const listProducts = async ({
           limit,
           offset,
           region_id: region?.id,
-          fields:
-            "*variants.calculated_price,+variants.inventory_quantity,*variants.images,*variants.options,+metadata,+tags,",
+          fields: STORE_PRODUCT_FIELDS,
           ...queryParams,
         },
         headers,
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ products, count }) => {
@@ -94,8 +94,8 @@ export const listProducts = async ({
 }
 
 /**
- * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
- * It will then return the paginated products based on the page and limit parameters.
+ * Fetches up to 100 products from Medusa, then sorts and paginates in this process.
+ * Catalog requests are not cached; Admin publish/unpublish is visible on the next load.
  */
 export const listProductsWithSort = async ({
   page = 0,

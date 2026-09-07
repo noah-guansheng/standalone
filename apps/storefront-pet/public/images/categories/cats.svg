@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Cats category">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8EEF5"/>
+      <stop offset="100%" stop-color="#B7C7D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="780" rx="200" ry="36" fill="#8FA3B8" opacity="0.35"/>
+  <g fill="#4A5568">
+    <ellipse cx="400" cy="540" rx="140" ry="160"/>
+    <path d="M270 300 L310 420 L250 420 Z"/>
+    <path d="M530 300 L550 420 L490 420 Z"/>
+    <ellipse cx="400" cy="400" rx="105" ry="95"/>
+    <ellipse cx="400" cy="435" rx="18" ry="12" fill="#2D3748"/>
+    <circle cx="360" cy="380" r="9" fill="#F7FAFC"/>
+    <circle cx="440" cy="380" r="9" fill="#F7FAFC"/>
+    <path d="M400 450 Q360 470 340 455" fill="none" stroke="#CBD5E0" stroke-width="6"/>
+    <path d="M400 450 Q440 470 460 455" fill="none" stroke="#CBD5E0" stroke-width="6"/>
+  </g>
+  <text x="400" y="920" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#2D3748">Cats</text>
+</svg>

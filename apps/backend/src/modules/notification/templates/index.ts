@@ -3,17 +3,20 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { renderEmailVerification } from "./email-verification"
 import { renderOrderConfirmation } from "./order-confirmation"
 import { renderOrderShipped } from "./order-shipped"
+import { renderSupportRequest } from "./support-request"
 import type {
   EmailVerificationData,
   OrderConfirmationEmailData,
   OrderShippedEmailData,
   RenderedEmail,
+  SupportRequestEmailData,
 } from "./types"
 
 export const EMAIL_TEMPLATES = {
   "order-confirmation": "order-confirmation",
   "order-shipped": "order-shipped",
   "email-verification": "email-verification",
+  "support-request": "support-request",
 } as const
 
 export type EmailTemplateName = keyof typeof EMAIL_TEMPLATES
@@ -29,6 +32,34 @@ function requireOrderTemplateData<T extends { order_id: string }>(
     )
   }
   return data as unknown as T
+}
+
+function requireSupportRequestData(
+  template: string,
+  data: Record<string, unknown> | null | undefined
+): SupportRequestEmailData {
+  const name = typeof data?.name === "string" ? data.name.trim() : ""
+  const email = typeof data?.email === "string" ? data.email.trim() : ""
+  const message = typeof data?.message === "string" ? data.message.trim() : ""
+  if (!name || !email || !message) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `Email template "${template}" is missing name, email, or message.`
+    )
+  }
+  const orderId =
+    typeof data?.order_id === "string" && data.order_id.trim()
+      ? data.order_id.trim()
+      : undefined
+  const topic =
+    typeof data?.topic === "string" && data.topic.trim()
+      ? data.topic.trim()
+      : undefined
+  const storefront =
+    typeof data?.storefront === "string" && data.storefront.trim()
+      ? data.storefront.trim()
+      : undefined
+  return { name, email, message, order_id: orderId, topic, storefront }
 }
 
 function requireEmailVerificationData(
@@ -67,6 +98,8 @@ export function renderEmailTemplate(
       )
     case EMAIL_TEMPLATES["email-verification"]:
       return renderEmailVerification(requireEmailVerificationData(template, data))
+    case EMAIL_TEMPLATES["support-request"]:
+      return renderSupportRequest(requireSupportRequestData(template, data))
     default:
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
@@ -80,5 +113,11 @@ export type {
   OrderConfirmationEmailData,
   OrderShippedEmailData,
   RenderedEmail,
+  SupportRequestEmailData,
 }
-export { renderEmailVerification, renderOrderConfirmation, renderOrderShipped }
+export {
+  renderEmailVerification,
+  renderOrderConfirmation,
+  renderOrderShipped,
+  renderSupportRequest,
+}

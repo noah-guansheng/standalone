@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import { listRegions } from "@lib/data/regions"
 import { BRAND_NAME } from "@lib/brand"
-import { getT } from "@lib/i18n/server"
+import { getServerMessages, getT } from "@lib/i18n/server"
 import { HttpTypes, StoreRegion } from "@medusajs/types"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -21,6 +21,8 @@ type Props = {
     }
   >
 }
+
+export const dynamic = "force-dynamic"
 
 export async function generateStaticParams() {
   const product_categories = await listCategories()
@@ -55,8 +57,22 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const productCategory = await getCategoryByHandle(params.category)
 
     const t = await getT()
+    const messages = await getServerMessages()
+    const handle = (
+      productCategory.handle ||
+      params.category[params.category.length - 1] ||
+      ""
+    ).toLowerCase()
+    const fromHandleTemplate =
+      messages.store.categoryPage.metaByHandle?.[
+        handle as keyof typeof messages.store.categoryPage.metaByHandle
+      ]
+    const fromHandle = fromHandleTemplate
+      ? fromHandleTemplate.replace(/\{brand\}/g, BRAND_NAME)
+      : ""
     const categoryDescription = productCategory.description?.trim()
     const description =
+      fromHandle ||
       categoryDescription ||
       t("store.categoryPage.metaDescriptionFallback", {
         name: productCategory.name,

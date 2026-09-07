@@ -45,6 +45,31 @@ function productionImagePatterns() {
  */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/categories/vibrators",
+        destination: "/categories/personal-massagers",
+        permanent: true,
+      },
+      {
+        source: "/categories/vibrators/:path*",
+        destination: "/categories/personal-massagers/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:countryCode/categories/vibrators",
+        destination: "/:countryCode/categories/personal-massagers",
+        permanent: true,
+      },
+      {
+        source: "/:countryCode/categories/vibrators/:path*",
+        destination: "/:countryCode/categories/personal-massagers/:path*",
+        permanent: true,
+      },
+    ]
+  },
+
   logging: {
     fetches: {
       fullUrl: true,
@@ -68,11 +93,19 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "*.alicdn.com",
+      },
+      {
+        protocol: "https",
         hostname: "*.s3.*.amazonaws.com",
       },
       {
         protocol: "https",
         hostname: "*.s3.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.cloudfront.net",
       },
       ...productionImagePatterns(),
       ...(S3_HOSTNAME && S3_PATHNAME

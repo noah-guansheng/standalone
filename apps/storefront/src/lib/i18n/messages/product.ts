@@ -1,7 +1,8 @@
 /** PDP copy: actions, price, specs, privacy highlights, related, gallery. */
 export const product = {
   metaTitle: "{title} | {brand}",
-  metaDescription: "{title}",
+  metaDescription:
+    "{title}. Body-safe materials, discreet packaging, and private cross-border fulfillment from {brand}.",
   actions: {
     quantity: "Quantity",
     decreaseQuantity: "Decrease quantity",
@@ -18,9 +19,11 @@ export const product = {
     save: "Save {percent}%",
   },
   gallery: {
-    imageAlt: "Product image {index}",
-    viewImage: "View image {index}",
+    imageAlt: "{title}",
+    viewImage: "View image {index} of {title}",
     imagesLabel: "Product images",
+    previousImage: "Previous image",
+    nextImage: "Next image",
   },
   tabs: {
     specifications: "Specifications",
@@ -31,9 +34,9 @@ export const product = {
     weight: "Weight",
     dimensions: "Dimensions",
     tags: "Tags",
-    fastDeliveryTitle: "Fast delivery",
+    fastDeliveryTitle: "Tracked delivery",
     fastDeliveryBody:
-      "Your package arrives in 3-5 business days, discreetly sealed.",
+      "Tracked delivery in a discreet parcel. See the Shipping page for current times.",
     simpleExchangesTitle: "Simple exchanges",
     simpleExchangesBody: "Not quite right? We will exchange it for a new one.",
     easyReturnsTitle: "Easy returns",
@@ -44,7 +47,8 @@ export const product = {
     discreetPackagingBody:
       "Plain, unmarked box. No brand name or product hints on the outside.",
     neutralBillingTitle: "Neutral billing",
-    neutralBillingBody: 'Your statement reads "{billingDescriptor}". Nothing else.',
+    neutralBillingBody:
+      "Card charges use a discreet, neutral descriptor that does not name the store or what you bought. Exact text can vary by payment method.",
     bodySafeTitle: "Body-safe materials",
     bodySafeBody:
       "Every material is body-safe and quality checked before it ships.",
@@ -53,6 +57,10 @@ export const product = {
     title: "You may also like",
     description: "More from the {collection}.",
     collectionFallback: "collection",
+  },
+  journal: {
+    title: "From the journal",
+    description: "Stories that feature this product.",
   },
   onboardingCta: {
     title: "Your demo product was successfully created!",

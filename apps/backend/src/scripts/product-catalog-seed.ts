@@ -256,6 +256,44 @@ async function ensureCategories(
       .map((category) => [String(category.handle), String(category.id)])
   )
 
+  // Rename legacy restrained-display category slug away from an explicit handle.
+  const legacyVibratorsId = idsByHandle.get("vibrators")
+  if (legacyVibratorsId && !idsByHandle.has("personal-massagers")) {
+    const personalMassagers = CATALOG_CATEGORIES.find(
+      (category) => category.handle === "personal-massagers"
+    )
+    await updateProductCategoriesWorkflow(container).run({
+      input: {
+        selector: { id: legacyVibratorsId },
+        update: {
+          handle: "personal-massagers",
+          name: personalMassagers?.name ?? "Personal Massagers",
+          description:
+            personalMassagers?.description ??
+            "Quiet personal massagers for solo wellness routines.",
+        },
+      },
+    })
+    idsByHandle.delete("vibrators")
+    idsByHandle.set("personal-massagers", legacyVibratorsId)
+    logger.info(
+      "Renamed category handle vibrators -> personal-massagers."
+    )
+  } else if (legacyVibratorsId && idsByHandle.has("personal-massagers")) {
+    await updateProductCategoriesWorkflow(container).run({
+      input: {
+        selector: { id: legacyVibratorsId },
+        update: {
+          is_active: false,
+          is_internal: true,
+        },
+      },
+    })
+    logger.info(
+      "Deactivated legacy vibrators category; personal-massagers already exists."
+    )
+  }
+
   const missingParents = CATALOG_CATEGORIES.filter(
     (category) => !category.parentHandle && !idsByHandle.has(category.handle)
   )

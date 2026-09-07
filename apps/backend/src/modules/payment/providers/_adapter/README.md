@@ -16,6 +16,10 @@ src/modules/payment/providers/
   mock/                # reference implementation (dev/demo only)
     adapter.ts         # gateway logic: API calls, state machine, webhooks
     index.ts           # Medusa glue: AbstractPaymentProvider + ModuleProvider
+  nowpayments/         # hosted invoice crypto; extra id adult/pet
+    adapter.ts
+    index.ts           # identifier "nowpayments"
+    channels.ts        # env -> provider registrations
 src/api/hooks/payment/
   [provider]/route.ts         # webhook entry for every channel: dispatch event
   mock/simulate/route.ts      # mock-only dev helper to fire test webhooks
@@ -64,11 +68,12 @@ src/api/hooks/payment/
    `{ resolve: "./src/modules/payment/providers/asiabill" }`.
    Medusa registers it as `pp_<identifier>` (`pp_asiabill`). Only add an
    `id` option when running multiple accounts of the same channel; the key
-   then becomes `pp_<identifier>_<id>`.
-5. **Attach to regions**: add `"pp_asiabill"` to `PAYMENT_PROVIDERS` in
-   `src/migration-scripts/attach-payment-providers.ts` and run
-   `npm run seed` in `apps/backend` (= `medusa db:migrate:scripts`; scripts
-   are tracked by filename, so bump the script name for each change).
+   then becomes `pp_<identifier>_<id>`. NOWPayments does this for adult vs pet
+   (`pp_nowpayments_adult`, `pp_nowpayments_pet`).
+5. **Attach to regions**: add a **new** migration-script (filename-tracked).
+   NOWPayments uses `attach-nowpayments-providers.ts` and only attaches
+   providers that are actually registered (API key present). Do not edit
+   `attach-payment-providers.ts` to add a later channel; that file already ran.
 6. **Webhooks need no new route**: the `/hooks/payment/[provider]` route
    dispatches to any registered `pp_*` provider. Configure the gateway to
    POST to `https://<host>/hooks/payment/asiabill`.

@@ -84,7 +84,10 @@ const CartDropdown = ({
       onMouseLeave={close}
     >
       <Popover className="relative h-full">
-        <PopoverButton className="h-full">
+        <PopoverButton
+          className="h-full"
+          aria-label={t("layout.cartDropdown.cartAriaLabel", { count: totalItems })}
+        >
           <LocalizedClientLink
             className="relative flex items-center gap-2 text-ink hover:text-accent transition-colors"
             href="/cart"
@@ -92,12 +95,14 @@ const CartDropdown = ({
             data-testid="nav-cart-link"
           >
             <ShoppingCart className="h-[18px] w-[18px]" />
-            <span
-              className="flex h-5 min-w-5 items-center justify-center rounded-pill bg-accent px-1 text-[11px] font-semibold text-accent-ink"
-              data-testid="nav-cart-count"
-            >
-              {totalItems}
-            </span>
+            {totalItems > 0 ? (
+              <span
+                className="flex h-5 min-w-5 items-center justify-center rounded-pill bg-accent px-1 text-[11px] font-semibold text-accent-ink"
+                data-testid="nav-cart-count"
+              >
+                {totalItems}
+              </span>
+            ) : null}
           </LocalizedClientLink>
         </PopoverButton>
         <Transition

@@ -80,23 +80,25 @@ const RefinementList = ({
     })
 
   return (
-    <div className="flex flex-col gap-10 py-4 mb-8 small:px-0 pl-6 small:min-w-[250px] small:ml-[1.675rem]">
-      <SortProducts
-        sortBy={sortBy}
-        setQueryParams={setQueryParams}
-        data-testid={dataTestId}
-      />
-      <PriceRanges
-        selected={selectedPriceRanges}
-        setPriceRanges={setPriceRanges}
-      />
-      {!hideOptionsPicker && (
-        <OptionsPicker
-          selectedValueIds={selectedOptionValueIds}
-          setOptionValueIds={setOptionValueIds}
+    <aside className="mb-8 flex flex-col py-4 pl-6 small:sticky small:top-24 small:z-10 small:mb-0 small:ml-[1.675rem] small:min-w-[250px] small:self-start small:bg-surface small:px-0 small:pr-3">
+      <div className="flex flex-col gap-10 small:max-h-[calc(100vh-6rem)] small:overflow-y-auto small:overscroll-contain">
+        <SortProducts
+          sortBy={sortBy}
+          setQueryParams={setQueryParams}
+          data-testid={dataTestId}
         />
-      )}
-    </div>
+        <PriceRanges
+          selected={selectedPriceRanges}
+          setPriceRanges={setPriceRanges}
+        />
+        {!hideOptionsPicker && (
+          <OptionsPicker
+            selectedValueIds={selectedOptionValueIds}
+            setOptionValueIds={setOptionValueIds}
+          />
+        )}
+      </div>
+    </aside>
   )
 }
 

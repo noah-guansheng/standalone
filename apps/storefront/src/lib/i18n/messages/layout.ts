@@ -2,6 +2,7 @@
 export const layout = {
   nav: {
     shopAll: "Shop all",
+    journal: "Journal",
     search: "Search",
     searchProducts: "Search products",
     account: "Account",
@@ -14,6 +15,7 @@ export const layout = {
     closeMenu: "Close menu",
     menu: "Menu",
     shopAll: "Shop all",
+    journal: "Journal",
     wishlist: "Wishlist",
     about: "About",
     faq: "FAQ",
@@ -39,10 +41,11 @@ export const layout = {
     transferring: "Transferring..",
   },
   freeShippingNudge: {
-    titleFree: "Free Shipping unlocked!",
-    titleLocked: "Unlock Free Shipping",
+    titleFree: "Free shipping unlocked",
+    titleLocked: "Unlock free shipping from {threshold}",
     remainingPrefix: "Only",
     remainingSuffix: "away",
+    hint: "Add another item to reach {threshold} and unlock free standard shipping.",
     dismissAriaLabel: "Dismiss free shipping notice",
     viewCart: "View cart",
     viewProducts: "View products",
@@ -50,9 +53,11 @@ export const layout = {
   cookieConsent: {
     ariaLabel: "Cookie consent",
     message:
-      "We use a few essential cookies to run the store and remember your age check. No tracking, no marketing.",
+      "We use essential cookies to run the store and remember your age check. Optional analytics and marketing cookies help us improve the store and measure ads.",
     privacyPolicy: "Privacy policy",
     accept: "Accept",
+    acceptEssential: "Essential only",
+    acceptMarketing: "Allow analytics and marketing",
   },
   ageGate: {
     ariaLabel: "Age verification",
@@ -98,9 +103,11 @@ export const layout = {
     returns: "Returns",
     contact: "Contact",
     aboutUs: "About",
+    journal: "Journal",
     privacyPolicy: "Privacy policy",
+    termsOfUse: "Terms of use",
     discreetPackaging: "Discreet packaging",
-    privateBilling: "Private billing as {billingDescriptor}",
+    privateBilling: "Private, discreet billing",
     adultsOnly: "Adults only: 18+",
     copyright: "© {year} {brand}. All rights reserved.",
     privacyPromise:
@@ -109,5 +116,17 @@ export const layout = {
   checkoutLayout: {
     backToShoppingCart: "Back to shopping cart",
     back: "Back",
+  },
+  supportChat: {
+    launcherLabel: "Open customer service chat",
+    closeLabel: "Close chat",
+    title: "Customer service",
+    intro:
+      "Ask about packing, billing, shipping, or returns. For a specific order, include the order number or use the contact form.",
+    placeholder: "Type your question",
+    send: "Send",
+    sending: "Sending",
+    error: "We could not send that message. Please try again or use the contact form.",
+    emptyReply: "I am here if you need help with packing, shipping, or returns.",
   },
 }

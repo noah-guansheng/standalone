@@ -8,11 +8,13 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import JsonLd from "@modules/common/components/json-ld"
+import { listCategories } from "@lib/data/categories"
 import { buildBreadcrumbs } from "@lib/seo/json-ld"
+import { categoryAndDescendantIds } from "@lib/util/category-ids"
 import { HttpTypes } from "@medusajs/types"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 
-export default function CategoryTemplate({
+export default async function CategoryTemplate({
   category,
   sortBy,
   page,
@@ -31,6 +33,9 @@ export default function CategoryTemplate({
   const sort = sortBy || "created_at"
 
   if (!category || !countryCode) notFound()
+
+  const allCategories = await listCategories()
+  const categoryIds = categoryAndDescendantIds(category, allCategories)
 
   const parents = [] as HttpTypes.StoreProductCategory[]
 
@@ -112,6 +117,7 @@ export default function CategoryTemplate({
               sortBy={sort}
               page={pageNumber}
               categoryId={category.id}
+              categoryIds={categoryIds}
               countryCode={countryCode}
               optionValueIds={optionValueIds}
               priceRanges={priceRanges}

@@ -11,13 +11,13 @@ export default async function TrustStrip() {
   const promises = [
     {
       icon: ArchiveBox,
-      title: t("home.trustStrip.discreetPackagingTitle"),
-      copy: t("home.trustStrip.discreetPackagingBody"),
+      title: t("home.trustStrip.vetInformedTitle"),
+      copy: t("home.trustStrip.vetInformedBody"),
     },
     {
       icon: EyeSlash,
-      title: t("home.trustStrip.privateBillingTitle"),
-      copy: t("home.trustStrip.privateBillingBody", {
+      title: t("home.trustStrip.clearBillingTitle"),
+      copy: t("home.trustStrip.clearBillingBody", {
         brand: BRAND_NAME,
         billingDescriptor: BILLING_DESCRIPTOR,
       }),

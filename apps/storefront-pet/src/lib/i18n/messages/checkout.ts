@@ -56,6 +56,10 @@ export const checkout = {
     mockGatewayBody:
       "Development-only channel. No real charge happens: confirming authorizes and captures the payment instantly through the mock provider.",
     mockConfirmPayment: "Confirm payment",
+    cryptoTitle: "Pay with cryptocurrency",
+    cryptoBody:
+      "You will continue to NOWPayments to pay in USDT or another supported coin. The amount charged matches your euro total.",
+    cryptoContinue: "Continue to crypto payment",
     paymentTitles: {
       creditCard: "Credit card",
       iDeal: "iDeal",
@@ -63,6 +67,7 @@ export const checkout = {
       paypal: "PayPal",
       manualPayment: "Manual Payment",
       mockGateway: "Mock Gateway (dev)",
+      crypto: "Cryptocurrency",
     },
   },
   discount: {

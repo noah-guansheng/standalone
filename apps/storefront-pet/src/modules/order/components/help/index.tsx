@@ -23,7 +23,7 @@ const Help = () => {
         </li>
         <li>
           <LocalizedClientLink
-            href="/contact"
+            href="/returns"
             className="transition-colors hover:text-accent"
           >
             {t("order.help.returnsAndExchanges")}

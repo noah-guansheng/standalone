@@ -51,7 +51,13 @@ export default async function ProseLayout({
           >
             {t("pages.proseLayout.visitFaq")}
           </LocalizedClientLink>{" "}
-          {t("pages.proseLayout.contactSupport", { brand: BRAND_NAME })}
+          {t("pages.proseLayout.orWord")}{" "}
+          <LocalizedClientLink
+            href="/contact"
+            className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-deep"
+          >
+            {t("pages.proseLayout.contactSupport", { brand: BRAND_NAME })}
+          </LocalizedClientLink>
         </p>
       </Container>
     </div>

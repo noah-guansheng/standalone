@@ -3,6 +3,9 @@
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { useT } from "@lib/i18n/provider"
+import { trackAddToCart } from "@lib/analytics/data-layer"
+import { isVariantPurchasable } from "@lib/util/product-availability"
+import { getPricesForVariant } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
@@ -30,6 +33,18 @@ const optionsAsKeymap = (
   }, {})
 }
 
+function firstPurchasableOptions(
+  product: HttpTypes.StoreProduct
+): Record<string, string | undefined> {
+  if (!product.variants?.length) {
+    return {}
+  }
+  const ready =
+    product.variants.find((variant) => isVariantPurchasable(variant)) ??
+    product.variants[0]
+  return optionsAsKeymap(ready.options) ?? {}
+}
+
 export default function ProductActions({
   product,
   disabled,
@@ -39,18 +54,26 @@ export default function ProductActions({
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const [options, setOptions] = useState<Record<string, string | undefined>>({})
+  const [options, setOptions] = useState<Record<string, string | undefined>>(
+    () => firstPurchasableOptions(product)
+  )
   const [quantity, setQuantity] = useState(1)
   const [isAdding, setIsAdding] = useState(false)
   const countryCode = useParams().countryCode as string
 
-  // If there is only 1 variant, preselect the options
+  // Keep the first purchasable variant selected if the product payload
+  // arrives empty on the first render, then hydrates with variants.
   useEffect(() => {
-    if (product.variants?.length === 1) {
-      const variantOptions = optionsAsKeymap(product.variants[0].options)
-      setOptions(variantOptions ?? {})
+    if (!product.variants?.length) {
+      return
     }
-  }, [product.variants])
+    setOptions((current) => {
+      if (Object.keys(current).length) {
+        return current
+      }
+      return firstPurchasableOptions(product)
+    })
+  }, [product])
 
   const selectedVariant = useMemo(() => {
     if (!product.variants || product.variants.length === 0) {
@@ -97,28 +120,10 @@ export default function ProductActions({
   }, [selectedVariant, isValidVariant, router, pathname, searchParams])
 
   // check if the selected variant is in stock
-  const inStock = useMemo(() => {
-    // If we don't manage inventory, we can always add to cart
-    if (selectedVariant && !selectedVariant.manage_inventory) {
-      return true
-    }
-
-    // If we allow back orders on the variant, we can add to cart
-    if (selectedVariant?.allow_backorder) {
-      return true
-    }
-
-    // If there is inventory available, we can add to cart
-    if (
-      selectedVariant?.manage_inventory &&
-      (selectedVariant?.inventory_quantity || 0) > 0
-    ) {
-      return true
-    }
-
-    // Otherwise, we can't add to cart
-    return false
-  }, [selectedVariant])
+  const inStock = useMemo(
+    () => isVariantPurchasable(selectedVariant),
+    [selectedVariant]
+  )
 
   const actionsRef = useRef<HTMLDivElement>(null)
 
@@ -130,13 +135,22 @@ export default function ProductActions({
 
     setIsAdding(true)
 
-    await addToCart({
-      variantId: selectedVariant.id,
-      quantity,
-      countryCode,
-    })
-
-    setIsAdding(false)
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity,
+        countryCode,
+      })
+      const price = getPricesForVariant(selectedVariant)
+      trackAddToCart({
+        itemId: selectedVariant.id,
+        itemName: product.title ?? undefined,
+        value: price ? price.calculated_price_number * quantity : undefined,
+        currency: price?.currency_code,
+      })
+    } finally {
+      setIsAdding(false)
+    }
   }
 
   return (
@@ -215,9 +229,9 @@ export default function ProductActions({
             isLoading={isAdding}
             data-testid="add-product-button"
           >
-            {!selectedVariant && !options
-              ? t("product.actions.selectVariant")
-              : !inStock || !isValidVariant
+            {!selectedVariant || !isValidVariant
+              ? t("product.actions.selectOptions")
+              : !inStock
               ? t("product.actions.outOfStock")
               : t("product.actions.addToCart")}
           </Button>

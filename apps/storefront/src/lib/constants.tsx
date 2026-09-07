@@ -1,6 +1,16 @@
 import { CreditCard, Paypal } from "@medusajs/icons"
 import React from "react"
 
+const CryptoMark = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 16 16"
+    className="h-4 w-4 fill-current"
+  >
+    <path d="M8 1.2A6.8 6.8 0 1 0 8 14.8 6.8 6.8 0 0 0 8 1.2Zm.4 2.4 1.7.5-.3 1.1 1.1.3-.4 1.2-1.1-.3-.2.7 1.3.4-.4 1.2-1.3-.4-.5 1.6-1.3-.4.5-1.6-1.1-.3.4-1.2 1.1.3.2-.6-1.2-.4.4-1.2 1.2.3.3-1.1 1.6.4Zm-.2 2.3-.2.7 1.2.3.2-.7-1.2-.3Zm.3 2.2-.2.6 1.3.4.2-.7-1.3-.3Z" />
+  </svg>
+)
+
 /**
  * Map of payment provider_id to their title key and icon. Titles are
  * dictionary keys under `checkout.payment.paymentTitles`, resolved at render
@@ -38,12 +48,36 @@ export const paymentInfoMap: Record<
     title: "mockGateway",
     icon: <CreditCard />,
   },
-  // Add more payment providers here
+  pp_nowpayments: {
+    title: "crypto",
+    icon: <CryptoMark />,
+  },
+  pp_nowpayments_adult: {
+    title: "crypto",
+    icon: <CryptoMark />,
+  },
+  pp_nowpayments_pet: {
+    title: "crypto",
+    icon: <CryptoMark />,
+  },
+}
+
+export const getPaymentInfo = (providerId?: string) => {
+  if (!providerId) {
+    return undefined
+  }
+  if (paymentInfoMap[providerId]) {
+    return paymentInfoMap[providerId]
+  }
+  if (providerId.startsWith("pp_nowpayments")) {
+    return paymentInfoMap.pp_nowpayments
+  }
+  return undefined
 }
 
 /** Resolve the display title key for a provider id (fallback to the id). */
 export const getPaymentTitleKey = (providerId?: string) =>
-  (providerId && paymentInfoMap[providerId]?.title) || providerId || ""
+  getPaymentInfo(providerId)?.title || providerId || ""
 
 // This only checks if it is native stripe or medusa payments for card payments, it ignores the other stripe-based providers
 export const isStripeLike = (providerId?: string) => {
@@ -62,6 +96,18 @@ export const isManual = (providerId?: string) => {
 /** Mock gateway from `apps/backend/src/modules/payment/providers/mock`. */
 export const isMockGateway = (providerId?: string) => {
   return providerId?.startsWith("pp_mock")
+}
+
+/** NOWPayments hosted invoice (`pp_nowpayments` / `_adult` / `_pet`). */
+export const isNowpayments = (providerId?: string) => {
+  return Boolean(providerId?.startsWith("pp_nowpayments"))
+}
+
+export const nowpaymentsInvoiceUrl = (
+  data?: Record<string, unknown> | null
+): string | null => {
+  const url = data?.invoice_url
+  return typeof url === "string" && url.startsWith("http") ? url : null
 }
 
 // Add currencies that don't need to be divided by 100

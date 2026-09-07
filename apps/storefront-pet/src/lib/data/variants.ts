@@ -3,6 +3,7 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 
+import { CATALOG_FETCH_CACHE } from "./catalog-cache"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
 
 export const retrieveVariant = async (
@@ -30,7 +31,7 @@ export const retrieveVariant = async (
         },
         headers,
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ variant }) => variant)

@@ -11,7 +11,8 @@ export type FaqItem = {
 
 /**
  * Accessible FAQ accordion built on the Radix primitives already used in the
- * store. Avoids a long divide-y list per the design-system-brief layout rules.
+ * store. Answers stay in the initial HTML (forceMount) so crawlers can read
+ * them while closed items stay visually hidden.
  */
 export default function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
@@ -35,7 +36,10 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="radix-state-closed:animate-accordion-close radix-state-open:animate-accordion-open overflow-hidden">
+          <Accordion.Content
+            forceMount
+            className="overflow-hidden radix-state-closed:hidden data-[state=closed]:hidden"
+          >
             <p className="px-5 pb-5 text-sm leading-6 text-ink-soft">
               {item.answer}
             </p>

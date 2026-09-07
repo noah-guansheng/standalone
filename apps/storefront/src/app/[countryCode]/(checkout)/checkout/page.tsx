@@ -4,6 +4,7 @@ import { getT } from "@lib/i18n/server"
 import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
+import BeginCheckoutEvent from "@modules/layout/components/tracking/begin-checkout"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -26,6 +27,10 @@ export default async function Checkout() {
 
   return (
     <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
+      <BeginCheckoutEvent
+        value={cart.total ?? undefined}
+        currency={cart.currency_code}
+      />
       <PaymentWrapper cart={cart}>
         <CheckoutForm cart={cart} customer={customer} />
       </PaymentWrapper>

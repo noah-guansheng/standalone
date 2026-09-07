@@ -35,6 +35,15 @@ export default async function Nav() {
                   {t("layout.nav.shopAll")}
                 </LocalizedClientLink>
               </li>
+              <li className="flex h-full items-center">
+                <LocalizedClientLink
+                  href="/journal"
+                  className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+                  data-testid="nav-journal-link"
+                >
+                  {t("layout.nav.journal")}
+                </LocalizedClientLink>
+              </li>
               {topCategories.map((category) => (
                 <li key={category.id} className="flex h-full items-center">
                   <LocalizedClientLink

@@ -1,12 +1,13 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { isMockGateway, isStripeLike, paymentInfoMap } from "@lib/constants"
+import { isMockGateway, isNowpayments, isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession, placeOrder } from "@lib/data/cart"
 import { useT } from "@lib/i18n/provider"
 import { convertToLocale } from "@lib/util/money"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
 import MockGatewayContainer from "@modules/checkout/components/payment-container/mock-container"
+import NowpaymentsContainer from "@modules/checkout/components/payment-container/nowpayments-container"
 import PaymentContainer, {
   StripeCardContainer,
 } from "@modules/checkout/components/payment-container"
@@ -194,6 +195,12 @@ const Payment = ({
                         onConfirmPayment={handleMockConfirmPayment}
                         isConfirming={isConfirmingMock}
                       />
+                    ) : isNowpayments(paymentMethod.id) ? (
+                      <NowpaymentsContainer
+                        paymentProviderId={paymentMethod.id}
+                        selectedPaymentOptionId={selectedPaymentMethod}
+                        paymentInfoMap={paymentInfoMap}
+                      />
                     ) : (
                       <PaymentContainer
                         paymentInfoMap={paymentInfoMap}
@@ -256,7 +263,8 @@ const Payment = ({
                 >
                   {t(
                     `checkout.payment.paymentTitles.${
-                      paymentInfoMap[activeSession?.provider_id]?.title
+                      paymentInfoMap[activeSession?.provider_id]?.title ??
+                      (isNowpayments(activeSession?.provider_id) ? "crypto" : "")
                     }`
                   ) || activeSession?.provider_id}
                 </span>

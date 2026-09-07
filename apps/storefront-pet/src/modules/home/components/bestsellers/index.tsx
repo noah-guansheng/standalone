@@ -22,7 +22,6 @@ export default async function Bestsellers({
     queryParams: {
       ...(collection?.id ? { collection_id: collection.id } : {}),
       limit: 4,
-      fields: "*variants.calculated_price",
     },
   }).catch(() => ({ response: { products: [] }, nextPage: null }))
 

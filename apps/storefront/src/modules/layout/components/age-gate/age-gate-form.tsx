@@ -69,6 +69,8 @@ export default function AgeGateForm() {
     )}; path=/; max-age=${AGE_GATE_COOKIE_MAX_AGE}; SameSite=Lax`
     document.documentElement.classList.add("age-verified")
     document.documentElement.classList.remove("age-gate-open")
+    // Reload so server layouts re-read the cookie and render store content.
+    window.location.reload()
   }
 
   return (

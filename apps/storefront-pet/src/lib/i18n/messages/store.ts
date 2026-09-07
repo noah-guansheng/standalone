@@ -17,6 +17,25 @@ export const store = {
   categoryPage: {
     metaTitle: "{name} | {brand}",
     metaDescriptionFallback: "{name} from the {brand} collection.",
+    /** Handle-keyed SEO when Medusa category.description is empty. */
+    metaByHandle: {
+      dogs: "Shop dog food, toys, and everyday care for dogs at {brand}. Practical picks for walks, meals, and play.",
+      "dog-food":
+        "Browse dog food and treats at {brand}. Clear recipes for everyday feeding routines at home.",
+      "dog-toys":
+        "Find dog toys for chew, fetch, and enrichment at {brand}. Sturdy playthings for active dogs.",
+      cats: "Shop cat food, toys, and everyday care for cats at {brand}. Soft routines for indoor and curious cats.",
+      "cat-food":
+        "Browse cat food and treats at {brand}. Clear recipes chosen for everyday feline feeding.",
+      "cat-toys":
+        "Find cat toys for chase, pounce, and enrichment at {brand}. Play picks for curious cats.",
+      "cat-care":
+        "Cat care essentials at {brand}: grooming, litter helpers, and daily comfort for cats at home.",
+      "care-pets":
+        "Pet care essentials for dogs and cats at {brand}: grooming, wellness, and everyday comfort.",
+      "pet-grooming":
+        "Pet grooming tools and care supplies at {brand}. Keep coats, nails, and skin routines simple.",
+    },
   },
   collectionPage: {
     metaTitle: "{title} | {brand}",

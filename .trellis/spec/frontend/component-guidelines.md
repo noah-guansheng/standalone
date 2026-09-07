@@ -34,6 +34,8 @@ Motion: `motion-safe:` variants; respect reduced motion (`design-system/reveal.t
 
 Images: `next/image` with optimization **on** (`next.config.js` `images` formats avif/webp). Do not set `unoptimized` for catalog photos. Remote hosts: localhost, picsum, S3, `*.up.railway.app`, `*.railway.app`, `*.vercel.app`, plus hostname of `NEXT_PUBLIC_MEDUSA_BACKEND_URL`.
 
+Listing filters (`modules/store/components/refinement-list`): sticky below the nav on `small:` (`top-24`). Put `overflow-y-auto` on an **inner** wrapper, not the sticky `aside` (overflow on the sticky node disables sticking in Chromium). Cap the inner max-height to the viewport minus nav. Do not pin the full filter stack on mobile; it would cover the product grid. Same sticky offset as cart summary / PDP gallery.
+
 ## Accessibility
 
 - Age gate: `role="dialog"` `aria-modal` `aria-label` from i18n.

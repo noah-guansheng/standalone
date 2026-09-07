@@ -1,5 +1,5 @@
 /**
- * Idempotent pet catalog seed (~10 products) for the Rowan storefront.
+ * Idempotent pet catalog seed (~12 products) for the Rowan storefront.
  *
  * Creates a Pet Storefront sales channel and publishable key, then seeds
  * dog and cat SKUs linked only to that channel. Does not touch the adult
@@ -29,6 +29,7 @@ import {
   createSalesChannelsWorkflow,
   linkSalesChannelsToApiKeyWorkflow,
   linkSalesChannelsToStockLocationWorkflow,
+  updateProductsWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { catalogImages, catalogPrices, type CatalogProduct } from "./catalog-data"
 import {
@@ -36,6 +37,7 @@ import {
   PET_CATALOG_CATEGORIES,
   PET_CATALOG_PRODUCTS,
   PET_SALES_CHANNEL_NAME,
+  RETIRED_PET_IMPORT_HANDLES,
   ROWAN_PICKS_HANDLE,
 } from "./pet-catalog-data"
 
@@ -79,6 +81,8 @@ export default async function petCatalogSeed({ container }: ExecArgs) {
   const tagIdsByValue = await ensureProductTags(container, query, logger)
   const rowanPicksId = await ensureRowanPicksCollection(container, query, logger)
 
+  await hideRetiredPetImports(container, query, logger)
+
   const products = await query.graph({
     entity: "product",
     fields: ["id", "handle"],
@@ -116,6 +120,8 @@ export default async function petCatalogSeed({ container }: ExecArgs) {
       `${LOG} Created products ${index + 1}-${Math.min(index + BATCH_SIZE, toCreate.length)} of ${toCreate.length}.`
     )
   }
+
+  await syncRowanPicksMembership(container, query, logger, rowanPicksId)
 
   await ensureInventoryLevels(container, query, logger, stockLocationId)
 
@@ -160,7 +166,7 @@ async function ensurePetSalesChannel(
       salesChannelsData: [
         {
           name: PET_SALES_CHANNEL_NAME,
-          description: "Rowan pet storefront catalog",
+          description: "The Happy Tail pet storefront catalog",
         },
       ],
     },
@@ -425,7 +431,7 @@ async function ensureRowanPicksCollection(
     input: {
       collections: [
         {
-          title: "Rowan picks",
+          title: "Happy Tail picks",
           handle: ROWAN_PICKS_HANDLE,
           metadata: PET_CHANNEL_METADATA,
         },
@@ -434,6 +440,114 @@ async function ensureRowanPicksCollection(
   })
   logger.info(`${LOG} Created Rowan picks collection ${result[0].id}`)
   return result[0].id
+}
+
+function isRetiredPetHandle(handle: string): boolean {
+  if (RETIRED_PET_IMPORT_HANDLES.includes(
+    handle as (typeof RETIRED_PET_IMPORT_HANDLES)[number]
+  )) {
+    return true
+  }
+  return (
+    handle.startsWith("import-") ||
+    handle.startsWith("quiet-massage-stone-seo-draft-")
+  )
+}
+
+async function hideRetiredPetImports(
+  container: ExecArgs["container"],
+  query: Query,
+  logger: Logger
+) {
+  const { data: products } = await query.graph({
+    entity: "product",
+    fields: ["id", "handle", "status"],
+  })
+  const unpublishedIds = products
+    .filter((product) => {
+      const handle = String(product.handle ?? "")
+      if (!handle || !isRetiredPetHandle(handle)) {
+        return false
+      }
+      return product.status !== "draft"
+    })
+    .map((product) => String(product.id))
+
+  if (!unpublishedIds.length) {
+    logger.info(`${LOG} No retired import products to unpublish.`)
+    return
+  }
+
+  await updateProductsWorkflow(container).run({
+    input: {
+      selector: { id: unpublishedIds },
+      update: {
+        status: ProductStatus.DRAFT,
+        sales_channels: [],
+      },
+    },
+  })
+  logger.info(
+    `${LOG} Unpublished ${unpublishedIds.length} retired import products.`
+  )
+}
+
+async function syncRowanPicksMembership(
+  container: ExecArgs["container"],
+  query: Query,
+  logger: Logger,
+  rowanPicksId: string
+) {
+  const bestsellerHandles = new Set(
+    PET_CATALOG_PRODUCTS.filter((product) => product.isBestseller).map(
+      (product) => product.handle
+    )
+  )
+  const petHandles = new Set(PET_CATALOG_PRODUCTS.map((product) => product.handle))
+  const { data: products } = await query.graph({
+    entity: "product",
+    fields: ["id", "handle", "collection.id"],
+  })
+
+  const addIds: string[] = []
+  const removeIds: string[] = []
+  for (const product of products) {
+    const handle = String(product.handle ?? "")
+    if (!petHandles.has(handle)) {
+      continue
+    }
+    const collection = product.collection as { id?: string } | undefined
+    const inPicks = collection?.id === rowanPicksId
+    const shouldBeInPicks = bestsellerHandles.has(handle)
+    if (shouldBeInPicks && !inPicks) {
+      addIds.push(String(product.id))
+    }
+    if (!shouldBeInPicks && inPicks) {
+      removeIds.push(String(product.id))
+    }
+  }
+
+  if (addIds.length) {
+    await updateProductsWorkflow(container).run({
+      input: {
+        selector: { id: addIds },
+        update: { collection_id: rowanPicksId },
+      },
+    })
+    logger.info(`${LOG} Added ${addIds.length} products to Rowan picks.`)
+  }
+  if (removeIds.length) {
+    await updateProductsWorkflow(container).run({
+      input: {
+        selector: { id: removeIds },
+        update: { collection_id: null },
+      },
+    })
+    logger.info(`${LOG} Removed ${removeIds.length} products from Rowan picks.`)
+  }
+  if (!addIds.length && !removeIds.length) {
+    logger.info(`${LOG} Rowan picks membership already matches seed data.`)
+  }
 }
 
 function toWorkflowProduct(

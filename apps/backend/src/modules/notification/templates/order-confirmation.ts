@@ -1,5 +1,4 @@
 import {
-  BILLING_DESCRIPTOR,
   BRAND_NAME,
   ACCENT,
   MUTED,
@@ -71,7 +70,7 @@ export function renderOrderConfirmation(
     <p style="margin:24px 0 8px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:${ACCENT};">Delivery</p>
     <p style="margin:0;font-size:14px;line-height:1.6;color:#1c1917;">${addressHtml}</p>
     <p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:${MUTED};">
-      Ships in discreet, unlabeled packaging. Your statement will show ${escapeHtml(BILLING_DESCRIPTOR)}.
+      Ships in discreet, unlabeled packaging. Card charges use a discreet, neutral billing descriptor; exact statement text can vary by payment method.
     </p>
     <p style="margin:24px 0 0;">
       <a href="${escapeHtml(data.order_url)}" style="display:inline-block;background:${ACCENT};color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:14px;">
@@ -95,7 +94,7 @@ export function renderOrderConfirmation(
     "Delivery:",
     address || "The address you entered at checkout.",
     "",
-    `Ships in discreet, unlabeled packaging. Your statement will show ${BILLING_DESCRIPTOR}.`,
+    `Ships in discreet, unlabeled packaging. Card charges use a discreet, neutral billing descriptor; exact statement text can vary by payment method.`,
     "",
     `View your order: ${data.order_url}`,
   ].join("\n")

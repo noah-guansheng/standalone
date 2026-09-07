@@ -56,6 +56,15 @@ export type EmailVerificationData = {
   expires_minutes: number
 }
 
+export type SupportRequestEmailData = {
+  name: string
+  email: string
+  message: string
+  order_id?: string
+  topic?: string
+  storefront?: string
+}
+
 export type RenderedEmail = {
   subject: string
   html: string

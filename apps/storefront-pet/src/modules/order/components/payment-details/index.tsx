@@ -2,7 +2,7 @@
 
 import { Container } from "@modules/common/components/ui"
 
-import { isStripeLike, paymentInfoMap } from "@lib/constants"
+import { getPaymentInfo, isStripeLike } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
 import { useT } from "@lib/i18n/provider"
 import { convertToLocale } from "@lib/util/money"
@@ -15,7 +15,8 @@ type PaymentDetailsProps = {
 const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const t = useT()
   const payment = order.payment_collections?.[0].payments?.[0]
-  const titleKey = payment ? paymentInfoMap[payment.provider_id]?.title : undefined
+  const paymentInfo = payment ? getPaymentInfo(payment.provider_id) : undefined
+  const titleKey = paymentInfo?.title
 
   return (
     <div>
@@ -44,7 +45,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
               </span>
               <div className="flex items-center gap-2 text-sm text-ink-soft">
                 <Container className="flex h-7 w-fit items-center rounded-card bg-surface-subtle p-2">
-                  {paymentInfoMap[payment.provider_id].icon}
+                  {paymentInfo?.icon}
                 </Container>
                 <span data-testid="payment-amount">
                   {isStripeLike(payment.provider_id) && payment.data?.card_last4

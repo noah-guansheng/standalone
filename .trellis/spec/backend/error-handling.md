@@ -20,7 +20,7 @@ Subscribers that send email **must** catch every error. A thrown subscriber erro
 - `INVALID_DATA` — missing `session_id`, missing order id, unknown template, bad webhook body
 - `NOT_FOUND` — order / payment session / sales channel missing
 - `PAYMENT_AUTHORIZATION_ERROR` — authorize failure from the adapter
-- `NOT_ALLOWED` — capture / refund / cancel / update in a bad state
+- `NOT_ALLOWED` — capture / refund / cancel / update in a bad state; missing or invalid `DROPSHIP_INGEST_TOKEN` on `POST`/`PATCH /hooks/dropship-listings`; ingest tried to change a **published** 1688 listing
 - `UNEXPECTED_STATE` — missing mock intent, Resend network/HTTP failure, outbox write failure
 
 Do not throw a bare `Error` from providers, subscribers' inner logic, or seed scripts. The storefront Stripe wrapper still throws `Error` when Stripe is misconfigured; that path must not run for `pp_mock` (see frontend checkout rules).
@@ -36,7 +36,7 @@ if (error instanceof MedusaError) {
 throw new MedusaError(errorType, `Mock payment ${operation} failed: ${message}`)
 ```
 
-**Subscribers swallow errors** (`order-placed.ts`, `order-fulfillment-created.ts`):
+**Subscribers swallow errors** (`order-placed.ts`, `order-fulfillment-created.ts`, pet-order-claim subscribers):
 
 ```typescript
 try {

@@ -1,6 +1,7 @@
 "use client"
 
 import { convertToLocale } from "@lib/util/money"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/brand"
 import { useT } from "@lib/i18n/provider"
 import { CheckCircleSolid, XMark } from "@medusajs/icons"
 import {
@@ -156,7 +157,9 @@ function FreeShippingInline({
                 {t("layout.freeShippingNudge.titleFree")}
               </div>
             ) : (
-              t("layout.freeShippingNudge.titleLocked")
+              t("layout.freeShippingNudge.titleLocked", {
+                threshold: FREE_SHIPPING_THRESHOLD,
+              })
             )}
           </div>
 
@@ -187,6 +190,13 @@ function FreeShippingInline({
           ></div>
           <div className="bg-hairline h-1 rounded-full w-fit flex-grow"></div>
         </div>
+        {!price.target_reached ? (
+          <p className="text-xs leading-5 text-ink-soft">
+            {t("layout.freeShippingNudge.hint", {
+              threshold: FREE_SHIPPING_THRESHOLD,
+            })}
+          </p>
+        ) : null}
       </div>
     </div>
   )
@@ -234,7 +244,9 @@ function FreeShippingPopup({
                     {t("layout.freeShippingNudge.titleFree")}
                   </div>
                 ) : (
-                  t("layout.freeShippingNudge.titleLocked")
+                  t("layout.freeShippingNudge.titleLocked", {
+                threshold: FREE_SHIPPING_THRESHOLD,
+              })
                 )}
               </div>
 
@@ -260,6 +272,13 @@ function FreeShippingPopup({
               ></div>
               <div className="h-1.5 w-fit flex-grow rounded-full bg-hairline"></div>
             </div>
+            {!price.target_reached ? (
+              <p className="text-xs leading-5 text-ink-soft">
+                {t("layout.freeShippingNudge.hint", {
+                  threshold: FREE_SHIPPING_THRESHOLD,
+                })}
+              </p>
+            ) : null}
           </div>
         </div>
 

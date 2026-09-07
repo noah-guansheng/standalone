@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 
-import { BRAND_NAME } from "@lib/brand"
+import { BRAND_NAME, WARRANTY_MONTHS } from "@lib/brand"
 import { getServerMessages, getT } from "@lib/i18n/server"
 import ProseLayout from "@modules/common/components/prose-layout"
 
@@ -24,6 +24,7 @@ export async function generateMetadata(props: {
 }
 
 export default async function ReturnsPage() {
+  const t = await getT()
   const messages = await getServerMessages()
   const returns = messages.pages.returns
 
@@ -36,8 +37,15 @@ export default async function ReturnsPage() {
       <h2>{returns.windowTitle}</h2>
       <p>{returns.windowBody}</p>
 
+      <h2>{returns.withdrawalTitle}</h2>
+      <p>{returns.withdrawalBody}</p>
+      <p>{returns.withdrawalException}</p>
+
       <h2>{returns.hygieneTitle}</h2>
       <p>{returns.hygieneBody}</p>
+
+      <h2>{returns.bundleReturnsTitle}</h2>
+      <p>{returns.bundleReturnsBody}</p>
 
       <h2>{returns.howToTitle}</h2>
       <ol>
@@ -47,7 +55,12 @@ export default async function ReturnsPage() {
       </ol>
 
       <h2>{returns.faultyTitle}</h2>
-      <p>{returns.faultyBody}</p>
+      <p>
+        {t("pages.returns.faultyBody", {
+          warrantyMonths: String(WARRANTY_MONTHS),
+        })}
+      </p>
+      <p>{returns.statutoryGuarantee}</p>
 
       <h2>{returns.refundsTitle}</h2>
       <p>{returns.refundsBody}</p>

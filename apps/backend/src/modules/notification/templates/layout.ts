@@ -4,8 +4,9 @@
  * the storefront; copy stays discreet (no explicit product language).
  */
 
-export const BRAND_NAME = "Velora"
-export const BILLING_DESCRIPTOR = "VLRA*WELLNESS"
+export const BRAND_NAME = "Xandria"
+/** Intended descriptor once card PSP statement_descriptor is configured; not asserted in email copy yet. */
+export const BILLING_DESCRIPTOR = "XNDR*WELLNESS"
 export const ACCENT = "#8E5B6B"
 export const STONE = "#f5f5f4"
 export const INK = "#1c1917"
@@ -17,7 +18,7 @@ export const TRACKING_PLACEHOLDER =
   "We'll email tracking when the carrier scans the parcel."
 
 export const ESTIMATED_DELIVERY =
-  "Most parcels arrive within 3 to 7 business days after the carrier scan."
+  "Most parcels arrive within 7 to 15 business days after the carrier scan."
 
 export function escapeHtml(value: string): string {
   return value
@@ -114,7 +115,7 @@ export function wrapEmail(input: {
           <tr>
             <td style="padding:20px 32px 28px;background:#fafaf9;border-top:1px solid #e7e5e4;">
               <p style="margin:0;font-size:12px;line-height:1.6;color:${MUTED};">
-                ${escapeHtml(BRAND_NAME)} ships in discreet, unlabeled packaging. The charge on your statement appears as ${escapeHtml(BILLING_DESCRIPTOR)}.
+                ${escapeHtml(BRAND_NAME)} ships in discreet, unlabeled packaging. Card charges use a discreet, neutral billing descriptor; exact statement text can vary by payment method.
               </p>
             </td>
           </tr>

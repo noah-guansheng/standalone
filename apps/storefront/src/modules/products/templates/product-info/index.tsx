@@ -23,6 +23,10 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         {product.title}
       </h1>
 
+      {product.subtitle ? (
+        <p className="text-sm leading-6 text-ink-soft">{product.subtitle}</p>
+      ) : null}
+
       {product.description ? (
         <p
           className="text-[15px] leading-7 text-ink-soft whitespace-pre-line"

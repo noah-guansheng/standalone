@@ -5,12 +5,15 @@ import { getRegion, listRegions } from "@lib/data/regions"
 import { BRAND_NAME } from "@lib/brand"
 import { getT } from "@lib/i18n/server"
 import ProductTemplate from "@modules/products/templates"
+import { productSeoMetadata } from "@lib/util/product-seo"
 import { HttpTypes } from "@medusajs/types"
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
   searchParams: Promise<{ v_id?: string }>
 }
+
+export const dynamic = "force-dynamic"
 
 export async function generateStaticParams() {
   try {
@@ -71,6 +74,23 @@ function getImagesForVariant(
   return product.images?.filter((i) => imageIdsMap.has(i.id)) ?? null
 }
 
+function galleryImages(
+  product: HttpTypes.StoreProduct,
+  selectedVariantId?: string
+): HttpTypes.StoreProductImage[] {
+  const selected = getImagesForVariant(product, selectedVariantId)
+  if (selected?.length) {
+    return selected
+  }
+  if (product.images?.length) {
+    return product.images
+  }
+  if (product.thumbnail) {
+    return [{ id: `${product.id}-thumb`, url: product.thumbnail }]
+  }
+  return []
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   const { handle } = params
@@ -90,11 +110,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const t = await getT()
-  const metaTitle = t("product.metaTitle", {
-    title: product.title,
-    brand: BRAND_NAME,
-  })
-  const metaDescription = t("product.metaDescription", { title: product.title })
+  const seo = productSeoMetadata(product)
+  const metaTitle =
+    seo.title ??
+    t("product.metaTitle", {
+      title: product.title,
+      brand: BRAND_NAME,
+    })
+  const metaDescription =
+    seo.description ?? t("product.metaDescription", { title: product.title, brand: BRAND_NAME })
   const path = `/${params.countryCode}/products/${product.handle}`
 
   return {
@@ -140,14 +164,14 @@ export default async function ProductPage(props: Props) {
     notFound()
   }
 
-  const images = getImagesForVariant(pricedProduct, selectedVariantId)
+  const images = galleryImages(pricedProduct, selectedVariantId)
 
   return (
     <ProductTemplate
       product={pricedProduct}
       region={region}
       countryCode={params.countryCode}
-      images={images ?? []}
+      images={images}
     />
   )
 }

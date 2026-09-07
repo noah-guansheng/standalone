@@ -6,6 +6,7 @@ import { getHtmlLang, getLocaleForCountry } from "@lib/i18n/locales"
 import { buildOrganization } from "@lib/seo/json-ld"
 import { getBaseURL } from "@lib/util/env"
 import JsonLd from "@modules/common/components/json-ld"
+import TrackingScripts from "@modules/layout/components/tracking"
 import { Manrope, Outfit } from "next/font/google"
 import { Metadata } from "next"
 import "styles/globals.css"
@@ -27,7 +28,7 @@ const baseURL = new URL(getBaseURL())
 /**
  * Site-wide metadata defaults: canonical base, Open Graph identity and
  * robots policy. Page-level generateMetadata extends these; page titles own
- * their "| Rowan" suffix via the i18n dictionaries.
+ * their "| The Happy Tail" suffix via the i18n dictionaries.
  */
 export const metadata: Metadata = {
   metadataBase: baseURL,
@@ -45,6 +46,17 @@ export const metadata: Metadata = {
   },
 }
 
+const consentModeDefaultScript = `window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{
+  ad_storage:'denied',
+  analytics_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  wait_for_update:500
+});
+gtag('set','ads_data_redaction',true);`
+
 export default async function RootLayout(props: {
   children: React.ReactNode
 }) {
@@ -59,6 +71,8 @@ export default async function RootLayout(props: {
       className={`${outfit.variable} ${manrope.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: consentModeDefaultScript }} />
+        <TrackingScripts />
         <JsonLd data={buildOrganization()} />
         <main className="relative">{props.children}</main>
       </body>

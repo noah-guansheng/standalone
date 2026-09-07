@@ -1,7 +1,6 @@
 "use client"
 
 import { useT } from "@lib/i18n/provider"
-import { BILLING_DESCRIPTOR } from "@lib/brand"
 import { FlyingBox, Receipt, ShieldCheck } from "@medusajs/icons"
 
 /** Small privacy trust block shown in the PDP buy column. */
@@ -17,9 +16,7 @@ const PrivacyHighlights = () => {
     {
       icon: Receipt,
       title: t("product.privacyHighlights.neutralBillingTitle"),
-      body: t("product.privacyHighlights.neutralBillingBody", {
-        billingDescriptor: BILLING_DESCRIPTOR,
-      }),
+      body: t("product.privacyHighlights.neutralBillingBody"),
     },
     {
       icon: ShieldCheck,

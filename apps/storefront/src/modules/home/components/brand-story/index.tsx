@@ -18,7 +18,7 @@ export default async function BrandStory() {
         <Reveal>
           <div className="relative aspect-[21/9] w-full overflow-hidden rounded-card bg-surface-subtle">
             <Image
-              src="https://picsum.photos/seed/velora-story-serene/1680/720"
+              src="/images/xandria-brand-story.svg"
               alt={t("home.brandStory.imageAlt")}
               fill
               sizes="100vw"

@@ -1,7 +1,8 @@
-/** PDP copy: actions, price, specs, privacy highlights, related, gallery. */
+/** PDP copy: actions, price, specs, trust highlights, related, gallery. */
 export const product = {
   metaTitle: "{title} | {brand}",
-  metaDescription: "{title}",
+  metaDescription:
+    "{title}. Thoughtful pet care from {brand} - clear ingredients, sturdy make, and tracked delivery.",
   actions: {
     quantity: "Quantity",
     decreaseQuantity: "Decrease quantity",
@@ -18,9 +19,11 @@ export const product = {
     save: "Save {percent}%",
   },
   gallery: {
-    imageAlt: "Product image {index}",
-    viewImage: "View image {index}",
+    imageAlt: "{title}",
+    viewImage: "View image {index} of {title}",
     imagesLabel: "Product images",
+    previousImage: "Previous image",
+    nextImage: "Next image",
   },
   tabs: {
     specifications: "Specifications",
@@ -31,28 +34,32 @@ export const product = {
     weight: "Weight",
     dimensions: "Dimensions",
     tags: "Tags",
-    fastDeliveryTitle: "Fast delivery",
+    fastDeliveryTitle: "Tracked delivery",
     fastDeliveryBody:
-      "Your package arrives in 3-5 business days with tracking.",
+      "Tracked delivery with a tracking number. See the Shipping page for current times.",
     simpleExchangesTitle: "Simple exchanges",
     simpleExchangesBody: "Not quite right? We will exchange it for a new one.",
     easyReturnsTitle: "Easy returns",
     easyReturnsBody: "Return unopened items and we will refund you.",
   },
-  privacyHighlights: {
-    discreetPackagingTitle: "Tracked delivery",
-    discreetPackagingBody:
+  trustHighlights: {
+    trackedPackagingTitle: "Tracked delivery",
+    trackedPackagingBody:
       "Packed to stay fresh. Tracking is sent as soon as the parcel leaves us.",
-    neutralBillingTitle: "Clear billing",
-    neutralBillingBody: 'Your statement reads "{billingDescriptor}".',
-    bodySafeTitle: "Vet-informed ingredients",
-    bodySafeBody:
+    clearBillingTitle: "Clear billing",
+    clearBillingBody: 'Your statement reads "{billingDescriptor}".',
+    vetInformedTitle: "Vet-informed ingredients",
+    vetInformedBody:
       "Recipes and materials are chosen with everyday pet health in mind.",
   },
   related: {
     title: "You may also like",
     description: "More from the {collection}.",
     collectionFallback: "collection",
+  },
+  journal: {
+    title: "From the journal",
+    description: "Stories that feature this product.",
   },
   onboardingCta: {
     title: "Your demo product was successfully created!",

@@ -16,9 +16,11 @@ Typical checkout:
 Typical deploy:
 
 ```
-Root Docker build -> Railway (Postgres, Redis family=0, /app Admin)
+Root Docker build -> EC2 Compose (Postgres + Redis volumes, :9000 behind ALB, /app Admin)
 -> Vercel NEXT_PUBLIC_MEDUSA_BACKEND_URL + publishable key
--> STORE_CORS on Railway
+-> STORE_CORS on EC2 .env (restart)
+-> Operator keys in Admin Store settings
+-> Private S3 + CloudFront for uploads
 ```
 
 Contracts: [Payment Providers](../backend/payment-providers.md), [Notifications](../backend/notifications.md), [Deploy](../backend/deploy.md), [State Management](../frontend/state-management.md).
@@ -30,11 +32,13 @@ Contracts: [Payment Providers](../backend/payment-providers.md), [Notifications]
 - [ ] Email subtotal is line items, not `order.subtotal`; `0` is valid
 - [ ] Subscriber failure cannot fail checkout
 - [ ] Production CORS is not localhost / `REPLACE_ME_*` left in a live service
-- [ ] Redis modules listed in `medusa-config.ts`; local port 6380; Railway `?family=0`
-- [ ] Catalog change: hide demo clothing, do not hard-delete; then delete `apps/storefront/.next` (and `apps/storefront-pet/.next` for pet seed)
+- [ ] Redis modules listed in `medusa-config.ts`; local port 6380; EC2 Compose hostname `redis` (no Railway `family=0`)
+- [ ] Catalog change: hide demo clothing, do not hard-delete; catalog storefront GETs are `no-store` (Admin publish shows on the next page load)
 - [ ] Checkout does not throw when Stripe keys are absent (`pp_mock` path)
 - [ ] Admin stays on backend `/app`
 - [ ] Two storefronts: different `pk_`, pet SKUs only on Pet Storefront channel, category `metadata.channel` filter (Store categories are not channel-scoped)
+- [ ] Journal stories: Store GET scoped by `pk_`; adult upload-only / no iframe; pet may embed YouTube/Vimeo; production video needs `S3_FILE_*` ([journal-stories.md](../backend/journal-stories.md))
+- [ ] Pet guest orders vs Velora transfer: only Pet Storefront channel auto-claims on register (`pet-guest-orders.md`)
 
 ## Checklist after implementation
 

@@ -61,37 +61,37 @@ export const BESTSELLERS_HANDLE = "bestsellers"
 
 export const CATALOG_CATEGORIES: CatalogCategory[] = [
   {
-    handle: "vibrators",
+    handle: "personal-massagers",
     name: "Personal Massagers",
-    description: "Quiet personal massagers for solo wellness routines.",
+    description: "Quiet personal massagers for solo wellness routines. Body-safe materials and discreet packaging from Xandria.",
   },
   {
     handle: "personal",
     name: "Everyday",
-    description: "Compact massagers for daily self-care.",
-    parentHandle: "vibrators",
+    description: "Everyday personal massagers for compact, quiet daily self-care. Discreet fulfillment from Xandria.",
+    parentHandle: "personal-massagers",
   },
   {
     handle: "dual",
     name: "Dual Comfort",
-    description: "Two-zone massagers with a softer, slower pace.",
-    parentHandle: "vibrators",
+    description: "Dual-comfort massagers with a softer, slower pace for layered wellness routines.",
+    parentHandle: "personal-massagers",
   },
   {
     handle: "couples",
     name: "For Two",
-    description: "Shared wellness pieces designed for partners.",
+    description: "Shared wellness pieces designed for partners, with discreet packaging and private billing.",
   },
   {
     handle: "shared",
     name: "Together",
-    description: "Remote and shared-play accessories for two.",
+    description: "Shared wellness accessories designed for two.",
     parentHandle: "couples",
   },
   {
     handle: "care",
     name: "Care",
-    description: "Gels, washes, and aftercare for intimate skin.",
+    description: "Comfort gels, washes, and aftercare for intimate skin — calm formulas, discreetly shipped.",
   },
   {
     handle: "lubricants",
@@ -102,7 +102,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
   {
     handle: "accessories",
     name: "Accessories",
-    description: "Charging, storage, and discreet travel pieces.",
+    description: "Charging docks, storage pouches, and discreet travel pieces for everyday care.",
   },
   {
     handle: "storage",
@@ -838,7 +838,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     handle: "gift-sleeve",
     title: "Discreet Gift Sleeve",
     description:
-      "A heavy paper sleeve with a cotton ribbon. No product name on the outside. Fits most Velora boxes.",
+      "A heavy paper sleeve with a cotton ribbon. No product name on the outside. Fits most Xandria boxes.",
     categoryHandle: "storage",
     type: "Travel Accessory",
     material: "Recycled paper",

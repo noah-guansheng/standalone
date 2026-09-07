@@ -1,23 +1,57 @@
 # Deploy
 
-Docker image, Railway backend, Vercel storefront env names, Redis, CORS, secrets.
+Docker image, EC2 Medusa stack, Vercel storefronts, Redis, CORS, secrets.
 
 ## When this applies
 
-Dockerfile, `railway.toml`, compose files, `medusa-config.ts` Redis/CORS, env templates, or production smoke.
+Dockerfile, `deploy/ec2/`, compose files, `medusa-config.ts` Redis/CORS, env templates, Admin Store settings, or production smoke.
 
 ## Topology
 
 | Piece | Where | Start |
 |-------|--------|--------|
-| Store API + Admin `/app` + worker | Railway, **one** service | Image entrypoint: `predeploy` then `start` |
-| PostgreSQL | Railway plugin | `DATABASE_URL` |
-| Redis | Railway plugin | `REDIS_URL` with `?family=0` |
-| Storefront | Vercel, Root Directory `apps/storefront` | Next.js |
+| TLS + public hostname | AWS ALB in `ap-east-1` | Listener **443** (ACM cert). Health check `GET /health` |
+| Store API + Admin `/app` + worker | AWS EC2 `18.167.68.113`, Compose project `dtc-medusa` | Image entrypoint: `predeploy` then `start` on **:9000** |
+| PostgreSQL | Same Compose, named volume `dtc_medusa_pgdata` | `DATABASE_URL` inside the Docker network |
+| Redis | Same Compose, named volume `dtc_medusa_redis` | `REDIS_URL=redis://redis:6379` (no Railway `family=0`) |
+| Uploaded images / video | Private S3 + CloudFront | `S3_FILE_URL` = CloudFront origin |
+| Storefronts | Vercel, Root Directory `apps/storefront` and `apps/storefront-pet` | Next.js |
 
-`MEDUSA_WORKER_MODE=shared` (also Medusa default). Do not split server/worker into two Railway services for MVP.
+`MEDUSA_WORKER_MODE=shared`. Do not split server/worker into two containers for MVP.
 
-Admin is `https://<backend-domain>/app`. The storefront has no `/app` or `/admin` page.
+Admin is `https://<api-hostname>/app` (ALB HTTPS). The storefronts have no `/app` or `/admin` page. Do not put Admin on Vercel.
+
+This EC2 already runs alphabrief, captionpair, Nacos, and **x-ui/xray on instance 443**. ALB 443 is on the load balancer, not the instance, so it does not collide with x-ui. Do not bind 80 or 443 on the instance. Do not reuse captionpair Postgres/Redis. Do not publish 5432 or 6379. Publish **9000** only; instance security group must allow 9000 from the **ALB security group**, not `0.0.0.0/0`.
+
+`railway.toml` is leftover. Do not document Railway as the production path.
+
+## What stays on the server env vs Admin
+
+**Server env** (`deploy/ec2/.env`, restart required): `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `COOKIE_SECRET`, `AUTH_MFA_ENCRYPTION_KEY`, `STORE_CORS` / `ADMIN_CORS` / `AUTH_CORS`, `HOST` / `PORT`. CORS cannot hot-reload.
+
+**Admin > Store settings** (`/app/store-settings`): storefront URLs, NOWPayments keys/sandbox, Resend, support inbox, OpenAI chat, Meta CAPI, 1688 ingest token. Secrets are encrypted at rest (`COOKIE_SECRET` / `JWT_SECRET`, AES-256-GCM, prefix `enc:v1:`). Empty secret field on save leaves the current value.
+
+**S3** (`S3_FILE_*`): save in Admin and in the server env. The file module is registered at process start (`acl: false` so new AWS buckets with Block Public Access work). `S3_FILE_URL` must be the CloudFront origin, not the raw S3 website URL.
+
+## ALB
+
+- Listener: HTTPS 443, ACM certificate in `ap-east-1` for the API hostname.
+- Target group: instance protocol HTTP, port **9000**, health check path `/health`, matcher 200.
+- DNS: API hostname **A/ALIAS to the ALB**, not to `18.167.68.113`.
+- ALB security group: inbound 443 from the internet.
+- Instance security group: inbound **22** from your IP; inbound **9000** from the ALB security group only. No public 80.
+
+## S3 bucket
+
+Keep **Block all public access** on (all four toggles). New buckets also use Bucket owner enforced (ACLs off). Medusa therefore omits object ACLs.
+
+The storefront still needs unauthenticated image/video URLs. Serve them with CloudFront Origin Access Control (OAC) on this bucket. Production `S3_FILE_URL` is `https://d2dvyz9h3vne9m.cloudfront.net` (bucket `xandria-media-prod`, region `ap-east-1`). Do not set `public-read` on objects and do not turn the bucket into a public website.
+
+IAM user (or later instance role) needs `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject`, `s3:ListBucket` on this bucket only. Region: `ap-east-1`. Default encryption SSE-S3 is enough.
+
+Local smoke: put the access keys in `apps/backend/.env` (gitignored; copy from `.env.template`). From `apps/backend` run `npm run check:s3`. Do not paste keys into git or chat.
+
+Do not create a public bucket "so Medusa works". Uploads would then be listable on `s3.amazonaws.com`.
 
 ## Redis modules (required)
 
@@ -30,7 +64,7 @@ Admin is `https://<backend-domain>/app`. The storefront has no `/app` or `/admin
 
 Local: `REDIS_URL=redis://localhost:6380` (`docker-compose.yml` maps host **6380** -> 6379). Do not document 6379 as the host port.
 
-Railway: append `?family=0` (or `&family=0` if a query string exists). Node's Redis client fails on Railway IPv6 without it.
+EC2 Compose Redis is hostname `redis` on the internal network. Do not append `?family=0` (that was Railway IPv6).
 
 ## Docker
 
@@ -40,7 +74,7 @@ Build **from repository root** (workspaces + root `package-lock.json`):
 docker build -f apps/backend/Dockerfile -t dtc-backend:prod .
 ```
 
-`railway.toml`: `builder = "DOCKERFILE"`, `dockerfilePath = "apps/backend/Dockerfile"`. Railway service Root Directory is `/`, not `apps/backend`.
+EC2: `deploy/ec2/docker-compose.yml` builds with context `../..`. Copy `deploy/ec2/env.example` to `deploy/ec2/.env` on the host.
 
 Image contract:
 
@@ -51,6 +85,7 @@ Image contract:
 5. Entrypoint: `npm run predeploy && exec npm run start`.
 6. `USER node`. No secrets via `COPY`. Healthcheck `GET /health`.
 7. Node 20 (`node:20-bookworm-slim`). `DISABLE_MEDUSA_ADMIN=false` at build so Admin is compiled in.
+8. Dockerfile copies `apps/storefront/package.json` and `apps/storefront-pet/package.json` so workspace `npm ci` resolves. `.dockerignore` excludes the rest of those apps.
 
 Local prod compose: `docker-compose.prod.yml`, project name `dtc-backend-prod`. Redis `redis://host.docker.internal:6380`. Do not merge with `docker-compose.yml`. Do not `--remove-orphans` on the data stack.
 
@@ -65,29 +100,53 @@ PRD R7.2 writes `MEDUSA_BACKEND_URL`. The storefront reads:
 
 A variable named `MEDUSA_BACKEND_URL` is ignored. `NEXT_PUBLIC_*` is inlined at `next build`; change then redeploy.
 
-Backend CORS (`medusa-config.ts`): `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` (comma-separated origins). Local template includes `http://localhost:8000` (Velora) and `http://localhost:8001` (Rowan). Restart Medusa after changing CORS. Do not copy those localhost origins onto Railway.
+Backend CORS (`medusa-config.ts`): `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` (comma-separated origins). Local template includes `http://localhost:8000` (Xandria) and `http://localhost:8001` (The Happy Tail). Production storefront origins are `https://shopxandria.com` and `https://thehappytail.shop`. Restart Medusa after changing CORS. Do not copy those localhost origins onto EC2.
 
-Production template `apps/backend/.env.production.template` uses `REPLACE_ME_STOREFRONT_ORIGIN` and `REPLACE_ME_BACKEND_ORIGIN`. Leave those tokens until real domains exist (fail closed). Do not copy localhost CORS onto Railway.
+Production template `apps/backend/.env.production.template` and `deploy/ec2/env.example` use `REPLACE_ME_BACKEND_ORIGIN`. Leave those tokens until a real API hostname exists (fail closed).
 
-Fill order: deploy Railway -> deploy Vercel with backend URL -> set `STORE_CORS`/`AUTH_CORS` to the Vercel origin -> redeploy backend -> create publishable key -> set it on Vercel -> redeploy storefront.
+Fill order: ACM cert + ALB (443 -> instance 9000) -> DNS ALIAS for the API hostname to the ALB -> deploy EC2 Compose -> deploy Vercel with `NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://<api-hostname>` -> set `STORE_CORS`/`AUTH_CORS` to the Vercel origins if they differ -> recreate backend container -> create two publishable keys in Admin -> set them on Vercel -> redeploy storefronts -> fill Admin Store settings (NOWPayments, Resend, ...) and S3/CloudFront.
 
 ## Secrets
 
-`JWT_SECRET` and `COOKIE_SECRET` are required in production. Generate locally, paste into Railway, **never commit**:
+`JWT_SECRET` and `COOKIE_SECRET` are required in production. Generate locally, paste into `deploy/ec2/.env`, **never commit**:
 
 ```
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Also: `NODE_ENV=production`, `HOST=0.0.0.0`, Railway `PORT`. Email: `RESEND_API_KEY`, `RESEND_FROM`, `STOREFRONT_URL`. Empty Resend key keeps outbox behavior; production should send from a mail subdomain.
+Also: `NODE_ENV=production`, `HOST=0.0.0.0`, `PORT=9000`, `POSTGRES_PASSWORD`. Email, crypto, OpenAI, Meta, and 1688 ingest belong in Admin Store settings (env remains a fallback). Empty Resend key keeps outbox behavior; production should send from a mail subdomain.
 
-No first-boot admin env. After migrate+start: `npx medusa user -e you@example.com -p "<password>"` from `apps/backend` or `.medusa/server`.
+No first-boot admin env. After migrate+start: `docker compose -f deploy/ec2/docker-compose.yml exec backend npx medusa user -e you@example.com -p "<password>"`.
 
-## Scenario: Railway image with Redis and CORS
+## Host already provided
+
+From the Sep 2 inventory of this EC2:
+
+| Item | Value |
+|------|--------|
+| IP | `18.167.68.113` |
+| SSH | `ec2-user`, key at `e:\codes\whitelist-release-docs\private.key` |
+| OS | Amazon Linux 2023, 8 vCPU, ~15 GB RAM, ~300 GB disk |
+| Docker | 25 + Compose v5, sudo nopass |
+| Occupied | alphabrief, captionpair, vcc, Nacos, x-ui on **instance 443**/2096 |
+| Free for us | host **9000** for the ALB target (SG-restricted). Do not publish 80, 443, 5432, or 6379 |
+
+Do not paste that private key into git or chat. Windows OpenSSH needs a copy of the key with a tight ACL before `ssh -i` will accept it.
+
+## Still needed from the operator before go-live
+
+1. **API hostname** (example `api.shopxandria.com`) with DNS **A/ALIAS to the ALB**, plus an ACM certificate in `ap-east-1`. Do not point the API hostname at the EC2 public IP.
+2. **Security groups**: instance inbound TCP **22** (already) and **9000 from the ALB SG only**. ALB inbound **443**. Do not open 80, 5432, or 6379 on the instance.
+3. **Vercel**: two projects, domains `shopxandria.com` and `thehappytail.shop` CNAME to Vercel.
+4. After Admin is up: create the first user, two `pk_` keys, fill Store settings (NOWPayments, Resend DNS, support inbox). Adult NOWPayments can be applied; IPN URL is `https://<api-hostname>/hooks/payment/nowpayments_adult`.
+5. **S3 + CloudFront** before publishing adult journal video or relying on uploaded product images. Block public access on the bucket. `S3_FILE_URL` is the CloudFront URL.
+6. Legal entity / FROM address for live mail.
+
+## Scenario: EC2 image with Redis and CORS
 
 ### 1. Scope / Trigger
 
-Infra: image layout, Redis dual-stack, fail-closed CORS, secret handling. Triggered by deploy or Dockerfile edits.
+Infra: image layout, internal Postgres/Redis, fail-closed CORS, secret handling. Triggered by deploy or Dockerfile edits.
 
 ### 2. Signatures
 
@@ -101,49 +160,62 @@ Infra: image layout, Redis dual-stack, fail-closed CORS, secret handling. Trigge
 
 | Key | Required in production | Notes |
 |-----|------------------------|-------|
-| `DATABASE_URL` | Yes | Plugin; TLS unless `DATABASE_SSL=false` |
-| `REDIS_URL` | Yes | Must include `family=0` on Railway |
+| `DATABASE_URL` | Yes | Compose Postgres; `DATABASE_SSL=false` on this host |
+| `REDIS_URL` | Yes | `redis://redis:6379` on the Compose network |
 | `JWT_SECRET` | Yes | Not in git |
-| `COOKIE_SECRET` | Yes | Not in git |
-| `STORE_CORS` | Yes | Real Vercel origin, not localhost, not `REPLACE_ME_*` at runtime |
-| `ADMIN_CORS` | Yes | Backend origin serving `/app` |
-| `AUTH_CORS` | Yes | Storefront + backend origins |
+| `COOKIE_SECRET` | Yes | Not in git; also encrypts Admin Store settings |
+| `STORE_CORS` | Yes | Real Vercel origins, not localhost, not `REPLACE_ME_*` at runtime |
+| `ADMIN_CORS` | Yes | Public API origin serving `/app` |
+| `AUTH_CORS` | Yes | Storefront + API origins |
 | `MEDUSA_WORKER_MODE` | Yes | `shared` |
 | `DISABLE_MEDUSA_ADMIN` | Yes | `false` |
 | `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | Storefront | No trailing slash; not `MEDUSA_BACKEND_URL` |
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | Storefront | Admin-created `pk_` |
+| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | Storefront | Admin-created `pk_` per shop |
+| `S3_FILE_URL` + `S3_ACCESS_KEY_ID` + `S3_SECRET_ACCESS_KEY` + `S3_REGION` + `S3_BUCKET` | Before adult video publish | All required together at process start. Registers `file-s3` with `acl: false`. `S3_FILE_URL` is CloudFront. Optional `S3_ENDPOINT`. See [Journal Stories](./journal-stories.md). |
+| `BACKEND_PUBLIC_URL` | For NOWPayments IPN | Origin of this backend, no trailing slash. Also in Admin Store settings. |
 
 ### 4. Validation & Error Matrix
 
 | Condition | Result |
 |-----------|--------|
-| Missing JWT/COOKIE in prod compose | Compose refuses to start (`${JWT_SECRET:?...}`) |
-| `REDIS_URL` without `family=0` on Railway | Redis client connection failures |
-| CORS still `REPLACE_ME_*` | Browser blocks Store API |
+| Missing JWT/COOKIE in EC2 compose | Compose refuses to start (`${JWT_SECRET:?...}`) |
+| CORS still `REPLACE_ME_*` | Browser blocks Store API and Admin |
 | CORS copied from `.env.template` localhost | Production browsers reject |
 | `MEDUSA_BACKEND_URL` only on Vercel | SDK stays on default or empty; storefront cannot call Store API |
 | `npm install` in `.medusa/server` | Hang / re-resolve without lockfile |
-| Two Railway services from this Dockerfile | Split worker/Admin confusion; Admin would not be on Vercel anyway |
+| Binding Medusa to instance 443 | Collides with x-ui/xray |
+| Reusing captionpair Postgres | Mixed catalogs / destroyed data |
+| Opening instance 9000 to `0.0.0.0/0` | Admin and Store API on the public internet, bypassing the ALB |
+| S3 Block Public Access off + public-read | Objects listable on `s3.amazonaws.com`; PutObject also fails on ACL-disabled buckets |
 
 ### 5. Good / Base / Bad Cases
 
-- **Good**: Root-context image, `USER node`, `/health` OK, Redis `?family=0`, CORS = real Vercel origin, storefront `NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://<railway>`.
+- **Good**: Root-context image, `USER node`, `/health` OK, ALB 443 -> instance 9000 (SG from ALB only), CORS = real Vercel origins, storefront `NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://<api-hostname>`, private S3 + CloudFront, Admin Store settings filled.
 - **Base**: Local `docker-compose.prod.yml` + host Redis 6380 + `STORE_CORS=http://localhost:8000` + guest mock order (`scripts/local-prod-smoke.mjs`).
-- **Bad**: `docker build` with context `apps/backend` (workspace lockfile missing); or documenting `pnpm deploy`.
+- **Bad**: `docker build` with context `apps/backend` (workspace lockfile missing); documenting Railway or `pnpm deploy`; putting Admin on Vercel.
 
 ### 6. Tests Required
 
-- Image: `curl http://localhost:9000/health` after compose up.
+- Image: `curl http://localhost:9000/health` after local prod compose up, or `curl https://<api-hostname>/health` through the ALB.
 - Smoke: `node scripts/local-prod-smoke.mjs` with `$env:MEDUSA_BACKEND_URL` and `$env:PUBLISHABLE_KEY` in PowerShell; assert `payment_status=captured`.
 - After catalog changes on a running storefront: delete `apps/storefront/.next` (force-cache otherwise shows stale lists). See frontend data-fetching notes.
 - No automated Docker unit test in-repo; do not skip the smoke when changing the Dockerfile.
 
-PowerShell for secrets (do not use `VAR=value cmd`):
+PowerShell for local prod secrets (do not use `VAR=value cmd`):
 
 ```powershell
 $env:JWT_SECRET = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
 $env:COOKIE_SECRET = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
 docker compose -f docker-compose.prod.yml up --no-build -d
+```
+
+EC2 (from the repo root on the host):
+
+```
+cd deploy/ec2
+cp env.example .env
+# fill .env, then:
+docker compose --env-file .env up -d --build
 ```
 
 ### 7. Wrong vs Correct
@@ -152,17 +224,19 @@ docker compose -f docker-compose.prod.yml up --no-build -d
 
 ```
 cd apps/backend && docker build -t dtc-backend:prod .
-REDIS_URL=redis://default:pass@redis.railway.internal:6379
 STORE_CORS=http://localhost:8000
 # Vercel
-MEDUSA_BACKEND_URL=https://backend.example
+MEDUSA_BACKEND_URL=https://api.example
+# bind 80 or 443 on this EC2
+# point API DNS at 18.167.68.113 instead of the ALB
 ```
 
 #### Correct
 
 ```
 docker build -f apps/backend/Dockerfile -t dtc-backend:prod .
-REDIS_URL=redis://default:pass@redis.railway.internal:6379?family=0
-STORE_CORS=https://<vercel-domain>
-NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://<backend-domain>
+STORE_CORS=https://shopxandria.com,https://thehappytail.shop
+NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://<api-hostname>
+# ALB 443 -> instance :9000; instance SG allows 9000 from the ALB only
+S3_FILE_URL=https://d2dvyz9h3vne9m.cloudfront.net
 ```

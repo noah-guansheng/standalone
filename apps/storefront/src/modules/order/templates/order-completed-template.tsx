@@ -13,6 +13,7 @@ import ShippingDetails from "@modules/order/components/shipping-details"
 import PaymentDetails from "@modules/order/components/payment-details"
 import { CheckCircleSolid } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
+import PurchaseEvent from "@modules/layout/components/tracking/purchase-event"
 
 type OrderCompletedTemplateProps = {
   order: HttpTypes.StoreOrder
@@ -34,6 +35,11 @@ export default async function OrderCompletedTemplate({
 
   return (
     <div className="min-h-[calc(100vh-64px)] py-12 small:py-16">
+      <PurchaseEvent
+        transactionId={order.id}
+        value={order.total ?? undefined}
+        currency={order.currency_code}
+      />
       <div className="content-container flex w-full max-w-4xl flex-col items-center gap-y-10">
         {isOnboarding && <OnboardingCta orderId={order.id} />}
         <div className="flex flex-col items-center text-center">
@@ -54,7 +60,7 @@ export default async function OrderCompletedTemplate({
               <Button>{t("order.completed.continueShopping")}</Button>
             </LocalizedClientLink>
             <LocalizedClientLink
-              href={`/account/orders/${order.id}`}
+              href={`/account/orders/details/${order.id}`}
               data-testid="view-order-button"
             >
               <Button variant="secondary">

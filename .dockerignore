@@ -40,6 +40,8 @@ apps/backend/uploads
 # Keep package.json so npm workspaces in the root lockfile still resolve.
 apps/storefront/**
 !apps/storefront/package.json
+apps/storefront-pet/**
+!apps/storefront-pet/package.json
 
 # Task / docs noise
 .trellis

@@ -1,6 +1,7 @@
 import { BRAND_NAME } from "@lib/brand"
 import { getT } from "@lib/i18n/server"
 import CookieConsent from "@modules/layout/components/cookie-consent"
+import SupportChat from "@modules/layout/components/support-chat"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ChevronDown } from "@medusajs/icons"
 
@@ -40,6 +41,7 @@ export default async function CheckoutLayout({
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
       <CookieConsent />
+      <SupportChat />
     </div>
   )
 }

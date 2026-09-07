@@ -4,7 +4,7 @@ Frontend standards specific to this storefront.
 
 ## Overview
 
-Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/storefront-pet`) or root `turbo lint`. TypeScript `strict: true`. There is no storefront Jest suite in-repo; checkout is verified with the backend smoke script and a browser path (Velora: age gate -> cart -> guest checkout -> `pp_mock`; Rowan: no age gate, same mock pay).
+Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/storefront-pet`) or root `turbo lint`. TypeScript `strict: true`. There is no storefront Jest suite in-repo; checkout is verified with the backend smoke script and a browser path (Xandria: age gate -> cart -> guest checkout -> `pp_mock`; The Happy Tail: no age gate, same mock pay).
 
 ## Forbidden Patterns
 
@@ -22,17 +22,17 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 ## Required Patterns
 
 - Dictionaries + `getT` / `useT`.
-- **Velora only:** age gate before browsing (cookie 12 months, DOB collected). Rowan (`apps/storefront-pet`) must not mount an age gate or mention age check in the cookie banner.
-- Cookie consent banner (essential cookies only; acknowledge, not a full CMP). Distinct cookie names per brand (`velora-cookie-consent` vs `rowan-cookie-consent`).
-- Billing descriptor from that app's `BILLING_DESCRIPTOR` (`VLRA*WELLNESS` / `RWN*PETCARE`).
-- Guest checkout + mock gateway confirm (`handleMockConfirmPayment` -> `initiatePaymentSession` + `placeOrder`).
-- `paymentInfoMap.pp_mock` title key `mockGateway`.
-- Light stone/ink + **one** accent per app: Velora `#8E5B6B`, Rowan `#3F6B4F`. Do not mix them.
+- **Xandria only:** age gate before browsing (cookie 12 months, DOB collected). The Happy Tail (`apps/storefront-pet`) must not mount an age gate or mention age check in the cookie banner.
+- Cookie consent banner (essential cookies only; acknowledge, not a full CMP). Distinct cookie names per brand (`xandria-cookie-consent` vs `happytail-cookie-consent`).
+- Billing descriptor from that app's `BILLING_DESCRIPTOR` (`XNDR*WELLNESS` / `THT*PETCARE`).
+- Guest checkout + mock gateway confirm (`handleMockConfirmPayment` -> `initiatePaymentSession` + `placeOrder`). NOWPayments is an additional channel (`pp_nowpayments_adult` / `_pet`); checkout must still complete on mock when crypto keys are unset.
+- `paymentInfoMap.pp_mock` title key `mockGateway`. `pp_nowpayments*` title key `crypto`.
+- Light stone/ink + **one** accent per app: Xandria `#8E5B6B`, The Happy Tail `#3F6B4F`. Do not mix them.
 
 ## Testing Requirements
 
 - `npm run lint` and `npm run build --workspace=@dtc/storefront`.
-- After catalog seed: delete `apps/storefront/.next`, then browse `/store`.
+- After catalog seed: browse `/store` (catalog GETs are `no-store`; do not require deleting `.next` for newly published products).
 - Production-like: `scripts/local-prod-smoke.mjs` (PowerShell `$env:MEDUSA_BACKEND_URL`, `$env:PUBLISHABLE_KEY`) expects captured payment.
 - Browser: Age gate -> browse -> add to cart -> guest checkout -> **pp_mock** -> confirmation. Do not block this path on Stripe keys.
 
@@ -44,6 +44,6 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 - [ ] No em-dash in dictionaries
 - [ ] Wellness tone; billing name unchanged unless ops rename the brand
 - [ ] Checkout still works with only `pp_mock` and no `NEXT_PUBLIC_STRIPE_KEY`
-- [ ] Images use `next/image` and allowed hosts
+- [ ] Images use `next/image` and allowed hosts (`*.alicdn.com` on Xandria and The Happy Tail for 1688 thumbnails)
 - [ ] Country code routing, not a new `[locale]` segment
-- [ ] Cache note if product queries changed
+- [ ] Catalog GETs stay `no-store`; do not reintroduce `force-cache` on products/categories/collections

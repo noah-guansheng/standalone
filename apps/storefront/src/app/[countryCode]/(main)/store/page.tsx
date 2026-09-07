@@ -7,6 +7,8 @@ import { parsePriceRanges } from "@lib/util/price-filters"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import StoreTemplate from "@modules/store/templates"
 
+export const dynamic = "force-dynamic"
+
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const { countryCode } = await props.params
   const t = await getT()

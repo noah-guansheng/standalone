@@ -3,6 +3,7 @@
 import { FEATURED_COLLECTION_HANDLE } from "@lib/brand"
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
+import { CATALOG_FETCH_CACHE } from "./catalog-cache"
 import { getCacheOptions } from "./cookies"
 
 /**
@@ -37,7 +38,7 @@ export const retrieveCollection = async (id: string) => {
       {
         query: { fields: "id, handle, title, metadata" },
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ collection }) =>
@@ -64,7 +65,7 @@ export const listCollections = async (
       {
         query: queryParams,
         next,
-        cache: "force-cache",
+        cache: CATALOG_FETCH_CACHE,
       }
     )
     .then(({ collections }) => {
@@ -84,7 +85,7 @@ export const getCollectionByHandle = async (
     .fetch<HttpTypes.StoreCollectionListResponse>(`/store/collections`, {
       query: { handle, fields: "*products, metadata" },
       next,
-      cache: "force-cache",
+      cache: CATALOG_FETCH_CACHE,
     })
     .then(({ collections }) => {
       const collection = collections[0]

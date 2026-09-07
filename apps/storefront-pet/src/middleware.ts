@@ -2,6 +2,17 @@ import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
 
 import { COUNTRY_HEADER } from "@lib/i18n/constants"
+import {
+  GEO_COUNTRY_COOKIE,
+  clientIpFromRequest,
+  countryFromGeoHeaders,
+  geoCookieOptions,
+  lookupCountryFromIp,
+  normalizeCountryCode,
+  pickCountryInRegionMap,
+} from "@lib/geo-country"
+import { isIndexableCountry } from "@lib/seo/indexable-country"
+import { isRetiredProductHandle } from "@lib/util/retired-product"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
@@ -64,39 +75,84 @@ async function getRegionMap(cacheId: string) {
 }
 
 /**
- * Fetches regions from Medusa and sets the region cookie.
- * @param request
- * @param response
+ * Resolve a Medusa country code for this request.
+ * URL wins (shared links). Then cookie, platform geo headers, IP lookup.
+ * Only countries attached to a Medusa region are used; others fall back.
  */
 async function getCountryCode(
   request: NextRequest,
   regionMap: Map<string, HttpTypes.StoreRegion | number>
 ) {
-  let countryCode
-
-  const urlCountryCode = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
-
-  // Cloudflare Workers provides country via request.cf.country
-  const cloudflareCountryCode = (request as { cf?: { country?: string } }).cf?.country?.toLowerCase()
-
-  // Vercel provides x-vercel-ip-country header
-  const vercelCountryCode = request.headers
-    .get("x-vercel-ip-country")
-    ?.toLowerCase()
-
-  if (urlCountryCode && regionMap.has(urlCountryCode)) {
-    countryCode = urlCountryCode
-  } else if (cloudflareCountryCode && regionMap.has(cloudflareCountryCode)) {
-    countryCode = cloudflareCountryCode
-  } else if (vercelCountryCode && regionMap.has(vercelCountryCode)) {
-    countryCode = vercelCountryCode
-  } else if (regionMap.has(DEFAULT_REGION)) {
-    countryCode = DEFAULT_REGION
-  } else if (regionMap.keys().next().value) {
-    countryCode = regionMap.keys().next().value
+  const urlCountryCode = normalizeCountryCode(
+    request.nextUrl.pathname.split("/")[1]
+  )
+  const urlMatch = pickCountryInRegionMap(urlCountryCode, regionMap)
+  if (urlMatch) {
+    return urlMatch
   }
 
-  return countryCode
+  const headerMatch = pickCountryInRegionMap(
+    countryFromGeoHeaders(request),
+    regionMap
+  )
+  if (headerMatch) {
+    return headerMatch
+  }
+
+  const cookieMatch = pickCountryInRegionMap(
+    normalizeCountryCode(request.cookies.get(GEO_COUNTRY_COOKIE)?.value),
+    regionMap
+  )
+  if (cookieMatch) {
+    return cookieMatch
+  }
+
+  const clientIp = clientIpFromRequest(request)
+  const allowEgressLookup =
+    process.env.NODE_ENV === "development" && !clientIp
+  if (clientIp || allowEgressLookup) {
+    const lookedUp = pickCountryInRegionMap(
+      await lookupCountryFromIp(clientIp),
+      regionMap
+    )
+    if (lookedUp) {
+      return lookedUp
+    }
+  }
+
+  if (regionMap.has(DEFAULT_REGION)) {
+    return DEFAULT_REGION
+  }
+  return regionMap.keys().next().value
+}
+
+function applyRobotsHeader(response: NextResponse, country: string) {
+  if (!isIndexableCountry(country)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow")
+  }
+  return response
+}
+
+function redirectRetiredProduct(request: NextRequest, country: string) {
+  const parts = request.nextUrl.pathname.split("/").filter(Boolean)
+  let handle: string | undefined
+  let countryInPath: string | undefined
+  if (parts[0] === "products" && parts[1]) {
+    handle = decodeURIComponent(parts[1])
+  } else if (parts[1] === "products" && parts[2]) {
+    countryInPath = parts[0]
+    handle = decodeURIComponent(parts[2])
+  }
+  if (!handle || !isRetiredProductHandle(handle)) {
+    return null
+  }
+  const url = request.nextUrl.clone()
+  url.pathname = `/${(countryInPath || country).toLowerCase()}/store`
+  url.search = ""
+  return applyRobotsHeader(
+    NextResponse.redirect(url, 301),
+    countryInPath || country
+  )
 }
 
 /**
@@ -105,6 +161,14 @@ async function getCountryCode(
 export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.includes(".")) {
     return NextResponse.next()
+  }
+
+  const retired = redirectRetiredProduct(
+    request,
+    DEFAULT_REGION
+  )
+  if (retired) {
+    return retired
   }
 
   const cacheIdCookie = request.cookies.get("_medusa_cache_id")
@@ -127,9 +191,12 @@ export async function middleware(request: NextRequest) {
       response.cookies.set("_medusa_cache_id", cacheId, {
         maxAge: 60 * 60 * 24,
       })
-      return response
+      return applyRobotsHeader(response, country)
     }
-    return NextResponse.next({ request: { headers: requestHeaders } })
+    return applyRobotsHeader(
+      NextResponse.next({ request: { headers: requestHeaders } }),
+      country
+    )
   }
 
   // if the url doesn't have the country, redirect to it
@@ -138,7 +205,9 @@ export async function middleware(request: NextRequest) {
   const queryString = request.nextUrl.search || ""
   const redirectUrl = `${request.nextUrl.origin}/${country}${redirectPath}${queryString}`
 
-  return NextResponse.redirect(redirectUrl, 307)
+  const response = NextResponse.redirect(redirectUrl, 307)
+  response.cookies.set(GEO_COUNTRY_COOKIE, country, geoCookieOptions())
+  return applyRobotsHeader(response, country)
 }
 
 export const config = {

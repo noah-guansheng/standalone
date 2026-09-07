@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
+import { CATALOG_FETCH_CACHE, STORE_PRODUCT_FIELDS } from "./catalog-cache"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
 import { getRegion } from "./regions"
 
@@ -47,12 +48,11 @@ export const listProductsByIds = async ({
       id: ids,
       limit: ids.length,
       region_id: region.id,
-      fields:
-        "*variants.calculated_price,+variants.inventory_quantity,*variants.images,*variants.options,+metadata,+tags,",
+      fields: STORE_PRODUCT_FIELDS,
     },
     headers,
     next,
-    cache: "force-cache",
+    cache: CATALOG_FETCH_CACHE,
   })
 
   return { products: products ?? [], region }

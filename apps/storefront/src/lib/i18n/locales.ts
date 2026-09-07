@@ -10,9 +10,15 @@ export type Locale = "en-US"
 
 export const DEFAULT_LOCALE: Locale = "en-US"
 
-/** MVP: single market (demo seed region `dk`) serves English copy. */
+/** Europe seed countries all serve English copy. */
 const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   dk: "en-US",
+  gb: "en-US",
+  de: "en-US",
+  se: "en-US",
+  fr: "en-US",
+  es: "en-US",
+  it: "en-US",
 }
 
 const LOCALE_BCP47: Record<Locale, string> = {

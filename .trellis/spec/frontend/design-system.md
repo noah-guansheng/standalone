@@ -1,6 +1,6 @@
 # Design System
 
-Locked visual language for the Velora wellness storefront (light-only). Rowan (`apps/storefront-pet`) keeps the same surface/ink tokens, radii, and fonts, but uses a **forest accent** `#3F6B4F` / hover `#2F513C` (see that app's `tailwind.config.js`). Do not copy Velora rose `#8E5B6B` onto Rowan (including OG/Twitter image bars).
+Locked visual language for the Xandria wellness storefront (light-only). The Happy Tail (`apps/storefront-pet`) keeps the same surface/ink tokens, radii, and fonts, but uses a **forest accent** `#3F6B4F` / hover `#2F513C` (see that app's `tailwind.config.js`). Do not copy Xandria rose `#8E5B6B` onto The Happy Tail (including OG/Twitter image bars).
 
 ## When this applies
 
@@ -8,9 +8,9 @@ Layout, marketing blocks, buttons, typography, color, motion, product cards. Sou
 
 ## Brand name
 
-**Velora** is a placeholder brand name until operations choose the live name. Tagline direction: intimate wellness, thoughtfully made. Do not ship explicit sexual imagery or copy.
+**Xandria** is the live adult brand (`shopxandria.com`). Tagline direction: intimate wellness, thoughtfully made. Do not ship explicit sexual imagery or copy.
 
-Billing descriptor (card statements / checkout disclosure): `VLRA*WELLNESS`.
+Billing descriptor (card statements / checkout disclosure): `XNDR*WELLNESS`.
 
 ## Color (do not mix a second accent)
 
@@ -72,7 +72,7 @@ Checkout/account still import `Button` from `modules/common/components/ui` in se
 
 ## Images
 
-MVP catalog/hero may use `picsum.photos` seeds. Always handle empty image arrays (product gallery already shows a muted tile). Enable `next/image` optimization. After catalog updates, delete `apps/storefront/.next` so force-cached lists are not stale.
+MVP catalog/hero may use `picsum.photos` seeds. Always handle empty image arrays (product gallery already shows a muted tile). Enable `next/image` optimization. Admin publish is visible on the next storefront request (catalog GETs are `no-store`).
 
 ## Anti-patterns
 

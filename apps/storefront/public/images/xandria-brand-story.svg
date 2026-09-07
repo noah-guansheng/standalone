@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="720" viewBox="0 0 1680 720" role="img" aria-label="Xandria brand story">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE4DF"/>
+      <stop offset="100%" stop-color="#D9C4C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1680" height="720" fill="url(#g)"/>
+  <circle cx="1209.6" cy="201.60000000000002" r="129.6" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="470.40000000000003" cy="503.99999999999994" r="86.39999999999999" fill="#ffffff" fill-opacity="0.12"/>
+</svg>

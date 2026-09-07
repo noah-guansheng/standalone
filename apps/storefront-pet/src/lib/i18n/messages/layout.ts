@@ -2,6 +2,7 @@
 export const layout = {
   nav: {
     shopAll: "Shop all",
+    journal: "Journal",
     search: "Search",
     searchProducts: "Search products",
     account: "Account",
@@ -14,6 +15,7 @@ export const layout = {
     closeMenu: "Close menu",
     menu: "Menu",
     shopAll: "Shop all",
+    journal: "Journal",
     wishlist: "Wishlist",
     about: "About",
     faq: "FAQ",
@@ -39,10 +41,11 @@ export const layout = {
     transferring: "Transferring..",
   },
   freeShippingNudge: {
-    titleFree: "Free Shipping unlocked!",
-    titleLocked: "Unlock Free Shipping",
+    titleFree: "Free shipping unlocked",
+    titleLocked: "Unlock free shipping from {threshold}",
     remainingPrefix: "Only",
     remainingSuffix: "away",
+    hint: "The Cat Care set is €18.90 and the Grooming Play set is €24.90 if you want a shorter path to {threshold}.",
     dismissAriaLabel: "Dismiss free shipping notice",
     viewCart: "View cart",
     viewProducts: "View products",
@@ -50,9 +53,11 @@ export const layout = {
   cookieConsent: {
     ariaLabel: "Cookie consent",
     message:
-      "We use a few essential cookies to run the store and keep your cart. No tracking, no marketing.",
+      "We use essential cookies to run the store and keep your cart. Optional analytics and marketing cookies help us improve the store and measure ads.",
     privacyPolicy: "Privacy policy",
     accept: "Accept",
+    acceptEssential: "Essential only",
+    acceptMarketing: "Allow analytics and marketing",
   },
   footer: {
     blurb:
@@ -66,10 +71,12 @@ export const layout = {
     returns: "Returns",
     contact: "Contact",
     aboutUs: "About",
+    journal: "Journal",
     privacyPolicy: "Privacy policy",
-    discreetPackaging: "Tracked delivery",
-    privateBilling: "Billing as {billingDescriptor}",
-    adultsOnly: "Vet-informed ingredients",
+    termsOfUse: "Terms of use",
+    trackedPackaging: "Tracked delivery",
+    clearBilling: "Billing as {billingDescriptor}",
+    vetInformed: "Vet-informed ingredients",
     copyright: "© {year} {brand}. All rights reserved.",
     privacyPromise:
       "{brand} packs every order for a safe trip and sends tracking as soon as it leaves our warehouse.",
@@ -77,5 +84,17 @@ export const layout = {
   checkoutLayout: {
     backToShoppingCart: "Back to shopping cart",
     back: "Back",
+  },
+  supportChat: {
+    launcherLabel: "Open customer service chat",
+    closeLabel: "Close chat",
+    title: "Customer service",
+    intro:
+      "Ask about packing, feeding, shipping, or returns. For a specific order, include the order number or use the contact form.",
+    placeholder: "Type your question",
+    send: "Send",
+    sending: "Sending",
+    error: "We could not send that message. Please try again or use the contact form.",
+    emptyReply: "I am here if you need help with packing, shipping, or returns.",
   },
 }

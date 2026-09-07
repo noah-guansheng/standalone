@@ -1,11 +1,12 @@
 "use client"
 
-import { isManual, isMockGateway, isStripeLike } from "@lib/constants"
-import { placeOrder } from "@lib/data/cart"
+import { isManual, isMockGateway, isNowpayments, isStripeLike, nowpaymentsInvoiceUrl } from "@lib/constants"
+import { initiatePaymentSession, placeOrder } from "@lib/data/cart"
 import { useT } from "@lib/i18n/provider"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
+import { useSearchParams } from "next/navigation"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
 
@@ -45,6 +46,14 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
       return (
         <MockGatewayPaymentButton
           notReady={notReady}
+          data-testid={dataTestId}
+        />
+      )
+    case isNowpayments(paymentSession?.provider_id):
+      return (
+        <NowpaymentsPaymentButton
+          notReady={notReady}
+          cart={cart}
           data-testid={dataTestId}
         />
       )
@@ -95,6 +104,90 @@ const MockGatewayPaymentButton = ({
       <ErrorMessage
         error={errorMessage}
         data-testid="mock-payment-error-message"
+      />
+    </>
+  )
+}
+
+/**
+ * Hosted NOWPayments invoice: redirect to invoice_url, then place the order
+ * after NOWPayments sends the customer back (`np=return`).
+ */
+const NowpaymentsPaymentButton = ({
+  cart,
+  notReady,
+  "data-testid": dataTestId,
+}: {
+  cart: HttpTypes.StoreCart
+  notReady: boolean
+  "data-testid"?: string
+}) => {
+  const t = useT()
+  const searchParams = useSearchParams()
+  const returning = searchParams.get("np") === "return"
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const session = cart.payment_collection?.payment_sessions?.find((item) =>
+    isNowpayments(item.provider_id)
+  )
+
+  const handlePayment = async () => {
+    setSubmitting(true)
+    setErrorMessage(null)
+    try {
+      if (returning) {
+        await placeOrder()
+        return
+      }
+      let invoiceUrl = nowpaymentsInvoiceUrl(
+        session?.data as Record<string, unknown> | undefined
+      )
+      if (!invoiceUrl) {
+        if (!session?.provider_id) {
+          throw new Error(t("checkout.payment.selectPaymentMethod"))
+        }
+        const collection = (await initiatePaymentSession(cart, {
+          provider_id: session.provider_id,
+        })) as {
+          payment_sessions?: { provider_id?: string; data?: Record<string, unknown> }[]
+          payment_collection?: {
+            payment_sessions?: { provider_id?: string; data?: Record<string, unknown> }[]
+          }
+        }
+        const sessions =
+          collection.payment_sessions ??
+          collection.payment_collection?.payment_sessions ??
+          []
+        const nextSession =
+          sessions.find((item) => isNowpayments(item.provider_id)) ?? sessions[0]
+        invoiceUrl = nowpaymentsInvoiceUrl(nextSession?.data)
+      }
+      if (!invoiceUrl) {
+        throw new Error(t("checkout.payment.cryptoBody"))
+      }
+      window.location.assign(invoiceUrl)
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : String(err))
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <>
+      <Button
+        disabled={notReady}
+        isLoading={submitting}
+        onClick={handlePayment}
+        size="large"
+        data-testid={dataTestId}
+      >
+        {returning
+          ? t("checkout.payment.placeOrder")
+          : t("checkout.payment.cryptoContinue")}
+      </Button>
+      <ErrorMessage
+        error={errorMessage}
+        data-testid="nowpayments-error-message"
       />
     </>
   )

@@ -2,7 +2,9 @@ import { Metadata } from "next"
 
 import { BILLING_DESCRIPTOR, BRAND_NAME } from "@lib/brand"
 import { getServerMessages, getT } from "@lib/i18n/server"
+import { buildFaqPage } from "@lib/seo/json-ld"
 import Container from "@modules/common/components/design-system/container"
+import JsonLd from "@modules/common/components/json-ld"
 import FaqAccordion from "@modules/static/components/faq-accordion"
 
 export async function generateMetadata(props: {
@@ -35,6 +37,7 @@ export default async function FaqPage() {
 
   return (
     <div className="bg-surface">
+      <JsonLd data={buildFaqPage(faqItems)} />
       <Container className="py-16 small:py-24">
         <div className="max-w-2xl">
           <h1 className="font-display text-3xl leading-tight font-medium tracking-tight text-ink small:text-4xl">

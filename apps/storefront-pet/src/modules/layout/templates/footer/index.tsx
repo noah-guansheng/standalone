@@ -20,12 +20,14 @@ export default async function Footer() {
     { label: t("layout.footer.faq"), href: "/faq" },
     { label: t("layout.footer.shipping"), href: "/shipping" },
     { label: t("layout.footer.returns"), href: "/returns" },
-    { label: t("layout.footer.contact"), href: "/faq" },
+    { label: t("layout.footer.contact"), href: "/contact" },
   ]
 
   const aboutLinks = [
     { label: t("layout.footer.aboutUs"), href: "/about" },
+    { label: t("layout.footer.journal"), href: "/journal" },
     { label: t("layout.footer.privacyPolicy"), href: "/privacy-policy" },
+    { label: t("layout.footer.termsOfUse"), href: "/terms-of-use" },
   ]
 
   const shopItems = [...shopLinks, ...topCategories]
@@ -105,18 +107,18 @@ export default async function Footer() {
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
             <span className="flex items-center gap-2 text-sm text-ink-soft">
               <ArchiveBox className="h-4 w-4 text-accent" />
-              {t("layout.footer.discreetPackaging")}
+              {t("layout.footer.trackedPackaging")}
             </span>
             <span className="flex items-center gap-2 text-sm text-ink-soft">
               <ShieldCheck className="h-4 w-4 text-accent" />
-              {t("layout.footer.privateBilling", {
+              {t("layout.footer.clearBilling", {
                 billingDescriptor: BILLING_DESCRIPTOR,
               })}
             </span>
           </div>
           <span className="flex items-center gap-2 text-sm text-ink-soft">
             <BadgeCheck className="h-4 w-4 text-accent" />
-            {t("layout.footer.adultsOnly")}
+            {t("layout.footer.vetInformed")}
           </span>
         </div>
 

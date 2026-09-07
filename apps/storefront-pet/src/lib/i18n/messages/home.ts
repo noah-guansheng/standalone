@@ -1,4 +1,4 @@
-/** Homepage section copy: hero, trust strip, categories, brand story, bestsellers. */
+/** Homepage section copy: hero, trust strip, categories, brand story, bestsellers, journal. */
 export const home = {
   metaTitle: "{brand} | Thoughtful care for dogs and cats",
   metaDescription:
@@ -11,15 +11,15 @@ export const home = {
     storyCta: "Our story",
   },
   trustStrip: {
-    discreetPackagingTitle: "Vet-informed recipes",
-    discreetPackagingBody:
+    vetInformedTitle: "Vet-informed recipes",
+    vetInformedBody:
       "Ingredients chosen with everyday pet health in mind, listed clearly on every pack.",
-    privateBillingTitle: "Clear billing",
-    privateBillingBody:
+    clearBillingTitle: "Clear billing",
+    clearBillingBody:
       "Your statement shows {brand} as {billingDescriptor}.",
     trackedDeliveryTitle: "Tracked delivery",
     trackedDeliveryBody:
-      "Fast, tracked shipping so you know when food and care supplies will arrive.",
+      "Tracked shipping so you know when care supplies will arrive.",
   },
   featuredCategories: {
     title: "Shop by category",
@@ -36,8 +36,13 @@ export const home = {
     imageAlt: "Soft morning light in a calm home with a pet bed nearby",
   },
   bestsellers: {
-    title: "Rowan picks",
-    description: "The food, toys, and care our customers reach for most.",
+    title: "Happy Tail picks",
+    description: "Toys and everyday care our customers reach for most.",
     viewAll: "View all products",
+  },
+  journal: {
+    title: "From the journal",
+    description: "Guides for walks, feeding, and everyday routines at home.",
+    viewAll: "All stories",
   },
 }

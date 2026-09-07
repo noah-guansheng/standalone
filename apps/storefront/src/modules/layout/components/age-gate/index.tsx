@@ -3,12 +3,10 @@ import { getT } from "@lib/i18n/server"
 import AgeGateForm from "./age-gate-form"
 
 /**
- * Full-site age gate (R1.1). The overlay markup is always rendered, so SSR
- * output is identical for every visitor (no hydration mismatch). Visibility
- * is controlled by a pre-paint script in the root layout: when the
- * `velora-age-verified` cookie is present it marks the document as verified,
- * which hides the gate via CSS before first paint (no flash). When it is
- * absent, the script also locks page scrolling.
+ * Full-site age gate (R1.1). Server layouts call `isAgeVerified()` and render
+ * only this gate when the `xandria-age-verified` cookie is missing, so store
+ * HTML is not served ungated. A pre-paint script in the root layout still
+ * toggles CSS classes for flash-free verified visits.
  */
 export default async function AgeGate() {
   const t = await getT()

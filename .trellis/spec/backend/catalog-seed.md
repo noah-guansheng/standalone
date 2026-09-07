@@ -4,7 +4,7 @@ Wellness catalog seed and how demo clothing is hidden.
 
 ## When this applies
 
-Editing `src/scripts/catalog-data.ts`, `src/scripts/product-catalog-seed.ts`, product metadata, or category visibility for the storefront.
+Editing `src/scripts/catalog-data.ts`, `src/scripts/product-catalog-seed.ts`, product metadata, category visibility for the storefront, or Admin product CSV import (`src/lib/product-import/`).
 
 ## Commands
 
@@ -20,7 +20,7 @@ From repo root:
 npm run backend:seed:products
 ```
 
-This is `medusa exec ./src/scripts/product-catalog-seed.ts`. It is **not** part of `predeploy`. Fresh Railway Postgres gets `initial-data-seed` (demo clothing + region) via migrate scripts; wellness SKUs appear only after `seed:products`.
+This is `medusa exec ./src/scripts/product-catalog-seed.ts`. It is **not** part of `predeploy`. Fresh EC2 Postgres gets `initial-data-seed` (demo clothing + region) via migrate scripts; wellness SKUs appear only after `seed:products`.
 
 `npm run seed` (`medusa db:migrate:scripts`) does **not** run the catalog exec script.
 
@@ -64,9 +64,9 @@ Batch create size: 8 products per workflow run.
 
 ## Pet catalog (second storefront)
 
-Rowan (`apps/storefront-pet`, port **8001**) uses the **same** Medusa process. Isolation is a second sales channel + publishable key, not a second backend.
+The Happy Tail (`apps/storefront-pet`, port **8001**, `thehappytail.shop`) uses the **same** Medusa process. Isolation is a second sales channel + publishable key, not a second backend.
 
-| Piece | Adult (Velora :8000) | Pet (Rowan :8001) |
+| Piece | Adult (Xandria :8000) | Pet (The Happy Tail :8001) |
 |-------|----------------------|-------------------|
 | Seed | `npm run seed:products` | `npm run seed:products-pet` |
 | Data | `catalog-data.ts` | `pet-catalog-data.ts` |
@@ -75,7 +75,7 @@ Rowan (`apps/storefront-pet`, port **8001**) uses the **same** Medusa process. I
 | Collection handle | `bestsellers` | `rowan-picks` (must not match `/bestseller/i`) |
 | Category metadata | none (treated as adult) | `{ channel: "pet" }` |
 
-Do not add pet SKUs to `catalog-data.ts`. Do not link pet products to the default channel. Pet category handles must not collide (`care-pets` not `care`).
+Do not add pet SKUs to `catalog-data.ts`. Do not link pet products to the default channel. Pet category handles must not collide (`care-pets` not `care`). Guest orders on this channel are auto-attached after register; see [Pet Guest Orders](./pet-guest-orders.md).
 
 Store `/store/product-categories` and `/store/collections` are **not** sales-channel scoped. Products **are**. Storefronts filter categories/collections in `src/lib/data/categories.ts` / `collections.ts`.
 
@@ -147,6 +147,19 @@ NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_<adult>
 NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_<pet>
 NEXT_PUBLIC_BASE_URL=http://localhost:8001
 ```
+
+## Admin CSV import (wholesale / 1688 dumps)
+
+Medusa Admin `POST /admin/products/imports` validates with `CreateProduct`. 1688-style CSVs fail before products exist:
+
+- Empty **Variant Title** → 500 `variants[0].title` expected string
+- **Product Id** set to the Chinese handle → confirm 202 then `product_id` relationship error
+- **Product Type Id** like `Adult Products` is not a `ptyp_` id
+- Empty **Product Sales Channel 1** → import can succeed but Velora Store API hides the SKUs
+
+`src/lib/product-import/sanitize-csv.ts` runs on that Admin route via `src/api/middlewares.ts`. It **decodes GBK/GB18030** (typical 1688 / Excel-on-Windows dumps) into UTF-8 before parsing, slugs handles to `import-<external-id>`, fills variant titles, clears fake ids, assigns **Default Sales Channel**, sets **Product Status to `draft`** on creates (CSV `published` is ignored so imports do not go live), and sets allow-backorder when manage-inventory is on (no inventory rows in those dumps). A real Medusa export (`prod_` / `variant_` / `aura-pebble`) is left as an update, including status. Re-import after a GBK decode fix: delete the garbled `import-*` rows first so handles do not collide. Bulk publish: Products list widget **Publish 1688 drafts**, or `/app/product-batch` (sidebar: Products → Batch manage) which can select all matching a filter, not only the current page.
+
+Velora `next.config.js` allows `*.alicdn.com` so imported thumbnails render.
 
 ## Anti-patterns
 

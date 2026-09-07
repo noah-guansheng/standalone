@@ -6,28 +6,24 @@ import SectionHeading from "@modules/common/components/design-system/section-hea
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-/** Descriptive picsum seeds per category handle; unknown handles fall back. */
-const categorySeeds: Record<string, string> = {
-  vibrators: "velora-category-vibrators",
-  personal: "velora-category-vibrators",
-  dual: "velora-category-vibrators",
-  massagers: "velora-category-massagers",
-  couples: "velora-category-couples",
-  shared: "velora-category-couples",
-  accessories: "velora-category-accessories",
-  storage: "velora-category-accessories",
-  care: "velora-category-care",
-  lubricants: "velora-category-care",
-  wellness: "velora-category-care",
-  lingerie: "velora-category-apparel",
-  gifts: "velora-category-gifts",
+/** Local brand placeholders per category handle (no third-party image hosts). */
+const categoryImages: Record<string, string> = {
+  "personal-massagers": "/images/categories/personal-massagers.svg",
+  personal: "/images/categories/personal-massagers.svg",
+  dual: "/images/categories/personal-massagers.svg",
+  massagers: "/images/categories/personal-massagers.svg",
+  couples: "/images/categories/couples.svg",
+  shared: "/images/categories/couples.svg",
+  accessories: "/images/categories/accessories.svg",
+  storage: "/images/categories/accessories.svg",
+  care: "/images/categories/care.svg",
+  lubricants: "/images/categories/care.svg",
+  wellness: "/images/categories/care.svg",
 }
 
 const imageForCategory = (category: HttpTypes.StoreProductCategory) => {
-  const seed =
-    categorySeeds[(category.handle ?? "").toLowerCase()] ??
-    `velora-category-${category.handle ?? "collection"}`
-  return `https://picsum.photos/seed/${seed}/800/1000`
+  const handle = (category.handle ?? "").toLowerCase()
+  return categoryImages[handle] ?? "/images/categories/default.svg"
 }
 
 /** Image-text category cards (layout family: media card grid). */

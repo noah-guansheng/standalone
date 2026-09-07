@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-const STORAGE_KEY = "velora:wishlist"
+const STORAGE_KEY = "xandria:wishlist"
 
 type WishlistChangeDetail = { ids: string[] }
 
-const CHANGE_EVENT = "velora-wishlist-change"
+const CHANGE_EVENT = "xandria-wishlist-change"
 
 function readStorage(): string[] {
   if (typeof window === "undefined") {

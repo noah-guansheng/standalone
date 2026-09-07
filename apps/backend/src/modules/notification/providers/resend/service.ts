@@ -12,6 +12,7 @@ import type {
   ProviderSendNotificationResultsDTO,
 } from "@medusajs/framework/types"
 
+import { runtimeEnvAlias } from "../../../../lib/store-settings/runtime"
 import { renderEmailTemplate } from "../../templates"
 
 type InjectedDependencies = {
@@ -24,7 +25,7 @@ type ResendProviderOptions = {
   channels?: string[]
 }
 
-const DEFAULT_FROM = "Velora <orders@mail.velora.example>"
+const DEFAULT_FROM = "Xandria <orders@mail.shopxandria.com>"
 const RESEND_API_URL = "https://api.resend.com/emails"
 const OUTBOX_DIR = path.join(process.cwd(), ".medusa", "email-outbox")
 
@@ -83,8 +84,12 @@ class ResendNotificationProviderService extends AbstractNotificationProviderServ
         )
 
     const from =
-      notification.from?.trim() || this.options_.from?.trim() || DEFAULT_FROM
-    const apiKey = this.options_.api_key?.trim()
+      notification.from?.trim() ||
+      runtimeEnvAlias("RESEND_FROM") ||
+      this.options_.from?.trim() ||
+      DEFAULT_FROM
+    const apiKey =
+      runtimeEnvAlias("RESEND_API_KEY") || this.options_.api_key?.trim() || ""
 
     if (apiKey) {
       return this.sendViaResend({

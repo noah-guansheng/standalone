@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-const STORAGE_KEY = "rowan:wishlist"
+const STORAGE_KEY = "happytail:wishlist"
 
 type WishlistChangeDetail = { ids: string[] }
 
-const CHANGE_EVENT = "rowan-wishlist-change"
+const CHANGE_EVENT = "happytail-wishlist-change"
 
 function readStorage(): string[] {
   if (typeof window === "undefined") {

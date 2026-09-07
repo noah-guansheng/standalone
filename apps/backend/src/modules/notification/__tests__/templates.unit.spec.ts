@@ -1,6 +1,6 @@
-import { MedusaError } from "@medusajs/framework/utils"
+import {MedusaError} from "@medusajs/framework/utils"
 
-import { BILLING_DESCRIPTOR, BRAND_NAME } from "../templates/layout"
+import { BRAND_NAME } from "../templates/layout"
 import { renderEmailTemplate } from "../templates"
 import type {
   OrderConfirmationEmailData,
@@ -45,7 +45,7 @@ const SHIPPED: OrderShippedEmailData = {
   carrier: "Standard Shipping",
   tracking_number: null,
   tracking_url: null,
-  estimated_delivery: "Most parcels arrive within 3 to 7 business days after the carrier scan.",
+  estimated_delivery: "Most parcels arrive within 7 to 15 business days after the carrier scan.",
   tracking_placeholder:
     "We'll email tracking when the carrier scans the parcel.",
   order_url: CONFIRMATION.order_url,
@@ -60,7 +60,7 @@ describe("renderEmailTemplate", () => {
     expect(rendered.subject).toContain(BRAND_NAME)
     expect(rendered.subject).toContain("#11")
     expect(rendered.html).toContain("Lilt Curve Wand")
-    expect(rendered.html).toContain(BILLING_DESCRIPTOR)
+    expect(rendered.html).toContain("neutral billing descriptor")
     expect(rendered.html).toContain("€129.00")
     expect(rendered.html).toContain("€139.00")
     expect(rendered.text).toContain("discreet, unlabeled packaging")
@@ -104,6 +104,32 @@ describe("renderEmailTemplate", () => {
   it("rejects email-verification without a code", () => {
     expect(() =>
       renderEmailTemplate("email-verification", { expires_minutes: 10 })
+    ).toThrow(MedusaError)
+  })
+
+  it("renders a support request without requiring order_id", () => {
+    const rendered = renderEmailTemplate("support-request", {
+      name: "Ada",
+      email: "ada@example.com",
+      message: "Where is my parcel?",
+      topic: "shipping",
+      storefront: "xandria",
+    })
+
+    expect(rendered.subject).toContain("Ada")
+    expect(rendered.html).toContain("ada@example.com")
+    expect(rendered.html).toContain("Where is my parcel?")
+    expect(rendered.html).toContain("xandria")
+    expect(rendered.html).not.toContain("\u2014")
+    expect(rendered.text).not.toContain("\u2014")
+  })
+
+  it("rejects support-request without a message", () => {
+    expect(() =>
+      renderEmailTemplate("support-request", {
+        name: "Ada",
+        email: "ada@example.com",
+      })
     ).toThrow(MedusaError)
   })
 })

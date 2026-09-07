@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Lint, unit test layout, forbidden Error throws, env templates."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Store/Admin journal errors must be MedusaError."}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "Story module and Admin route placement."}
+{"file": ".trellis/spec/backend/catalog-seed.md", "reason": "Adult/pet channel isolation must hold for stories."}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Copy, both storefronts, no em-dash, no storefront admin."}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "All new Journal strings keyed; pet copy stays family-safe."}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Journal files duplicated, not extracted to packages/ui."}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "no-store journal fetches; pk_ channel scope."}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer: Admin publish -> Store GET -> both storefronts."}
+{"file": ".trellis/tasks/09-07-shoppable-stories/research/story-media-and-seo.md", "reason": "SEO and media rules the check agent must verify."}

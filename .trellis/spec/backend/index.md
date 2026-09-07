@@ -22,7 +22,9 @@ Admin UI is served by this app at `/app`. It is not a Vercel route.
 | [Payment Providers](./payment-providers.md) | Channel adapter contract, `pp_mock`, webhooks | Filled |
 | [Notifications](./notifications.md) | Resend provider, outbox, order/fulfillment subscribers | Filled |
 | [Catalog Seed](./catalog-seed.md) | `seed:products`, `seed:products-pet`, sales-channel isolation | Filled |
-| [Deploy](./deploy.md) | Docker, Railway, Redis, CORS, secrets | Filled |
+| [Pet Guest Orders](./pet-guest-orders.md) | Rowan auto-claim of pet guest orders; Velora transfer stays | Filled |
+| [Deploy](./deploy.md) | Docker, EC2 + Vercel, Redis, CORS, Admin Store settings | Filled |
+| [Journal Stories](./journal-stories.md) | Story module, Admin/Store journal APIs, adult vs pet video | Filled |
 
 ---
 
@@ -35,8 +37,10 @@ Read the files that match the change:
 - [ ] Query, workflows, `migration-scripts`, seed: [Database Guidelines](./database-guidelines.md)
 - [ ] Payment channels, webhooks, checkout provider ids: [Payment Providers](./payment-providers.md)
 - [ ] Email, Resend, outbox, `order.placed` / fulfillment: [Notifications](./notifications.md)
-- [ ] Catalog SKUs, categories, `fulfillment_mode`, pet vs adult channel: [Catalog Seed](./catalog-seed.md)
-- [ ] Docker, Railway, env keys, Redis, CORS: [Deploy](./deploy.md)
+- [ ] Catalog SKUs, categories, `fulfillment_mode`, pet vs adult channel, Admin product CSV import: [Catalog Seed](./catalog-seed.md)
+- [ ] Rowan guest order vs registered account, `GET /store/orders` channel filter: [Pet Guest Orders](./pet-guest-orders.md)
+- [ ] Docker, EC2, Vercel env keys, Redis, CORS, `S3_FILE_*`: [Deploy](./deploy.md)
+- [ ] Journal stories, `/journal`, adult upload vs pet embed: [Journal Stories](./journal-stories.md)
 - [ ] Shared thinking: [../guides/index.md](../guides/index.md)
 
 ---
@@ -44,7 +48,7 @@ Read the files that match the change:
 ## Stack Facts
 
 - Config: `apps/backend/medusa-config.ts`
-- Custom payment + notification **providers** live under `apps/backend/src/modules/` (not separate Medusa data modules with their own tables).
+- Custom payment + notification **providers** live under `apps/backend/src/modules/`. Custom **data** modules: `story` (journal) and `storeSettings` (Admin Store settings overlay).
 - Redis modules (cache, event-bus, workflow-engine, locking) must be registered explicitly in `medusa-config.ts`. Non-Cloud Medusa does not auto-attach them when `REDIS_URL` is set.
 - Local Redis host port is **6380** (6379 is occupied). See `docker-compose.yml`.
 - Production image: `docker build -f apps/backend/Dockerfile .` with **repository root** as context.

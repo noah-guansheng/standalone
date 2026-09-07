@@ -47,7 +47,7 @@ describe("ResendNotificationProviderService", () => {
       { logger: logger as never },
       {
         api_key: "re_test",
-        from: "Velora <orders@mail.velora.example>",
+        from: "Xandria <orders@mail.shopxandria.com>",
       }
     )
 

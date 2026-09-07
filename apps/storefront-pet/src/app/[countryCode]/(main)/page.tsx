@@ -9,7 +9,10 @@ import Bestsellers from "@modules/home/components/bestsellers"
 import BrandStory from "@modules/home/components/brand-story"
 import FeaturedCategories from "@modules/home/components/featured-categories"
 import Hero from "@modules/home/components/hero"
+import HomeJournal from "@modules/home/components/journal"
 import TrustStrip from "@modules/home/components/trust-strip"
+
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
@@ -60,6 +63,7 @@ export default async function Home(props: {
       {region ? (
         <Bestsellers region={region} collection={bestsellerCollection} />
       ) : null}
+      <HomeJournal />
       <TrustStrip />
       <BrandStory />
     </div>
