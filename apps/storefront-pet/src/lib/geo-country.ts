@@ -52,7 +52,8 @@ export function countryFromGeoHeaders(request: NextRequest): string | undefined 
 export function clientIpFromRequest(request: NextRequest): string | undefined {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
   const real = request.headers.get("x-real-ip")?.trim()
-  const ip = forwarded || real || request.ip || undefined
+  const platformIp = (request as NextRequest & { ip?: string }).ip
+  const ip = forwarded || real || platformIp || undefined
   if (!ip || isLoopback(ip)) {
     return undefined
   }

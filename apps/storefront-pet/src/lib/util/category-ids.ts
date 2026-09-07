@@ -52,5 +52,5 @@ export function categoryAndDescendantIds(
       merged.add(id)
     }
   }
-  return [...merged]
+  return Array.from(merged)
 }

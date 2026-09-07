@@ -86,7 +86,7 @@ function galleryImages(
     return product.images
   }
   if (product.thumbnail) {
-    return [{ id: `${product.id}-thumb`, url: product.thumbnail }]
+    return [{ id: `${product.id}-thumb`, url: product.thumbnail, rank: 0 }]
   }
   return []
 }

@@ -2,39 +2,38 @@ import { HttpTypes } from "@medusajs/types"
 import { getPercentageDiff } from "./get-percentage-diff"
 import { convertToLocale } from "./money"
 
-type VariantWithPrice = HttpTypes.StoreProductVariant & {
-  calculated_price?: {
-    calculated_amount: number
-    original_amount: number
-    currency_code: string
-    calculated_price: {
-      price_list_type: string
-    }
-  }
-}
+export const getPricesForVariant = (
+  variant?: HttpTypes.StoreProductVariant | null
+) => {
+  const calculatedAmount = variant?.calculated_price?.calculated_amount
+  const originalAmount = variant?.calculated_price?.original_amount
+  const currencyCode = variant?.calculated_price?.currency_code
+  const priceListType =
+    variant?.calculated_price?.calculated_price?.price_list_type
 
-export const getPricesForVariant = (variant: VariantWithPrice) => {
-  if (!variant?.calculated_price?.calculated_amount) {
+  if (
+    calculatedAmount == null ||
+    originalAmount == null ||
+    !currencyCode ||
+    !priceListType
+  ) {
     return null
   }
 
   return {
-    calculated_price_number: variant.calculated_price.calculated_amount,
+    calculated_price_number: calculatedAmount,
     calculated_price: convertToLocale({
-      amount: variant.calculated_price.calculated_amount,
-      currency_code: variant.calculated_price.currency_code,
+      amount: calculatedAmount,
+      currency_code: currencyCode,
     }),
-    original_price_number: variant.calculated_price.original_amount,
+    original_price_number: originalAmount,
     original_price: convertToLocale({
-      amount: variant.calculated_price.original_amount,
-      currency_code: variant.calculated_price.currency_code,
+      amount: originalAmount,
+      currency_code: currencyCode,
     }),
-    currency_code: variant.calculated_price.currency_code,
-    price_type: variant.calculated_price.calculated_price.price_list_type,
-    percentage_diff: getPercentageDiff(
-      variant.calculated_price.original_amount,
-      variant.calculated_price.calculated_amount
-    ),
+    currency_code: currencyCode,
+    price_type: priceListType,
+    percentage_diff: getPercentageDiff(originalAmount, calculatedAmount),
   }
 }
 
@@ -54,8 +53,8 @@ export function getProductPrice({
       return null
     }
 
-    const cheapestVariant = (product.variants as VariantWithPrice[])
-      .filter((v) => !!v.calculated_price)
+    const cheapestVariant = product.variants
+      .filter((v) => v.calculated_price?.calculated_amount != null)
       .sort((a, b) => {
         return (
           (a.calculated_price?.calculated_amount ?? 0) -
@@ -73,7 +72,7 @@ export function getProductPrice({
 
     const variant = product.variants?.find(
       (v) => v.id === variantId || v.sku === variantId
-    ) as VariantWithPrice | undefined
+    )
 
     if (!variant) {
       return null
