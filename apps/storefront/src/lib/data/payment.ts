@@ -26,7 +26,8 @@ export const listCartPaymentMethods = async (regionId: string) => {
     )
     .then(({ payment_providers }) =>
       payment_providers
-        .filter((provider) => provider.id !== "pp_nowpayments_pet")
+        // Production checkout is crypto-only for Xandria.
+        .filter((provider) => provider.id === "pp_nowpayments_adult")
         .sort((a, b) => {
           return a.id > b.id ? 1 : -1
         })

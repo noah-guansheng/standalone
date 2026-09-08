@@ -127,14 +127,26 @@ async function attachNowpaymentsWhenConfigured(
       (region as { payment_providers?: { id: string }[] }).payment_providers ??
       []
     ).map((provider) => provider.id)
-    const missing = attachIds.filter((id) => !current.includes(id))
-    if (!missing.length) {
+    // Production checkout is crypto-only: drop demo mock / manual providers
+    // whenever NOWPayments credentials are present.
+    const next = Array.from(
+      new Set([
+        ...current.filter(
+          (id) => id !== "pp_mock" && id !== "pp_system_default"
+        ),
+        ...attachIds,
+      ])
+    )
+    const same =
+      next.length === current.length &&
+      next.every((id) => current.includes(id))
+    if (same) {
       continue
     }
     await updateRegionsWorkflow(req.scope).run({
       input: {
         selector: { id: region.id },
-        update: { payment_providers: [...current, ...missing] },
+        update: { payment_providers: next },
       },
     })
   }

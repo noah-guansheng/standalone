@@ -46,7 +46,14 @@ Mock `authorize` auto-captures so cart completion produces `payment_status=captu
 
 NOWPayments `initiate` creates a hosted invoice (`POST /v1/invoice`) and returns `requires_action` with `invoice_url`. `authorize` captures only after NOWPayments `payment_status=finished` (IPN or GET `/v1/payment/:id`). Do not auto-capture on initiate. IPN HMAC-SHA512 (`x-nowpayments-sig`) must fail closed when the secret is missing.
 
-Adult and pet are separate merchant accounts (separate API keys / IPN secrets). A lone `NOWPAYMENTS_API_KEY` fills the adult channel; pet stays empty until Admin or `NOWPAYMENTS_PET_API_KEY`. Both provider ids are always registered. Empty keys leave checkout on `pp_mock` until Admin attaches `pp_nowpayments_*` to the region. Runtime overlay: `runtimeSetting` in `src/lib/store-settings/runtime.ts`.
+Adult and pet are separate merchant accounts (separate API keys / IPN secrets). A lone `NOWPAYMENTS_API_KEY` fills the adult channel; pet stays empty until Admin or `NOWPAYMENTS_PET_API_KEY`. Both provider ids are always registered. Empty keys leave checkout empty until Admin attaches `pp_nowpayments_*`
+to the region. Saving NOWPayments keys in Admin Store settings attaches those
+providers and removes `pp_mock` / `pp_system_default` from the region so
+production checkout stays crypto-only. Runtime overlay:
+`runtimeSetting` in `src/lib/store-settings/runtime.ts`.
+
+Storefronts also whitelist: Xandria only `pp_nowpayments_adult`, Happy Tail only
+`pp_nowpayments_pet`.
 
 ## Webhooks
 
