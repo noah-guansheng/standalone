@@ -1,7 +1,13 @@
 import { Text, clx } from "@modules/common/components/ui"
 import { VariantPrice } from "types/global"
 
-export default async function PreviewPrice({ price }: { price: VariantPrice }) {
+export default function PreviewPrice({
+  price,
+  productHandle,
+}: {
+  price: VariantPrice
+  productHandle: string
+}) {
   if (!price) {
     return null
   }
@@ -21,6 +27,8 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
           "text-accent": price.price_type === "sale",
         })}
         data-testid="price"
+        data-product-handle={productHandle}
+        data-price-amount={price.calculated_price_number}
       >
         {price.calculated_price}
       </Text>
