@@ -5,7 +5,10 @@ import { useIntersection } from "@lib/hooks/use-in-view"
 import { useT } from "@lib/i18n/provider"
 import { trackAddToCart } from "@lib/analytics/data-layer"
 import { isVariantPurchasable } from "@lib/util/product-availability"
-import { getPricesForVariant } from "@lib/util/get-product-price"
+import {
+  getDefaultPricedVariant,
+  getPricesForVariant,
+} from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
@@ -40,8 +43,7 @@ function firstPurchasableOptions(
     return {}
   }
   const ready =
-    product.variants.find((variant) => isVariantPurchasable(variant)) ??
-    product.variants[0]
+    getDefaultPricedVariant(product) ?? product.variants[0]
   return optionsAsKeymap(ready.options) ?? {}
 }
 

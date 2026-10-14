@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend pre-dev checklist and storefront package facts"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint/build expectations; no storefront Jest suite"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Catalog fetch fields and no-store cache contract"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "HttpTypes usage; no any on product graphs"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Do not paper over a frontend price bind with backend catalog edits"}
+{"file": ".trellis/tasks/10-14-xandria-card-pdp-price/research/live-price-check.md", "reason": "Live list vs PDP vs related-rail measurements"}

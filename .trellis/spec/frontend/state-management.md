@@ -52,3 +52,6 @@ Store, home, product, collection, and category routes set `dynamic = "force-dyna
 - Forgetting `countryCode` on product list calls (`listProducts` throws if both country and region id are missing).
 - Putting catalog product/category/collection GETs on `force-cache`. Admin publish will not show until `.next` is deleted.
 - Caching Rowan `listOrders` with `force-cache`. That call must hit `GET /store/orders` so pet guest orders can be claimed in the same request (`cache: "no-store"` in `apps/storefront-pet` only).
+- Treating Medusa `calculated_price.calculated_price.price_list_type: null` as a missing price. Default SKUs send null; `getPricesForVariant` must still format `calculated_amount` + `currency_code`.
+- Rendering list / Featured / related cards with `cheapestPrice` while the PDP buy box uses the first purchasable variant. Cards and the PDP empty-selection path use `getProductPrice().defaultPrice` (same pick as `getDefaultPricedVariant`). Keep `cheapestPrice` for JSON-LD lowest offer only.
+- Making `PreviewPrice` an extra `async` RSC child. That streams the amount in a later slot so scrapers (and out-of-order HTML) zip a neighbor's euro onto the wrong handle. Keep the card price sync and set `data-product-handle`.

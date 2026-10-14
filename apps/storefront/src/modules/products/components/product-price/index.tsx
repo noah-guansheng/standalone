@@ -14,12 +14,12 @@ export default function ProductPrice({
   variant?: HttpTypes.StoreProductVariant
 }) {
   const t = useT()
-  const { cheapestPrice, variantPrice } = getProductPrice({
+  const { defaultPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
   })
 
-  const selectedPrice = variant ? variantPrice : cheapestPrice
+  const selectedPrice = variant ? variantPrice : defaultPrice
 
   if (!selectedPrice) {
     return (
@@ -38,6 +38,7 @@ export default function ProductPrice({
         <span
           data-testid="product-price"
           data-value={selectedPrice.calculated_price_number}
+          data-product-handle={product.handle}
         >
           {selectedPrice.calculated_price}
         </span>

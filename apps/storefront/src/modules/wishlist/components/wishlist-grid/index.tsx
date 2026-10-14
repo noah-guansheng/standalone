@@ -96,7 +96,7 @@ const WishlistItem = ({
   region: HttpTypes.StoreRegion | null
 }) => {
   const t = useT()
-  const { cheapestPrice } = getProductPrice({ product })
+  const { defaultPrice } = getProductPrice({ product })
 
   return (
     <div className="group relative">
@@ -117,23 +117,26 @@ const WishlistItem = ({
               {product.title}
             </span>
             <div className="flex shrink-0 items-center gap-x-2">
-              {cheapestPrice?.price_type === "sale" && (
+              {defaultPrice?.price_type === "sale" && (
                 <span className="text-sm text-ink-faint line-through">
-                  {cheapestPrice.original_price}
+                  {defaultPrice.original_price}
                 </span>
               )}
-              {cheapestPrice && (
+              {defaultPrice && (
                 <span
                   className={
-                    cheapestPrice.price_type === "sale"
+                    defaultPrice.price_type === "sale"
                       ? "text-sm font-medium text-accent"
                       : "text-sm text-ink-soft"
                   }
+                  data-testid="price"
+                  data-product-handle={product.handle}
+                  data-price-amount={defaultPrice.calculated_price_number}
                 >
-                  {cheapestPrice.calculated_price}
+                  {defaultPrice.calculated_price}
                 </span>
               )}
-              {!cheapestPrice && region && (
+              {!defaultPrice && region && (
                 <span className="text-sm text-ink-faint">
                   {t("common.wishlist.priceUnavailable")}
                 </span>

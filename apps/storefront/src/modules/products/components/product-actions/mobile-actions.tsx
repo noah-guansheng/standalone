@@ -1,6 +1,6 @@
 import { Dialog, Transition } from "@headlessui/react"
 import { Button, clx } from "@modules/common/components/ui"
-import React, { Fragment, useMemo } from "react"
+import React, { Fragment } from "react"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { useT } from "@lib/i18n/provider"
@@ -37,19 +37,12 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   const t = useT()
   const { state, open, close } = useToggleState()
 
-  const price = getProductPrice({
+  const { variantPrice, defaultPrice } = getProductPrice({
     product: product,
     variantId: variant?.id,
   })
 
-  const selectedPrice = useMemo(() => {
-    if (!price) {
-      return null
-    }
-    const { variantPrice, cheapestPrice } = price
-
-    return variantPrice || cheapestPrice || null
-  }, [price])
+  const selectedPrice = variant ? variantPrice : defaultPrice
 
   const isSimple = isSimpleProduct(product)
 

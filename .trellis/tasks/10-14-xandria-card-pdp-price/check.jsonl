@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Quality check section for storefront edits"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint workspace; no pet/backend scope creep"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "RSC vs client; keep PreviewPrice a server-safe sync child"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Reuse isVariantPurchasable; do not fork a second purchasable rule"}
+{"file": ".trellis/tasks/10-14-xandria-card-pdp-price/prd.md", "reason": "Acceptance criteria for price agreement and scope"}

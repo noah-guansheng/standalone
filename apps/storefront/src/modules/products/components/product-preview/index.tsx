@@ -4,7 +4,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 
-export default async function ProductPreview({
+export default function ProductPreview({
   product,
   isFeatured,
   region: _region,
@@ -13,7 +13,7 @@ export default async function ProductPreview({
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
 }) {
-  const { cheapestPrice } = getProductPrice({
+  const { defaultPrice } = getProductPrice({
     product,
   })
 
@@ -25,6 +25,7 @@ export default async function ProductPreview({
       <div
         className="rounded-card bg-surface-elevated p-3 shadow-card transition-all duration-200 motion-safe:group-hover:-translate-y-0.5 group-hover:shadow-card-hover"
         data-testid="product-wrapper"
+        data-product-handle={product.handle}
       >
         <Thumbnail
           thumbnail={product.thumbnail}
@@ -38,7 +39,12 @@ export default async function ProductPreview({
             {product.title}
           </span>
           <div className="flex shrink-0 items-center gap-x-2">
-            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+            {defaultPrice && (
+              <PreviewPrice
+                price={defaultPrice}
+                productHandle={product.handle}
+              />
+            )}
           </div>
         </div>
       </div>
