@@ -44,7 +44,7 @@ export default async function Hero() {
         <Reveal delay={0.12}>
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-surface-subtle">
             <Image
-              src="https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-hero-home-batch1.png"
+              src="https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-hero-home-promo2.png"
               alt="A calm, softly lit arrangement of wellness essentials"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
