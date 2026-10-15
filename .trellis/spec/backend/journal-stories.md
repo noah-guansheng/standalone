@@ -114,3 +114,4 @@ Xandria plays `video_url` with `<video>`. Pet may iframe only a derived allowlis
 - Forgetting `npx medusa db:generate story` then `npx medusa db:migrate` after pulling the module. Admin `/app/journal-stories` returns 500 (`relation "story" does not exist`) until those run. Migrations live in `src/modules/story/migrations/`. Link tables are created by `db:migrate` sync.
 - Putting Journal Admin on the Next storefront. Admin is backend `/app/journal-stories`.
 - Indexing every country in the sitemap. Only `dk`.
+- Rendering Journal `body` with a heading/list-only markdown subset. Review posts store GFM pipe tables (`| Field | Detail |`) and may use `![alt](url)`. Happy Tail (`apps/storefront-pet/src/lib/util/journal-markdown.ts`) must run remark-gfm + rehype-sanitize so those become `<table>` / `<img>`. Do not convert Admin body to HTML while the renderer still escapes raw tags. Do not add a storefront Jest suite; the pet helper has a `node:test` file next to it.
