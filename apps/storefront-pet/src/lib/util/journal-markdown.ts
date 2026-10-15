@@ -1,65 +1,114 @@
-const ALLOWED_LINK = /^https?:\/\//i
+import type { Element, Root } from "hast"
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize"
+import rehypeStringify from "rehype-stringify"
+import remarkGfm from "remark-gfm"
+import remarkParse from "remark-parse"
+import remarkRehype from "remark-rehype"
+import { unified } from "unified"
+import { visit } from "unist-util-visit"
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
+const journalSanitizeSchema: typeof defaultSchema = {
+  ...defaultSchema,
+  attributes: {
+    ...defaultSchema.attributes,
+    a: [...(defaultSchema.attributes?.a ?? []), "rel", "target"],
+    img: [...(defaultSchema.attributes?.img ?? []), "loading", "decoding"],
+    div: [...(defaultSchema.attributes?.div ?? []), "className"],
+  },
 }
 
-function inlineMarkdown(value: string): string {
-  return value
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => {
-      if (!ALLOWED_LINK.test(href)) {
-        return escapeHtml(label)
+function isAllowedUrl(value: string): boolean {
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    return true
+  }
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+  } catch {
+    return false
+  }
+}
+
+function rehypeJournalSafeMedia() {
+  return (tree: Root) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName === "a") {
+        const href = node.properties?.href
+        if (typeof href !== "string" || !isAllowedUrl(href)) {
+          delete node.properties.href
+          node.tagName = "span"
+          return
+        }
+        node.properties.rel = ["noopener", "noreferrer"]
+        return
       }
-      return `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${label}</a>`
+
+      if (node.tagName !== "img") {
+        return
+      }
+      const src = node.properties?.src
+      if (typeof src !== "string" || !isAllowedUrl(src)) {
+        if (parent && typeof index === "number") {
+          parent.children.splice(index, 1)
+          return index
+        }
+        node.tagName = "span"
+        node.properties = {}
+        node.children = []
+        return
+      }
+      node.properties.loading = "lazy"
+      node.properties.decoding = "async"
     })
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+  }
+}
+
+function rehypeWrapTables() {
+  return (tree: Root) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "table" || !parent || typeof index !== "number") {
+        return
+      }
+      if (parent.type === "element" && parent.tagName === "div") {
+        const className = parent.properties?.className
+        const classes = Array.isArray(className)
+          ? className.map(String)
+          : typeof className === "string"
+            ? [className]
+            : []
+        if (classes.includes("journal-table-wrap")) {
+          return
+        }
+      }
+      const wrapper: Element = {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["journal-table-wrap"] },
+        children: [node],
+      }
+      parent.children[index] = wrapper
+    })
+  }
 }
 
 /**
- * Render a safe subset of markdown. Admin HTML is escaped first.
+ * Render Journal markdown to sanitized HTML.
+ * GFM tables and images are supported. Raw HTML from Admin is not.
  */
 export function renderJournalMarkdown(markdown: string): string {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n")
-  const html: string[] = []
-  let listOpen = false
-
-  const closeList = () => {
-    if (listOpen) {
-      html.push("</ul>")
-      listOpen = false
-    }
+  if (!markdown.trim()) {
+    return ""
   }
 
-  for (const rawLine of lines) {
-    const line = escapeHtml(rawLine)
-    const heading = /^(#{1,3})\s+(.+)$/.exec(line)
-    if (heading) {
-      closeList()
-      const level = heading[1].length
-      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`)
-      continue
-    }
-    const listItem = /^[-*]\s+(.+)$/.exec(line)
-    if (listItem) {
-      if (!listOpen) {
-        html.push("<ul>")
-        listOpen = true
-      }
-      html.push(`<li>${inlineMarkdown(listItem[1])}</li>`)
-      continue
-    }
-    if (!line.trim()) {
-      closeList()
-      continue
-    }
-    closeList()
-    html.push(`<p>${inlineMarkdown(line)}</p>`)
-  }
-  closeList()
-  return html.join("")
+  const file = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypeSanitize, journalSanitizeSchema)
+    .use(rehypeJournalSafeMedia)
+    .use(rehypeWrapTables)
+    .use(rehypeStringify)
+    .processSync(markdown)
+
+  return String(file)
 }
