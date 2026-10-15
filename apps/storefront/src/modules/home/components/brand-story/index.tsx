@@ -18,7 +18,7 @@ export default async function BrandStory() {
         <Reveal>
           <div className="relative aspect-[21/9] w-full overflow-hidden rounded-card bg-surface-subtle">
             <Image
-              src="/images/xandria-brand-story.svg"
+              src="https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-brand-story.png"
               alt={t("home.brandStory.imageAlt")}
               fill
               sizes="100vw"

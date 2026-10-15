@@ -6,19 +6,25 @@ import SectionHeading from "@modules/common/components/design-system/section-hea
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
-/** Local brand placeholders per category handle (no third-party image hosts). */
+/** Batch1 CloudFront category cards per handle (fallback stays local default.svg). */
 const categoryImages: Record<string, string> = {
-  "personal-massagers": "/images/categories/personal-massagers.svg",
-  personal: "/images/categories/personal-massagers.svg",
-  dual: "/images/categories/personal-massagers.svg",
-  massagers: "/images/categories/personal-massagers.svg",
-  couples: "/images/categories/couples.svg",
-  shared: "/images/categories/couples.svg",
-  accessories: "/images/categories/accessories.svg",
-  storage: "/images/categories/accessories.svg",
-  care: "/images/categories/care.svg",
-  lubricants: "/images/categories/care.svg",
-  wellness: "/images/categories/care.svg",
+  "personal-massagers":
+    "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-personal-massagers.png",
+  personal:
+    "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-personal-massagers.png",
+  dual: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-personal-massagers.png",
+  massagers:
+    "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-personal-massagers.png",
+  couples: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-couples.png",
+  shared: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-couples.png",
+  accessories:
+    "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-accessories.png",
+  storage: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-accessories.png",
+  care: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-care.png",
+  lubricants: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-care.png",
+  "comfort-gels":
+    "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-care.png",
+  wellness: "https://d2dvyz9h3vne9m.cloudfront.net/catalog/xandria-cat-care.png",
 }
 
 const imageForCategory = (category: HttpTypes.StoreProductCategory) => {
