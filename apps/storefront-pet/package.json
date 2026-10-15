@@ -12,7 +12,8 @@
     "build": "next build",
     "start": "next start -p 8001",
     "lint": "next lint",
-    "analyze": "ANALYZE=true next build"
+    "analyze": "ANALYZE=true next build",
+    "test:journal-md": "tsx --test src/lib/util/journal-markdown.test.ts src/lib/util/journal-gallery.test.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
@@ -31,8 +32,15 @@
     "react": "19.0.5",
     "react-country-flag": "^3.1.0",
     "react-dom": "19.0.5",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
     "server-only": "^0.0.1",
-    "tailwindcss-radix": "^2.8.0"
+    "tailwindcss-radix": "^2.8.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.17.5",
@@ -51,6 +59,7 @@
     "postcss": "^8.4.8",
     "prettier": "^2.8.8",
     "tailwindcss": "^3.0.23",
+    "tsx": "^4.23.15",
     "typescript": "^5.3.2"
   },
   "packageManager": "npm@11.11.0"
