@@ -1,7 +1,11 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { renderJournalMarkdown } from "./journal-markdown"
+import {
+  extractMarkdownImages,
+  renderJournalMarkdown,
+  stripMarkdownImages,
+} from "./journal-markdown"
 
 test("renders GFM pipe tables as HTML tables", () => {
   const html = renderJournalMarkdown(`## Key facts / specs
@@ -58,4 +62,41 @@ test("strips raw HTML and unsafe image or link URLs", () => {
   assert.doesNotMatch(html, /javascript:/i)
   assert.doesNotMatch(html, /data:image/)
   assert.doesNotMatch(html, /<img/)
+})
+
+test("extracts http markdown images and skips unsafe URLs", () => {
+  const images = extractMarkdownImages(`
+![Leashic handle](https://d2dvyz9h3vne9m.cloudfront.net/catalog/leashic-6in1-leash-v2-2.png)
+![walk](https://d2dvyz9h3vne9m.cloudfront.net/catalog/leashic-6in1-leash-v2-3.png "On a walk")
+![bad](javascript:alert(1))
+<img src="https://cdn.example.com/extra.png" alt="extra">
+`)
+
+  assert.deepEqual(
+    images.map((image) => image.url),
+    [
+      "https://d2dvyz9h3vne9m.cloudfront.net/catalog/leashic-6in1-leash-v2-2.png",
+      "https://d2dvyz9h3vne9m.cloudfront.net/catalog/leashic-6in1-leash-v2-3.png",
+      "https://cdn.example.com/extra.png",
+    ]
+  )
+  assert.equal(images[0]?.alt, "Leashic handle")
+})
+
+test("strips body images but keeps GFM tables", () => {
+  const stripped = stripMarkdownImages(`Intro paragraph.
+
+![Leashic handle](https://cdn.example.com/leash.jpg)
+
+## Key facts / specs
+
+| Field | Detail |
+| --- | --- |
+| Brand | InnovaGoods |
+`)
+
+  assert.doesNotMatch(stripped, /!\[Leashic handle\]/)
+  assert.doesNotMatch(stripped, /cdn\.example\.com/)
+  assert.match(stripped, /\| Field \| Detail \|/)
+  assert.match(stripped, /Intro paragraph/)
 })

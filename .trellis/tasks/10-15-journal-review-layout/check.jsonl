@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint, i18n, no em-dash, no storefront Jest suite"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Client boundary and sticky gallery rules"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "New gallery strings must be keyed"}
+{"file": ".trellis/spec/backend/journal-stories.md", "reason": "Do not regress GFM tables; do not change Medusa body"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Layout-only; no deploy or backend content edits"}

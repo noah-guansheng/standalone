@@ -17,7 +17,7 @@ const journalSanitizeSchema: typeof defaultSchema = {
   },
 }
 
-function isAllowedUrl(value: string): boolean {
+export function isAllowedJournalUrl(value: string): boolean {
   if (value.startsWith("/") && !value.startsWith("//")) {
     return true
   }
@@ -29,12 +29,73 @@ function isAllowedUrl(value: string): boolean {
   }
 }
 
+const MARKDOWN_IMAGE_SOURCE =
+  String.raw`!\[([^\]]*)\]\(\s*<?((?:https?:\/\/|\/)[^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)`
+const HTML_IMAGE_SOURCE = String.raw`<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>`
+
+function markdownImageRe() {
+  return new RegExp(MARKDOWN_IMAGE_SOURCE, "gi")
+}
+
+function htmlImageRe() {
+  return new RegExp(HTML_IMAGE_SOURCE, "gi")
+}
+
+export type JournalMarkdownImage = {
+  url: string
+  alt: string
+}
+
+/**
+ * Collect http(s) or root-relative images from markdown `![]()` and leftover
+ * `<img src>` tags. Used to feed the Journal carousel without a second parse.
+ */
+export function extractMarkdownImages(
+  markdown: string
+): JournalMarkdownImage[] {
+  const images: JournalMarkdownImage[] = []
+  const seen = new Set<string>()
+
+  const push = (url: string, alt: string) => {
+    const trimmed = url.trim()
+    if (!isAllowedJournalUrl(trimmed) || seen.has(trimmed)) {
+      return
+    }
+    seen.add(trimmed)
+    images.push({ url: trimmed, alt: alt.trim() })
+  }
+
+  let match: RegExpExecArray | null
+  const markdownRe = markdownImageRe()
+  while ((match = markdownRe.exec(markdown))) {
+    push(match[2], match[1] ?? "")
+  }
+  const htmlRe = htmlImageRe()
+  while ((match = htmlRe.exec(markdown))) {
+    push(match[1], "")
+  }
+  return images
+}
+
+/**
+ * Drop body images that will be shown in the carousel so the same large
+ * photo is not duplicated inline.
+ */
+export function stripMarkdownImages(markdown: string): string {
+  return markdown
+    .replace(markdownImageRe(), "")
+    .replace(htmlImageRe(), "")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+}
+
 function rehypeJournalSafeMedia() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName === "a") {
         const href = node.properties?.href
-        if (typeof href !== "string" || !isAllowedUrl(href)) {
+        if (typeof href !== "string" || !isAllowedJournalUrl(href)) {
           delete node.properties.href
           node.tagName = "span"
           return
@@ -47,7 +108,7 @@ function rehypeJournalSafeMedia() {
         return
       }
       const src = node.properties?.src
-      if (typeof src !== "string" || !isAllowedUrl(src)) {
+      if (typeof src !== "string" || !isAllowedJournalUrl(src)) {
         if (parent && typeof index === "number") {
           parent.children.splice(index, 1)
           return index

@@ -286,5 +286,9 @@ export const pages = {
     emptyCta: "Shop products",
     shopHeading: "Shop this story",
     homeCrumb: "Home",
+    galleryLabel: "Review images",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    viewImage: "View image {index} of {title}",
   },
 }

@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend pre-dev checklist and storefront split"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "RSC vs client, sticky overflow, next/image"}
+{"file": ".trellis/spec/frontend/design-system.md", "reason": "Pet forest accent, radii, fonts"}
+{"file": ".trellis/spec/frontend/i18n-and-copy.md", "reason": "Dictionary keys, no em-dash"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "modules/journal layout"}
+{"file": ".trellis/spec/backend/journal-stories.md", "reason": "Journal DTO and pet GFM renderer contract"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Reuse PDP gallery pattern without a shared package"}

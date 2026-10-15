@@ -77,7 +77,11 @@ export default async function JournalStoryPage(props: Props) {
           })}
         />
       ) : null}
-      <JournalDetailTemplate story={story} allowEmbed={true} />
+      <JournalDetailTemplate
+        story={story}
+        allowEmbed={true}
+        countryCode={countryCode}
+      />
     </>
   )
 }
