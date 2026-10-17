@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Storefront package index"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint rules and forbidden patterns"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Keep duplicated helpers in both apps"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Fix both copies of a duplicated helper"}
+{"file": ".trellis/tasks/10-17-catalog-prices/research/pdp-vs-cart.md", "reason": "PDP vs cart price path evidence"}

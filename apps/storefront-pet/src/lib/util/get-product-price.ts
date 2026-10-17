@@ -1,4 +1,4 @@
-import { HttpTypes } from "@medusajs/types"
+import type { HttpTypes } from "@medusajs/types"
 import { getPercentageDiff } from "./get-percentage-diff"
 import { convertToLocale } from "./money"
 
@@ -11,14 +11,13 @@ export const getPricesForVariant = (
   const priceListType =
     variant?.calculated_price?.calculated_price?.price_list_type
 
-  if (
-    calculatedAmount == null ||
-    originalAmount == null ||
-    !currencyCode ||
-    !priceListType
-  ) {
+  // Default region prices have amount + currency with price_list_type null.
+  // Requiring a list type hides PDP/list prices; cart still shows line items.
+  if (calculatedAmount == null || !currencyCode) {
     return null
   }
+
+  const original = originalAmount ?? calculatedAmount
 
   return {
     calculated_price_number: calculatedAmount,
@@ -26,14 +25,14 @@ export const getPricesForVariant = (
       amount: calculatedAmount,
       currency_code: currencyCode,
     }),
-    original_price_number: originalAmount,
+    original_price_number: original,
     original_price: convertToLocale({
-      amount: originalAmount,
+      amount: original,
       currency_code: currencyCode,
     }),
     currency_code: currencyCode,
-    price_type: priceListType,
-    percentage_diff: getPercentageDiff(originalAmount, calculatedAmount),
+    price_type: priceListType ?? "",
+    percentage_diff: getPercentageDiff(original, calculatedAmount),
   }
 }
 
