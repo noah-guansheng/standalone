@@ -18,6 +18,7 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 - Env name `MEDUSA_BACKEND_URL` for the Next SDK (ignored).
 - Explicit sexual copy or imagery (wellness tone only).
 - `"use server"` files exporting a non-async const (Next throws `Only async functions are allowed to be exported`). Put handles like `rowan-picks` in `brand.ts`, not `lib/data/*.ts`.
+- Treating `variants.calculated_price.calculated_price.price_list_type` as required before rendering a catalog price. Default region prices return `calculated_amount` + `currency_code` with `price_list_type: null`. `getPricesForVariant` must format those; only `=== "sale"` uses the list type. Cart/checkout still show line-item amounts if catalog helpers return null, which hides the bug.
 
 ## Required Patterns
 
@@ -47,3 +48,4 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 - [ ] Images use `next/image` and allowed hosts (`*.alicdn.com` on Xandria and The Happy Tail for 1688 thumbnails)
 - [ ] Country code routing, not a new `[locale]` segment
 - [ ] Catalog GETs stay `no-store`; do not reintroduce `force-cache` on products/categories/collections
+- [ ] PDP/list prices still render when `price_list_type` is null (do not require a Medusa price list to show an amount)
