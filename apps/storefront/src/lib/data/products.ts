@@ -85,7 +85,7 @@ export const listProducts = async ({
 
       return {
         response: {
-          products: products.map(toPublicProduct),
+          products: (products ?? []).map(toPublicProduct),
           count,
         },
         nextPage: nextPage,

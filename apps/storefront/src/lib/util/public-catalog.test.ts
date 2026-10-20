@@ -106,6 +106,7 @@ test("toPublicCategory drops nested products and metadata, including children", 
   assert.equal("products" in (publicCategory.category_children?.[0] ?? {}), false)
   assert.equal("metadata" in (publicCategory.category_children?.[0] ?? {}), false)
   assert.equal("products" in (publicCategory.parent_category ?? {}), false)
+  assert.equal("metadata" in (publicCategory.parent_category ?? {}), false)
 })
 
 test("toPublicCollection drops nested products and metadata", () => {

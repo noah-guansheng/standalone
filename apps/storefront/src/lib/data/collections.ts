@@ -6,12 +6,21 @@ import { CATALOG_FETCH_CACHE } from "./catalog-cache"
 import { getCacheOptions } from "./cookies"
 import { toPublicCollection } from "@lib/util/public-catalog"
 
+const COLLECTION_FIELDS = "id, handle, title, metadata"
+
 /**
  * Store `/store/collections` is not sales-channel scoped. Pet collections are
  * tagged `metadata.channel === "pet"` and must not appear on Xandria.
  */
-function isAdultStorefrontCollection(collection?: HttpTypes.StoreCollection | null) {
-  return Boolean(collection) && collection!.metadata?.channel !== "pet"
+function isAdultStorefrontCollection(
+  collection?: HttpTypes.StoreCollection | null
+) {
+  return collection != null && collection.metadata?.channel !== "pet"
+}
+
+function isNestedProductField(part: string) {
+  const name = part.replace(/^[+*]/, "")
+  return name === "products" || name.startsWith("products.")
 }
 
 function withoutNestedProductFields(fields?: string) {
@@ -21,13 +30,7 @@ function withoutNestedProductFields(fields?: string) {
   const kept = fields
     .split(",")
     .map((part) => part.trim())
-    .filter(
-      (part) =>
-        part.length > 0 &&
-        part !== "*products" &&
-        part !== "products" &&
-        part !== "+products"
-    )
+    .filter((part) => part.length > 0 && !isNestedProductField(part))
   return kept.length ? kept.join(", ") : undefined
 }
 
@@ -50,7 +53,7 @@ export const retrieveCollection = async (id: string) => {
     .fetch<{ collection: HttpTypes.StoreCollection }>(
       `/store/collections/${id}`,
       {
-        query: { fields: "id, handle, title, metadata" },
+        query: { fields: COLLECTION_FIELDS },
         next,
         cache: CATALOG_FETCH_CACHE,
       }
@@ -71,14 +74,13 @@ export const listCollections = async (
 
   queryParams.limit = queryParams.limit || "100"
   queryParams.offset = queryParams.offset || "0"
-  const fields = withCollectionMetadataFields(
-    withoutNestedProductFields(queryParams.fields)
-  )
-  if (fields) {
-    queryParams.fields = fields
-  } else {
-    delete queryParams.fields
-  }
+  // Always send explicit fields. Omitting `fields` (or stripping a
+  // `*products`-only query down to nothing) lets the Store API use defaults
+  // that may expand nested products.
+  queryParams.fields =
+    withCollectionMetadataFields(
+      withoutNestedProductFields(queryParams.fields)
+    ) || COLLECTION_FIELDS
 
   return await sdk.client
     .fetch<{ collections: HttpTypes.StoreCollection[]; count: number }>(
@@ -107,7 +109,7 @@ export const getCollectionByHandle = async (
   return await sdk.client
     .fetch<HttpTypes.StoreCollectionListResponse>(`/store/collections`, {
       // No `*products`: the Store API would embed draft products + metadata.
-      query: { handle, fields: "id, handle, title, metadata" },
+      query: { handle, fields: COLLECTION_FIELDS },
       next,
       cache: CATALOG_FETCH_CACHE,
     })
