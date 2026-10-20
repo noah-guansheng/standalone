@@ -250,6 +250,31 @@
     @apply font-semibold text-ink;
   }
 
+  .velora-prose h1 {
+    @apply mt-10 mb-3 font-display text-xl font-medium tracking-tight text-ink first:mt-0;
+  }
+
+  .velora-prose .journal-table-wrap {
+    @apply mb-6 overflow-x-auto;
+  }
+
+  .velora-prose table {
+    @apply w-full border-collapse text-[15px] leading-7 text-ink-soft;
+  }
+
+  .velora-prose th,
+  .velora-prose td {
+    @apply border border-hairline px-3 py-2 text-left align-top;
+  }
+
+  .velora-prose th {
+    @apply bg-surface-subtle font-semibold text-ink;
+  }
+
+  .velora-prose img {
+    @apply my-6 h-auto w-full rounded-card;
+  }
+
   .velora-prose > * + h2,
   .velora-prose > * + h3 {
     @apply mt-10;
