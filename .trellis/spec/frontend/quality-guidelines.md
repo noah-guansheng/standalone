@@ -19,6 +19,8 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 - Explicit sexual copy or imagery (wellness tone only).
 - `"use server"` files exporting a non-async const (Next throws `Only async functions are allowed to be exported`). Put handles like `rowan-picks` in `brand.ts`, not `lib/data/*.ts`.
 - Treating `variants.calculated_price.calculated_price.price_list_type` as required before rendering a catalog price. Default region prices return `calculated_amount` + `currency_code` with `price_list_type: null`. `getPricesForVariant` must format those; only `=== "sale"` uses the list type. Cart/checkout still show line-item amounts if catalog helpers return null, which hides the bug.
+- Requesting `*products` (or `products`) on Store category/collection fetches in `apps/storefront`. That expand is not sales-channel scoped and returns drafts plus ops metadata (`dropship_supplier`, `bigbuy_sku`, `fulfillment_mode`) into RSC/HTML. Load products via `GET /store/products` (`listProducts`) and sanitize with `lib/util/public-catalog.ts`.
+- Passing Store product/category/collection/cart/order payloads into a page without `toPublicProduct` / `toPublicCategory` / `toPublicCollection` / `withPublicLineItemProducts`. Product `metadata` is an internal bag; only `seo_title` and `seo_description` are public.
 
 ## Required Patterns
 
@@ -49,3 +51,4 @@ Lint: `next lint` via `npm run lint --workspace=@dtc/storefront` (or `@dtc/store
 - [ ] Country code routing, not a new `[locale]` segment
 - [ ] Catalog GETs stay `no-store`; do not reintroduce `force-cache` on products/categories/collections
 - [ ] PDP/list prices still render when `price_list_type` is null (do not require a Medusa price list to show an amount)
+- [ ] Xandria category/collection loaders do not request `*products`; public-catalog mappers still strip nested products, `status`, and non-SEO metadata before RSC

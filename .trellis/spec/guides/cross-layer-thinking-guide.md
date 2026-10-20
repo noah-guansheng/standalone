@@ -37,6 +37,7 @@ Contracts: [Payment Providers](../backend/payment-providers.md), [Notifications]
 - [ ] Checkout does not throw when Stripe keys are absent (`pp_mock` path)
 - [ ] Admin stays on backend `/app`
 - [ ] Two storefronts: different `pk_`, pet SKUs only on Pet Storefront channel, category `metadata.channel` filter (Store categories are not channel-scoped)
+- [ ] Xandria must not expand category/collection `*products` into RSC; Store still returns drafts on that expand until a backend sanitizer is approved. Sanitize with `apps/storefront/src/lib/util/public-catalog.ts`.
 - [ ] Journal stories: Store GET scoped by `pk_`; adult upload-only / no iframe; pet may embed YouTube/Vimeo; production video needs `S3_FILE_*` ([journal-stories.md](../backend/journal-stories.md))
 - [ ] Pet guest orders vs Velora transfer: only Pet Storefront channel auto-claims on register (`pet-guest-orders.md`)
 

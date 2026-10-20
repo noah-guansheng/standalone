@@ -34,7 +34,7 @@ apps/storefront/
 │   │   ├── data/               # "use server" Store API helpers
 │   │   ├── hooks/              # useWishlist, useToggleState, useInView
 │   │   ├── seo/
-│   │   └── util/
+│   │   └── util/               # public-catalog (Xandria RSC whitelist), prices, markdown
 │   ├── modules/                # domain UI (account, cart, checkout, home, layout, ...)
 │   └── styles/globals.css
 ```

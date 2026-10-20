@@ -4,6 +4,7 @@ import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { CATALOG_FETCH_CACHE, STORE_PRODUCT_FIELDS } from "./catalog-cache"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { toPublicProduct } from "@lib/util/public-catalog"
 import { getRegion } from "./regions"
 
 /**
@@ -55,5 +56,5 @@ export const listProductsByIds = async ({
     cache: CATALOG_FETCH_CACHE,
   })
 
-  return { products: products ?? [], region }
+  return { products: (products ?? []).map(toPublicProduct), region }
 }
