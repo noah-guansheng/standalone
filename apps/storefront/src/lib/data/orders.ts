@@ -3,6 +3,7 @@
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { withPublicLineItemProducts } from "@lib/util/public-catalog"
 import { HttpTypes } from "@medusajs/types"
 
 export const retrieveOrder = async (id: string) => {
@@ -25,7 +26,7 @@ export const retrieveOrder = async (id: string) => {
       next,
       cache: "force-cache",
     })
-    .then(({ order }) => order)
+    .then(({ order }) => withPublicLineItemProducts(order))
     .catch((err) => medusaError(err))
 }
 
@@ -56,7 +57,7 @@ export const listOrders = async (
       next,
       cache: "force-cache",
     })
-    .then(({ orders }) => orders)
+    .then(({ orders }) => orders.map(withPublicLineItemProducts))
     .catch((err) => medusaError(err))
 }
 

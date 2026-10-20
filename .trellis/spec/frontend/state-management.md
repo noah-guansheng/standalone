@@ -39,6 +39,8 @@ Cookie banner is mounted only when the consent cookie is absent (server wrapper 
 
 List/retrieve helpers for **catalog** (products, categories, collections, variants, wishlist product ids) and **journal** (`lib/data/journal.ts`) use `cache: "no-store"` (`CATALOG_FETCH_CACHE` in `lib/data/catalog-cache.ts` for catalog). Product list/detail/wishlist fields are `STORE_PRODUCT_FIELDS` in the same file (`*images`, thumbnail, specs, metadata) so 1688 listings show gallery and specs. Admin publish/unpublish is visible on the next storefront load. Do not put those GETs on `force-cache`. Cart, regions, locales, payment, and fulfillment stay `force-cache` with tag revalidation.
 
+Xandria category/collection GETs must not set `fields=*products`. Store `/store/product-categories` and `/store/collections` are not sales-channel scoped; that expand returns drafts with `status` and ops metadata, and `listCategories()` is used by nav/footer so the leak lands on every HTML page. Fetch published products with `listProducts` (`GET /store/products`). Before returning catalog/cart/order data to a page, run `lib/util/public-catalog.ts` (`toPublicProduct`, `toPublicCategory`, `toPublicCollection`, `withPublicLineItemProducts`). Channel filtering (`metadata.channel !== "pet"`) happens first; the mapper then drops `products`, category/collection `metadata`, product `status`, and non-SEO product metadata keys.
+
 Store, home, product, collection, and category routes set `dynamic = "force-dynamic"` so production does not freeze a static HTML catalog.
 
 `retrieveCart` returns `null` on error (does not throw). `getOrSetCart` throws if the region is missing.
@@ -52,3 +54,5 @@ Store, home, product, collection, and category routes set `dynamic = "force-dyna
 - Forgetting `countryCode` on product list calls (`listProducts` throws if both country and region id are missing).
 - Putting catalog product/category/collection GETs on `force-cache`. Admin publish will not show until `.next` is deleted.
 - Caching Rowan `listOrders` with `force-cache`. That call must hit `GET /store/orders` so pet guest orders can be claimed in the same request (`cache: "no-store"` in `apps/storefront-pet` only).
+- Re-adding `*products` to Xandria category/collection `fields` (Oct 6 leakfix; regresses as draft markers in `self.__next_f.push`). Nav and footer call `listCategories()`.
+- Shipping Store product `metadata` into RSC. Only `seo_title` / `seo_description` are public; strip the rest in `toPublicProduct`.

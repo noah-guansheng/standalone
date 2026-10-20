@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Xandria storefront package index and pre-dev checklist"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Catalog fetch cache, fields, and Store API data loaders"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint, forbidden catalog-cache patterns, storefront-only scope"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "lib/data and lib/util layout"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Do not fork a second metadata mapper; do not touch pet copy in this task"}
+{"file": ".trellis/tasks/10-20-storefront-draft-leakfix/research/oct6-overlay-vs-main.md", "reason": "Verified leak sites vs Oct 6 overlay"}

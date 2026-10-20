@@ -2,10 +2,13 @@ import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { CATALOG_FETCH_CACHE } from "./catalog-cache"
 import { getCacheOptions } from "./cookies"
+import { toPublicCategory } from "@lib/util/public-catalog"
 
+// Never request `*products` here: the Store API returns every linked product
+// (drafts included, with status + internal metadata) and ignores sales channel.
 const CATEGORY_LIST_FIELDS =
-  "*category_children, *products, *parent_category, *parent_category.parent_category, metadata"
-const CATEGORY_DETAIL_FIELDS = "*category_children, *products, metadata"
+  "*category_children, *parent_category, *parent_category.parent_category, metadata"
+const CATEGORY_DETAIL_FIELDS = "*category_children, metadata"
 
 /**
  * Store `/store/product-categories` is not sales-channel scoped. Adult
@@ -38,7 +41,7 @@ export const listCategories = async (query?: Record<string, unknown>) => {
       }
     )
     .then(({ product_categories }) =>
-      product_categories.filter(isAdultStorefrontCategory)
+      product_categories.filter(isAdultStorefrontCategory).map(toPublicCategory)
     )
 }
 
@@ -66,6 +69,6 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       if (!category || !isAdultStorefrontCategory(category)) {
         return undefined
       }
-      return category
+      return toPublicCategory(category)
     })
 }

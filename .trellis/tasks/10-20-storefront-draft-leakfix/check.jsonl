@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint, no pet/backend edits, catalog no-store"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Category/collection fields must not expand *products"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "HttpTypes, no extra any in data loaders"}
+{"file": ".trellis/tasks/10-20-storefront-draft-leakfix/research/oct6-overlay-vs-main.md", "reason": "Confirm overlay extras were not reintroduced"}

@@ -8,6 +8,7 @@ import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { CATALOG_FETCH_CACHE, STORE_PRODUCT_FIELDS } from "./catalog-cache"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { toPublicProduct } from "@lib/util/public-catalog"
 import { getRegion, retrieveRegion } from "./regions"
 
 type ProductListQueryParams = (HttpTypes.FindParams &
@@ -84,7 +85,7 @@ export const listProducts = async ({
 
       return {
         response: {
-          products,
+          products: products.map(toPublicProduct),
           count,
         },
         nextPage: nextPage,

@@ -13,7 +13,8 @@
     "start": "next start -p 8000",
     "lint": "next lint",
     "analyze": "ANALYZE=true next build",
-    "test:journal-md": "tsx --test src/lib/util/journal-markdown.test.ts"
+    "test:journal-md": "tsx --test src/lib/util/journal-markdown.test.ts",
+    "test:public-catalog": "tsx --test src/lib/util/public-catalog.test.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
