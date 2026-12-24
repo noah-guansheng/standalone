@@ -76,7 +76,7 @@ export const layout = {
     termsOfUse: "Terms of use",
     trackedPackaging: "Tracked delivery",
     clearBilling: "Billing as {billingDescriptor}",
-    vetInformed: "Vet-informed ingredients",
+    vetInformed: "Pet-safe materials",
     copyright: "© {year} {brand}. All rights reserved.",
     privacyPromise:
       "{brand} packs every order for a safe trip and sends tracking as soon as it leaves our warehouse.",
