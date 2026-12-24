@@ -45,12 +45,12 @@ export const product = {
   trustHighlights: {
     trackedPackagingTitle: "Tracked delivery",
     trackedPackagingBody:
-      "Packed to stay fresh. Tracking is sent as soon as the parcel leaves us.",
+      "Packed with care. Tracking is sent as soon as the parcel leaves us.",
     clearBillingTitle: "Clear billing",
     clearBillingBody: 'Your statement reads "{billingDescriptor}".',
-    vetInformedTitle: "Vet-informed ingredients",
+    vetInformedTitle: "Pet-safe materials",
     vetInformedBody:
-      "Recipes and materials are chosen with everyday pet health in mind.",
+      "Materials are chosen with everyday pet health in mind.",
   },
   related: {
     title: "You may also like",

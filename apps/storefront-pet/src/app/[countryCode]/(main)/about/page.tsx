@@ -47,7 +47,7 @@ export default async function AboutPage() {
           <Reveal delay={0.1}>
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-surface-subtle">
               <Image
-                src="https://picsum.photos/seed/rowan-about-warmth/1200/900"
+                src="/images/about-warmth.webp"
                 alt={t("pages.about.imageAlt")}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"

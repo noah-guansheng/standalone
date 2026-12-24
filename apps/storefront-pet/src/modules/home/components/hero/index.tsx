@@ -44,7 +44,7 @@ export default async function Hero() {
         <Reveal delay={0.12}>
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-surface-subtle">
             <Image
-              src="https://picsum.photos/seed/rowan-hero-calm/1200/900"
+              src="/images/hero-pet-bowl.webp"
               alt="A calm home still life with a ceramic pet bowl"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
