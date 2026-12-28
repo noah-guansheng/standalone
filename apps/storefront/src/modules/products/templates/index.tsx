@@ -84,7 +84,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ProductInfo product={product} />
           <ProductActions product={product} region={region} />
           <ProductOnboardingCta />
-          <PrivacyHighlights />
+          <PrivacyHighlights
+            hideBodySafe={product.handle === "gift-sleeve"}
+          />
           <ProductTabs product={product} />
         </div>
       </div>
