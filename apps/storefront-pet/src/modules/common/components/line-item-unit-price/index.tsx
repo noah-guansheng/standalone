@@ -1,4 +1,4 @@
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 
@@ -13,13 +13,14 @@ const LineItemUnitPrice = ({
   style = "default",
   currencyCode,
 }: LineItemUnitPriceProps) => {
-  const total = item.total ?? 0
-  const original_total = item.original_total ?? 0
+  const total = toNumber(item.total)
+  const original_total = toNumber(item.original_total)
   const hasReducedPrice = total < original_total
 
-  const percentage_diff = Math.round(
-    ((original_total - total) / original_total) * 100
-  )
+  const percentage_diff =
+    original_total > 0
+      ? Math.round(((original_total - total) / original_total) * 100)
+      : 0
 
   return (
     <div className="flex h-full flex-col justify-center text-sm text-ink-soft">
@@ -34,7 +35,7 @@ const LineItemUnitPrice = ({
               data-testid="product-unit-original-price"
             >
               {convertToLocale({
-                amount: original_total / item.quantity,
+                amount: original_total / (item.quantity || 1),
                 currency_code: currencyCode,
               })}
             </span>
@@ -51,7 +52,7 @@ const LineItemUnitPrice = ({
         data-testid="product-unit-price"
       >
         {convertToLocale({
-          amount: total / item.quantity,
+          amount: total / (item.quantity || 1),
           currency_code: currencyCode,
         })}
       </span>

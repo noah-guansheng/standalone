@@ -1,6 +1,6 @@
 "use client"
 
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { useT } from "@lib/i18n/provider"
 import { HttpTypes } from "@medusajs/types"
 
@@ -66,7 +66,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           <span className="text-sm text-ink-soft">
             {(order.shipping_methods?.[0] as { name?: string })?.name} (
             {convertToLocale({
-              amount: order.shipping_methods?.[0].total ?? 0,
+              amount: toNumber(order.shipping_methods?.[0].total),
               currency_code: order.currency_code,
             })}
             )

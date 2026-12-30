@@ -5,7 +5,7 @@ import React from "react"
 
 import { applyPromotions } from "@lib/data/cart"
 import { useT } from "@lib/i18n/provider"
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { Trash } from "@medusajs/icons"
 import ErrorMessage from "../error-message"
@@ -131,7 +131,9 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                               "percentage"
                                 ? `${promotion.application_method.value}%`
                                 : convertToLocale({
-                                    amount: +promotion.application_method.value,
+                                    amount: toNumber(
+                                      promotion.application_method.value
+                                    ),
                                     currency_code:
                                       promotion.application_method
                                         .currency_code,

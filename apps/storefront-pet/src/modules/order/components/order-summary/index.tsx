@@ -1,4 +1,4 @@
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { useT } from "@lib/i18n/provider"
 import { HttpTypes } from "@medusajs/types"
 
@@ -9,12 +9,13 @@ type OrderSummaryProps = {
 const OrderSummary = ({ order }: OrderSummaryProps) => {
   const t = useT()
   const getAmount = (amount?: number | null) => {
-    if (!amount) {
+    const numericAmount = toNumber(amount)
+    if (!numericAmount) {
       return
     }
 
     return convertToLocale({
-      amount,
+      amount: numericAmount,
       currency_code: order.currency_code,
     })
   }
@@ -30,13 +31,13 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
           <span>{getAmount(order.subtotal)}</span>
         </div>
         <div className="flex flex-col gap-y-1">
-          {order.discount_total > 0 && (
+          {toNumber(order.discount_total) > 0 && (
             <div className="flex items-center justify-between">
               <span>{t("order.summary.discount")}</span>
               <span>- {getAmount(order.discount_total)}</span>
             </div>
           )}
-          {order.gift_card_total > 0 && (
+          {toNumber(order.gift_card_total) > 0 && (
             <div className="flex items-center justify-between">
               <span>{t("order.summary.discount")}</span>
               <span>- {getAmount(order.gift_card_total)}</span>

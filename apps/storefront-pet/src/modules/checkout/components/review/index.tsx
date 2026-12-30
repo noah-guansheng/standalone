@@ -2,6 +2,7 @@
 
 import { BILLING_DESCRIPTOR, BRAND_NAME } from "@lib/brand"
 import { useT } from "@lib/i18n/provider"
+import { toNumber } from "@lib/util/money"
 import { clx } from "@modules/common/components/ui"
 
 import PaymentButton from "../payment-button"
@@ -15,7 +16,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const isOpen = searchParams.get("step") === "review"
 
   const paidByGiftcard = !!(
-    (cart as unknown as Record<string, unknown>)?.gift_cards && ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])?.length > 0 && cart?.total === 0
+    (cart as unknown as Record<string, unknown>)?.gift_cards && ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])?.length > 0 && toNumber(cart?.total) === 0
   )
 
   const previousStepsCompleted =

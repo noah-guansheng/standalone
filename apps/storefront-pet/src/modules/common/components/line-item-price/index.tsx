@@ -1,5 +1,5 @@
 import { getPercentageDiff } from "@lib/util/get-percentage-diff"
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 
@@ -15,8 +15,8 @@ const LineItemPrice = ({
   currencyCode,
 }: LineItemPriceProps) => {
   const { total, original_total } = item
-  const originalPrice = original_total ?? 0
-  const currentPrice = total ?? 0
+  const originalPrice = toNumber(original_total)
+  const currentPrice = toNumber(total)
   const hasReducedPrice = currentPrice < originalPrice
 
   return (

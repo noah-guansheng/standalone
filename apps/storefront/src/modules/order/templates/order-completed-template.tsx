@@ -13,6 +13,7 @@ import ShippingDetails from "@modules/order/components/shipping-details"
 import PaymentDetails from "@modules/order/components/payment-details"
 import { CheckCircleSolid } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
+import { toNumber } from "@lib/util/money"
 import PurchaseEvent from "@modules/layout/components/tracking/purchase-event"
 
 type OrderCompletedTemplateProps = {
@@ -37,7 +38,7 @@ export default async function OrderCompletedTemplate({
     <div className="min-h-[calc(100vh-64px)] py-12 small:py-16">
       <PurchaseEvent
         transactionId={order.id}
-        value={order.total ?? undefined}
+        value={toNumber(order.total) || undefined}
         currency={order.currency_code}
       />
       <div className="content-container flex w-full max-w-4xl flex-col items-center gap-y-10">

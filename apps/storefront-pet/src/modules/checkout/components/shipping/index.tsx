@@ -3,7 +3,7 @@ import { Radio, RadioGroup } from "@headlessui/react"
 import { setShippingMethod } from "@lib/data/cart"
 import { calculatePriceForShippingOption } from "@lib/data/fulfillment"
 import { useT } from "@lib/i18n/provider"
-import { convertToLocale } from "@lib/util/money"
+import { convertToLocale, toNumber } from "@lib/util/money"
 import { CheckCircleSolid, Loader } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -124,7 +124,7 @@ const Shipping: React.FC<ShippingProps> = ({
             .filter((r) => r.status === "fulfilled")
             .forEach((p) => {
               if (p.value?.id) {
-                pricesMap[p.value.id] = p.value.amount ?? 0
+                pricesMap[p.value.id] = toNumber(p.value.amount)
               }
             })
 
