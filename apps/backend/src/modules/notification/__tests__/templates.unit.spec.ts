@@ -132,4 +132,26 @@ describe("renderEmailTemplate", () => {
       })
     ).toThrow(MedusaError)
   })
+
+  it("renders an admin invite with the accept link", () => {
+    const rendered = renderEmailTemplate("invite", {
+      invite_url: "https://admin.golinkcarousel.com/app/invite?token=tok_abc",
+    })
+
+    expect(rendered.subject).toContain(BRAND_NAME)
+    expect(rendered.subject.toLowerCase()).toContain("invited")
+    expect(rendered.html).toContain(
+      "https://admin.golinkcarousel.com/app/invite?token=tok_abc"
+    )
+    expect(rendered.html).toContain("Accept invite")
+    expect(rendered.text).toContain(
+      "https://admin.golinkcarousel.com/app/invite?token=tok_abc"
+    )
+    expect(rendered.html).not.toContain("\u2014")
+    expect(rendered.text).not.toContain("\u2014")
+  })
+
+  it("rejects invite without invite_url", () => {
+    expect(() => renderEmailTemplate("invite", {})).toThrow(MedusaError)
+  })
 })

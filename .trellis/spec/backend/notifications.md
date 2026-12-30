@@ -4,7 +4,7 @@ Resend email provider, local HTML outbox, and order/fulfillment subscribers.
 
 ## When this applies
 
-Changes under `src/modules/notification/`, `src/subscribers/order-placed.ts`, `src/subscribers/order-fulfillment-created.ts`, or notification module options in `medusa-config.ts`.
+Changes under `src/modules/notification/`, `src/subscribers/order-placed.ts`, `src/subscribers/order-fulfillment-created.ts`, `src/subscribers/user-invited.ts`, or notification module options in `medusa-config.ts`.
 
 ## Providers in `medusa-config.ts`
 
@@ -26,7 +26,7 @@ Provider class: `static identifier = "resend"` (`providers/resend/service.ts`).
 
 ## Templates
 
-`EMAIL_TEMPLATES` in `templates/index.ts`: `order-confirmation`, `order-shipped`, `email-verification`, `support-request`. Unknown template -> `MedusaError` `INVALID_DATA`. Order templates: missing `data.order_id` -> `INVALID_DATA`. `email-verification` requires `code` (string) and `expires_minutes` (finite number); it must not require `order_id`. `support-request` requires `name`, `email`, and `message`; `order_id` is optional.
+`EMAIL_TEMPLATES` in `templates/index.ts`: `order-confirmation`, `order-shipped`, `email-verification`, `support-request`, `invite`. Unknown template -> `MedusaError` `INVALID_DATA`. Order templates: missing `data.order_id` -> `INVALID_DATA`. `email-verification` requires `code` (string) and `expires_minutes` (finite number); it must not require `order_id`. `support-request` requires `name`, `email`, and `message`; `order_id` is optional. `invite` requires `invite_url` (string); it must not require `order_id`.
 
 Payload types: `templates/types.ts`. Mapper: `order-email.ts`.
 
@@ -48,8 +48,11 @@ Tests: `order-email.unit.spec.ts` (sample subtotal 129 vs order.subtotal 139; ta
 | `order-placed.ts` | `OrderWorkflowEvents.PLACED` | `order-confirmation` | `order-confirmation:{order_id}` |
 | `order-fulfillment-created.ts` | `OrderWorkflowEvents.FULFILLMENT_CREATED` | `order-shipped` | `order-shipped:{fulfillment_id}` |
 | `auth-verification-requested.ts` | `AuthWorkflowEvents.VERIFICATION_REQUESTED` | `email-verification` | `email-verification:{auth_identity_id}:{sha256(code)}` |
+| `user-invited.ts` | `invite.created`, `invite.resent` | `invite` | none (a resent invite must go out again; the notification module would swallow the resend on a repeated key) |
 
 All three: try/catch around the whole handler; log errors; **do not rethrow**. Do not log customer email (log `order_id` / `fulfillment_id` / `auth_identity_id`). Do not put the raw OTP in `idempotency_key` or logs.
+
+The invite subscriber follows the same shape: it queries the `invite` entity for `id`, `email`, `token`, builds the accept link as `{BACKEND_PUBLIC_URL}{admin.path}/invite?token={token}` (`BACKEND_PUBLIC_URL` via `runtimeEnvAlias`, admin path from the container config, default `/app`), and sends template `invite` with `resource_type: "invite"`. Medusa core only creates the invite record and emits `invite.created` / `invite.resent`; without this subscriber no invite email is ever sent. Do not log the invited email address or the invite URL (it carries the token); log only the invite id.
 
 Customer email OTP (register, and login of an unverified customer): Medusa `http.authVerificationsPerActor.customer` plus the `otp` verification provider. Verified customers sign in with email + password; OTP is not MFA on every login. Local without `RESEND_API_KEY`: HTML under `.medusa/email-outbox/*email-verification*.html`.
 
@@ -137,7 +140,8 @@ Existing (must remain):
 
 - `order-email.unit.spec.ts`: line-item subtotal; zero tax; BigNumber `numeric`; product.title fallback; `order_url`.
 - `resend-provider.unit.spec.ts`: identifier `resend`; empty `to` rejects; fetch to `https://api.resend.com/emails`; HTTP error wrapped as `MedusaError`.
-- `templates.unit.spec.ts`: renders confirmation/shipped/`email-verification`; unknown template throws `MedusaError`.
+- `templates.unit.spec.ts`: renders confirmation/shipped/`email-verification`/`invite`; unknown template throws `MedusaError`.
+- `user-invited.unit.spec.ts`: invite email sent with the admin invite URL on `invite.created` and again on `invite.resent`; lookup failure does not rethrow.
 - `otp-code.unit.spec.ts`: 6-digit zero-padded OTP; hash is sha256 and does not store the plaintext.
 - `otp-provider.unit.spec.ts`: stores hash not code; already-verified short-circuits; confirm/expire use `MedusaError`.
 

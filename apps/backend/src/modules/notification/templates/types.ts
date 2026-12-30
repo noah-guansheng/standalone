@@ -56,6 +56,10 @@ export type EmailVerificationData = {
   expires_minutes: number
 }
 
+export type InviteEmailData = {
+  invite_url: string
+}
+
 export type SupportRequestEmailData = {
   name: string
   email: string

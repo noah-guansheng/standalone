@@ -1,11 +1,13 @@
 import { MedusaError } from "@medusajs/framework/utils"
 
 import { renderEmailVerification } from "./email-verification"
+import { renderInvite } from "./invite"
 import { renderOrderConfirmation } from "./order-confirmation"
 import { renderOrderShipped } from "./order-shipped"
 import { renderSupportRequest } from "./support-request"
 import type {
   EmailVerificationData,
+  InviteEmailData,
   OrderConfirmationEmailData,
   OrderShippedEmailData,
   RenderedEmail,
@@ -17,6 +19,7 @@ export const EMAIL_TEMPLATES = {
   "order-shipped": "order-shipped",
   "email-verification": "email-verification",
   "support-request": "support-request",
+  invite: "invite",
 } as const
 
 export type EmailTemplateName = keyof typeof EMAIL_TEMPLATES
@@ -83,6 +86,21 @@ function requireEmailVerificationData(
   return { code, expires_minutes: expiresMinutes }
 }
 
+function requireInviteData(
+  template: string,
+  data: Record<string, unknown> | null | undefined
+): InviteEmailData {
+  const inviteUrl =
+    typeof data?.invite_url === "string" ? data.invite_url.trim() : ""
+  if (!inviteUrl) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `Email template "${template}" is missing invite_url in data.`
+    )
+  }
+  return { invite_url: inviteUrl }
+}
+
 export function renderEmailTemplate(
   template: string,
   data: Record<string, unknown> | null | undefined
@@ -100,6 +118,8 @@ export function renderEmailTemplate(
       return renderEmailVerification(requireEmailVerificationData(template, data))
     case EMAIL_TEMPLATES["support-request"]:
       return renderSupportRequest(requireSupportRequestData(template, data))
+    case EMAIL_TEMPLATES["invite"]:
+      return renderInvite(requireInviteData(template, data))
     default:
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
@@ -110,6 +130,7 @@ export function renderEmailTemplate(
 
 export type {
   EmailVerificationData,
+  InviteEmailData,
   OrderConfirmationEmailData,
   OrderShippedEmailData,
   RenderedEmail,
@@ -117,6 +138,7 @@ export type {
 }
 export {
   renderEmailVerification,
+  renderInvite,
   renderOrderConfirmation,
   renderOrderShipped,
   renderSupportRequest,
