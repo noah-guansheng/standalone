@@ -15,7 +15,7 @@ First custom Medusa **data** module in this app. Crosses Admin, Store API, File,
 ### 2. Signatures
 
 - Model `story` (`src/modules/story/models/story.ts`): `id`, unique `handle`, `title`, `subtitle?`, `seo_title`, `seo_description`, `body`, `type` (`article`|`video`), `status` (`draft`|`published`), `cover_file_id?`, `video_file_id?`, `embed_url?`, `published_at?`
-- Links: story <-> `sales_channel` (one), story <-> `product` (many)
+- Links: story <-> `sales_channel` (one), story <-> `product` (many). Cardinality is declared on the `defineLink` call, not inferred: story side `isList: true` (a channel has many stories), sales_channel side `isList: false` (a story has one channel); story <-> product is many-to-many, both sides `isList: true`.
 - Admin: `GET|POST /admin/journal-stories`, `GET|POST /admin/journal-stories/:id`, `POST /admin/journal-stories/:id/publish`, `POST /admin/journal-stories/:id/unpublish`
 - Store: `GET /store/journal-stories?limit&offset&product_id`, `GET /store/journal-stories/:handle`
 - Publish gate: `assertStoryPublishable` in `src/lib/journal/publish-story.ts`
@@ -109,6 +109,7 @@ Xandria plays `video_url` with `<video>`. Pet may iframe only a derived allowlis
 
 ## Common Mistakes
 
+- Passing plain linkables to `defineLink` (2026-12-31 incident): both sides default to `isList: false`, which Medusa treats as one-to-one. The story <-> sales_channel link was defined that way, so once Pet Storefront already had the two seeded stories, every new story failed to save in Admin with `Cannot create multiple links between 'story' and 'sales_channel'` — even though the link table itself allows many rows per channel. Always declare `isList` explicitly per the Links line above. The same shape also blocked reusing a product across stories until the story <-> product link was made many-to-many. No DB migration is needed for an `isList` change (same pivot table); a rebuild + restart picks up the new joiner config.
 - Registering S3 File when only some `S3_FILE_*` keys are set (boot can break). Require the full set.
 - Publishing adult video to the EC2 container disk. Production publish must fail closed without S3.
 - Forgetting `npx medusa db:generate story` then `npx medusa db:migrate` after pulling the module. Admin `/app/journal-stories` returns 500 (`relation "story" does not exist`) until those run. Migrations live in `src/modules/story/migrations/`. Link tables are created by `db:migrate` sync.
