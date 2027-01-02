@@ -110,7 +110,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const t = await getT()
-  const seo = productSeoMetadata(product)
+  const seo = productSeoMetadata(product, {
+    descriptionSuffix: t("product.metaDescriptionSuffix", {
+      brand: BRAND_NAME,
+    }),
+  })
   const metaTitle =
     seo.title ??
     t("product.metaTitle", {

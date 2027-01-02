@@ -3,6 +3,10 @@ export const product = {
   metaTitle: "{title} | {brand}",
   metaDescription:
     "{title}. Thoughtful pet care from {brand} - clear ingredients, sturdy make, and tracked delivery.",
+  // Appended to a product meta description only when the product's own
+  // description is shorter than 120 characters. Store-level service fact,
+  // never a product claim.
+  metaDescriptionSuffix: "Tracked delivery across Europe from {brand}.",
   actions: {
     quantity: "Quantity",
     decreaseQuantity: "Decrease quantity",

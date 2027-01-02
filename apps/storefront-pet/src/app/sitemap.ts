@@ -14,6 +14,14 @@ import { INDEXABLE_COUNTRY_CODE } from "@lib/seo/indexable-country"
  * and every product. Other country routes stay reachable but are omitted
  * here and sent with noindex. Product and category handles come from the
  * Medusa Store API so new catalog entries appear without code changes.
+ *
+ * Categories and collections are listed only when at least one live
+ * (sales-channel) product belongs to them: the category/collection
+ * relations on the Store API are not channel-scoped, so a raw product
+ * count would also count other channels' products. The membership sets
+ * below are built from the channel-scoped product list itself, so an
+ * empty listing rejoins the sitemap automatically once a product is
+ * assigned to it.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseURL = getBaseURL().replace(/\/$/, "")
@@ -55,8 +63,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     }
 
+    // The live (sales-channel) catalog, fetched once per market: product
+    // URLs plus the category/collection handles that actually have
+    // something to show on this storefront.
+    let liveProducts: Awaited<
+      ReturnType<typeof listProducts>
+    >["response"]["products"] = []
+    try {
+      const { response } = await listProducts({
+        countryCode,
+        queryParams: { limit: 100, fields: "handle, *categories, *collection" },
+      })
+      liveProducts = response.products
+    } catch {
+      // A failing region should not take down the whole sitemap.
+    }
+
+    const liveCategoryHandles = new Set(
+      liveProducts
+        .flatMap((product) => product.categories ?? [])
+        .map((category) => category.handle)
+        .filter((handle): handle is string => Boolean(handle))
+    )
+    const liveCollectionHandles = new Set(
+      liveProducts
+        .map((product) => product.collection?.handle)
+        .filter((handle): handle is string => Boolean(handle))
+    )
+
     for (const collection of collections) {
       if (!collection.handle) continue
+      // Skip collections with no live product on this storefront.
+      if (!liveCollectionHandles.has(collection.handle)) continue
       entries.push({
         url: `${baseURL}/${countryCode}/collections/${collection.handle}`,
         changeFrequency: "weekly",
@@ -66,6 +104,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const category of categories ?? []) {
       if (!category.handle) continue
+      // Skip categories with no live product on this storefront.
+      if (!liveCategoryHandles.has(category.handle)) continue
       entries.push({
         url: `${baseURL}/${countryCode}/categories/${category.handle}`,
         changeFrequency: "weekly",
@@ -73,22 +113,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     }
 
-    try {
-      const { response } = await listProducts({
-        countryCode,
-        queryParams: { limit: 100, fields: "handle" },
+    for (const product of liveProducts) {
+      if (!product.handle || isRetiredProductHandle(product.handle)) continue
+      entries.push({
+        url: `${baseURL}/${countryCode}/products/${product.handle}`,
+        changeFrequency: "daily",
+        priority: 0.8,
       })
-
-      for (const product of response.products) {
-        if (!product.handle || isRetiredProductHandle(product.handle)) continue
-        entries.push({
-          url: `${baseURL}/${countryCode}/products/${product.handle}`,
-          changeFrequency: "daily",
-          priority: 0.8,
-        })
-      }
-    } catch {
-      // A failing region should not take down the whole sitemap.
     }
 
     try {

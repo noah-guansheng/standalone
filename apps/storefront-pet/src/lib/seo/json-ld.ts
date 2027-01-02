@@ -1,5 +1,6 @@
 import { BRAND_NAME } from "@lib/brand"
 import type { OfferAvailability } from "@lib/util/product-availability"
+import { clipMetaDescription, plainText } from "@lib/util/product-seo"
 import { canonicalURL } from "./canonical"
 
 export type BreadcrumbItem = {
@@ -93,7 +94,12 @@ export function buildProductJsonLd({
   }
 
   if (product.description) {
-    json.description = product.description
+    // Descriptions can run to thousands of chars (spec/safety text);
+    // keep the leading summary so the JSON-LD payload stays lean.
+    json.description = clipMetaDescription(
+      plainText(product.description),
+      500
+    )
   }
 
   if (images.length) {
