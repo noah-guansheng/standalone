@@ -1,0 +1,76 @@
+# The Happy Tail
+
+> The Happy Tail (thehappytail.shop) is an online pet supplies store for dogs and cats, shipping with tracked delivery across Europe (Denmark, France, Germany, Italy, Spain, Sweden, United Kingdom). Prices are in EUR and include tax. Checkout currently accepts cryptocurrency; card payments are not yet available.
+
+## Key pages
+
+- [Shop all products](https://thehappytail.shop/dk/categories)
+- [Journal: buying guides and product reviews](https://thehappytail.shop/dk/journal)
+- [FAQ](https://thehappytail.shop/dk/faq)
+- [Contact](https://thehappytail.shop/dk/contact)
+- [Sitemap](https://thehappytail.shop/sitemap.xml)
+
+## Categories
+
+- [Dogs](https://thehappytail.shop/dk/categories/dogs)
+- [Cats](https://thehappytail.shop/dk/categories/cats)
+- [Grooming](https://thehappytail.shop/dk/categories/pet-grooming)
+- [Cat Toys](https://thehappytail.shop/dk/categories/cat-toys)
+- [Dog Toys](https://thehappytail.shop/dk/categories/dog-toys)
+
+## Products
+
+### Dogs
+
+- [4 Layers Slow Feeder Puzzle Dog Bowls](https://thehappytail.shop/dk/products/4-layers-slow-feeder-puzzle-dog-bowls) - 4-layer puzzle slow feeder bowl for dogs who eat too fast.
+- [LED Luminous Dog Harness](https://thehappytail.shop/dk/products/led-luminous-dog-harness) - USB rechargeable LED dog harness with 4 light modes.
+- [Pet Supplies Dog Leash + Chest Harness](https://thehappytail.shop/dk/products/pet-supplies-dog-leash-chest-harness) - Matching nylon leash and chest harness set.
+- [Reflective AirTag Pet Collar](https://thehappytail.shop/dk/products/reflective-airtag-pet-collar) - Reflective nylon collar with a waterproof holder for Apple AirTag.
+- [Adjustable Pet Car Seat Belt](https://thehappytail.shop/dk/products/adjustable-pet-car-seat-belt) - Adjustable nylon car seat belt with a metal buckle clip.
+- [2-in-1 Portable Pet Water Cup](https://thehappytail.shop/dk/products/2-in-1-portable-pet-water-cup) - 2-in-1 portable pet water cup for dog walking.
+- [LED Pet Waste Bag Dispenser](https://thehappytail.shop/dk/products/led-pet-waste-bag-dispenser) - LED waste bag dispenser with a carabiner clip and a roll of bags included.
+- [Leashic 6-in-1 Retractable Dog Leash with LED](https://thehappytail.shop/dk/products/leashic-6in1-leash) - 6-in-1 retractable leash up to 4 m for dogs up to 35 kg, with LED light.
+
+### Cats
+
+- [Cat Scratcher Sisal Mat Board](https://thehappytail.shop/dk/products/cat-scratcher-sisal-mat-board) - Natural sisal scratching mat for cats.
+- [Clay Clumping Litter](https://thehappytail.shop/dk/products/clay-litter) - Clumping clay litter for indoor cats.
+- [Hamacat Hanging Cat Hammock, Adjustable Multi-position](https://thehappytail.shop/dk/products/hamacat-hammock) - Adjustable hanging cat hammock, approx. 45.5 x 21 x 37.5 cm, for cats up to 20 kg.
+
+### Grooming
+
+- [Grove Grooming Brush](https://thehappytail.shop/dk/products/grove-brush) - Dual-sided brush for dogs and cats.
+- [Grooming Play Set](https://thehappytail.shop/dk/products/grooming-play-set) - Grove grooming brush and Cedar rope tug in one set.
+- [Pet Bathing Brush 2-in-1 Grooming Glove](https://thehappytail.shop/dk/products/pet-bathing-brush-2-in-1-grooming-glove) - Silicone brush side for bathing and massage, absorbent chenille side for drying.
+- [LED Electric Pet Nail Grinder](https://thehappytail.shop/dk/products/led-electric-pet-nail-grinder) - LED electric nail grinder for dogs and cats, USB rechargeable.
+- [2-in-1 Reusable Pet Hair Remover Brush](https://thehappytail.shop/dk/products/2-in-1-reusable-pet-hair-remover-brush) - Reusable pet hair remover brush with a self-cleaning base.
+- [Stainless Steel Pet Grooming Brush](https://thehappytail.shop/dk/products/stainless-steel-pet-grooming-brush) - Stainless steel grooming brush with fine pins and a massage function.
+
+### Cat Toys
+
+- [Remote Control Interactive Cat Car Toy](https://thehappytail.shop/dk/products/remote-control-interactive-cat-car-toy) - Remote control cat car toy with a feather teaser, USB rechargeable.
+- [Electric Jumping Shrimp Cat Toy (2-Pack)](https://thehappytail.shop/dk/products/electric-jumping-shrimp-cat-toy-2-pack) - USB rechargeable plush lobster that wiggles and jumps.
+- [Smart Rolling Cat Ball](https://thehappytail.shop/dk/products/smart-rolling-cat-ball) - Automatic bouncing interactive toy with an LED light, USB rechargeable.
+
+### Dog Toys
+
+- [Cedar Rope Tug](https://thehappytail.shop/dk/products/cedar-tug) - Sturdy cotton rope toy for fetch and gentle tug play.
+- [Dinosaur Plush Dog Toy](https://thehappytail.shop/dk/products/dinosaur-plush-dog-toy) - Green plush dinosaur dog chew toy, 25 cm, with soft stuffing and a squeaker.
+- [Food Dispensing Dog Toy Tumbler](https://thehappytail.shop/dk/products/food-dispensing-dog-toy-tumbler) - Leak-proof treat ball that wobbles and slowly releases kibble.
+- [Petlux USB Rechargeable LED Pet Collar](https://thehappytail.shop/dk/products/petlux-led-collar) - USB rechargeable LED pet collar with orange light and 3 modes, about 65 cm long.
+
+## Journal
+
+- [LED Electric Pet Nail Grinder Review](https://thehappytail.shop/dk/journal/led-nail-grinder-review-4)
+- [Smart Rolling Cat Ball Review](https://thehappytail.shop/dk/journal/smart-rolling-cat-ball-review)
+- [Slow Feeder Puzzle Bowl Review](https://thehappytail.shop/dk/journal/slow-feeder-puzzle-bowl-review)
+- [First-Time Cat Owner Essentials](https://thehappytail.shop/dk/journal/first-time-cat-owner-essentials)
+- [Dog Walking Safety Gear Guide](https://thehappytail.shop/dk/journal/dog-walking-safety-gear-guide)
+- [Hamacat Hanging Cat Hammock Review](https://thehappytail.shop/dk/journal/hamacat-hammock-review)
+- [Leashic 6-in-1 Leash Review](https://thehappytail.shop/dk/journal/leashic-6in1-leash-review)
+
+## Shipping and returns
+
+- Tracked delivery across Europe (Denmark, France, Germany, Italy, Spain, Sweden, United Kingdom).
+- Prices include tax; the applicable rate depends on the delivery country (DE 19%, DK 25%, FR 20%, IT 22%, ES 21%, SE 25%, UK 20%).
+- See the [FAQ](https://thehappytail.shop/dk/faq) for delivery times, returns and order questions.
